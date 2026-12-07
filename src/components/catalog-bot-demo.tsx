@@ -199,10 +199,33 @@ const QUICK = {
   ru: ["Сколько стоит профнастил 80 м2?", "Доставка в Кагул?", "Сколько стоят ворота?", "Есть счёт с НДС?"],
 };
 
-export function CatalogBotDemo() {
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Bună ziua! Întrebați-mă despre prețuri, culori, livrare sau montaj. Пишите и по-русски." },
-  ]);
+const UI = {
+  ro: {
+    greet: "Bună ziua! Întrebați-mă despre prețuri, culori, livrare sau montaj. Пишите и по-русски.",
+    docs: "Ce i-am dat botului",
+    rule: "Răspunde doar din aceste fișiere și arată sursa. Ce nu știe — transmite managerului.",
+    manager: "Telegram-ul managerului",
+    empty: "Aici apar întrebările la care botul nu a găsit răspuns. Încercați „Faceți și fațade ventilate?”",
+    unknown: "Întrebare fără răspuns în catalog",
+    typing: "scrie…",
+    placeholder: "Scrieți o întrebare… / Напишите вопрос…",
+  },
+  ru: {
+    greet: "Здравствуйте! Спросите о ценах, цветах, доставке или монтаже. Se poate și în română.",
+    docs: "Что я дал боту",
+    rule: "Отвечает только по этим файлам и показывает источник. Чего не знает — передаёт менеджеру.",
+    manager: "Telegram менеджера",
+    empty: "Здесь появятся вопросы, на которые бот не нашёл ответа. Попробуйте «Делаете вентфасады?»",
+    unknown: "Вопрос без ответа в каталоге",
+    typing: "печатает…",
+    placeholder: "Напишите вопрос… / Scrieți o întrebare…",
+  },
+};
+
+export function CatalogBotDemo({ lang = "ro" }: { lang?: L }) {
+  const ui = UI[lang];
+  const quick = lang === "ru" ? [...QUICK.ru, "Делаете вентфасады?", ...QUICK.ro.slice(0, 2)] : [...QUICK.ro, ...QUICK.ru];
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: ui.greet }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [handoffs, setHandoffs] = useState<string[]>([]);
@@ -229,7 +252,7 @@ export function CatalogBotDemo() {
   return (
     <div className="cb-grid">
       <aside className="cb-docs">
-        <span className="cb-label">Ce i-am dat botului</span>
+        <span className="cb-label">{ui.docs}</span>
         {[
           { n: "Catalog 2026.pdf", I: FileText },
           { n: "Prețuri 2026.xlsx", I: FileSpreadsheet },
@@ -242,16 +265,16 @@ export function CatalogBotDemo() {
             <I size={17} /> {n}
           </div>
         ))}
-        <p>Răspunde doar din aceste fișiere și arată sursa. Ce nu știe — transmite managerului.</p>
+        <p>{ui.rule}</p>
 
         <div className="cb-manager">
-          <span className="cb-label">Telegram-ul managerului</span>
+          <span className="cb-label">{ui.manager}</span>
           {handoffs.length === 0 ? (
-            <p className="cb-empty">Aici apar întrebările la care botul nu a găsit răspuns. Încercați „Faceți și fațade ventilate?”</p>
+            <p className="cb-empty">{ui.empty}</p>
           ) : (
             handoffs.map((h, i) => (
               <div className="cb-alert" key={i}>
-                <b>❓ Întrebare fără răspuns în catalog</b>
+                <b>❓ {ui.unknown}</b>
                 <span>„{h}”</span>
               </div>
             ))
@@ -264,7 +287,7 @@ export function CatalogBotDemo() {
           <span className="cb-ava">M</span>
           <div>
             <b>MetalDemo · asistent</b>
-            <small>{typing ? "scrie…" : "online 24/7"}</small>
+            <small>{typing ? ui.typing : "online 24/7"}</small>
           </div>
         </div>
         <div className="cb-body" ref={body} aria-live="polite">
@@ -277,7 +300,7 @@ export function CatalogBotDemo() {
           {typing && <div className="cb-msg bot cb-typing"><i /><i /><i /></div>}
         </div>
         <div className="cb-quick">
-          {[...QUICK.ro, ...QUICK.ru].map((q) => (
+          {quick.map((q) => (
             <button type="button" key={q} onClick={() => ask(q)}>
               {q}
             </button>
@@ -290,7 +313,7 @@ export function CatalogBotDemo() {
             ask(input);
           }}
         >
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Scrieți o întrebare… / Напишите вопрос…" aria-label="Întrebare" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={ui.placeholder} aria-label={ui.placeholder} />
           <button type="submit" aria-label="Trimite">
             <Send size={18} />
           </button>

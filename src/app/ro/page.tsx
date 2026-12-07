@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BusinessPage } from "@/components/business-page";
 
 export const metadata: Metadata = {
-  title: "Site-uri, calculatoare de preț și chat-boți pentru firme",
-  description: "Adrian, freelancer din Chișinău: calculatoare de preț pe site, cereri direct în Telegram, chat-boți și site-uri pentru firme de mobilă, metal, construcții și producție.",
+  title: "Site-uri, calculatoare de preț, programări online și boți AI pentru firme",
+  description: "Adrian, freelancer din Chișinău: site-uri cu calculator de preț, boți AI care răspund la cereri, programări online și automatizarea cererilor în Telegram. Demo-uri live.",
   alternates: { languages: { ro: "/ro", ru: "/ru" } },
 };
 
