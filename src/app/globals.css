@@ -269,3 +269,10 @@ html[data-theme="dark"] .pixel-backdrop canvas{opacity:.42}
 .hero-pills a{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);border-radius:100px;padding:10px 16px;font-size:15px;font-weight:600;transition:.15s}
 .hero-pills a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .demo-tabs{scroll-margin-top:96px}
+
+/* Whole project card opens the demo: the link's ::after covers the card */
+.biz-project{position:relative}
+.biz-project-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.biz-project:has(.biz-project-link){cursor:pointer}
+.biz-project:has(.biz-project-link:focus-visible){outline:2px solid #5d8b52;outline-offset:3px}
+.biz-project-link:focus-visible{outline:none}
