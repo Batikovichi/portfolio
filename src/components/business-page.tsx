@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
 import { PixelBackdrop } from "@/components/pixel-backdrop";
 import { ProjectVisual } from "@/components/project-visual";
-import { contact, copy, type Lang } from "@/data/business";
+import { contact, copy, DEMO_ORDER, type Lang } from "@/data/business";
 
 const serviceIcons = [Calculator, Bot, CalendarCheck, Inbox];
 
@@ -16,7 +16,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
       <PixelBackdrop />
       <section className="container biz-hero">
         <div className="biz-topline">
-          <span className="eyebrow">{t.heroKicker}</span>
+          <span className="eyebrow">Adrian · Chișinău</span>
           <nav className="biz-lang" aria-label="Language">
             <span aria-current="page">{t.langLabel}</span>
             <Link href={t.otherLang.href}>{t.otherLang.label}</Link>
@@ -28,6 +28,13 @@ export function BusinessPage({ lang }: { lang: Lang }) {
           <em>{t.heroTitle[1]}</em>
         </h1>
         <p className="biz-lead">{t.heroText}</p>
+        <div className="hero-pills">
+          {DEMO_ORDER.map((id) => (
+            <a key={id} href={`#demo-${id}`}>
+              {t.demos[id].tab}
+            </a>
+          ))}
+        </div>
         <div className="hero-actions">
           <Button asChild>
             <a href="#demo">

@@ -5,12 +5,18 @@ import type { ProjectVisual as VisualType } from "@/data/projects";
 
 export type Lang = "ro" | "ru";
 
+export const DEMO_ORDER = ["calc", "responder", "booking", "catalog", "inbox"] as const;
+export type DemoId = (typeof DEMO_ORDER)[number];
+
 export const contact = {
   email: "adrian.fiodorov@gmail.com",
   // Fill in when Adrian confirms public contacts, e.g. "+37360000000" / "username".
   phone: "+37367540092" as string,
   telegram: "batikovichi" as string,
 };
+
+// Live BookFlow demo (fictional barbershop "Atelier 97"); the CRM opens from its "Демо-Админ" button.
+const BOOKFLOW_DEMO = "https://remix-bookflow-ai-1-2-9803.ai.studio";
 
 // image: a screenshot in /public/projects (until there is one, the card shows a drawn concept).
 // link: a live demo URL; the "Open" button appears only when it is set.
@@ -29,7 +35,7 @@ export interface BizCopy {
   demoKicker: string;
   demoTitle: string;
   demoText: string;
-  demos: Record<"calc" | "responder" | "booking" | "catalog" | "inbox", { tab: string; title: string; text: string }>;
+  demos: Record<DemoId, { tab: string; title: string; text: string }>;
   stepsTitle: string;
   steps: { title: string; text: string }[];
   projectsTitle: string;
@@ -78,9 +84,8 @@ export const copy: Record<Lang, BizCopy> = {
     langLabel: "RO",
     otherLang: { href: "/ru", label: "RU" },
     heroKicker: "SITE-URI · CALCULATOARE · BOȚI · AUTOMATIZĂRI",
-    heroTitle: ["Clientul primește răspuns imediat,", "voi primiți cererea gata."],
-    heroText:
-      "Sunt Adrian, freelancer din Chișinău. Fac site-uri, calculatoare de preț, programări online și boți AI pentru firme de mobilă, renovări, clinici stomatologice și servicii, ca nicio cerere să nu se piardă.",
+    heroTitle: ["Site-uri și boți", "care aduc cereri."],
+    heroText: "Vă arăt gratuit cum ar arăta la firma voastră. Încercați chiar acum:",
     heroCta: "Vedeți demo-urile",
     heroCta2: "Scrieți-mi",
     servicesTitle: "Ce pot face pentru firma voastră",
@@ -109,11 +114,11 @@ export const copy: Record<Lang, BizCopy> = {
     projectsTitle: "Proiecte pe care le-am construit",
     projectsAside: "Proiecte reale, descrise exact așa cum sunt astăzi.",
     projects: [
-      { name: "CRM pentru magazin", status: "Proiect demo", visual: "boutique", text: "Catalog, programare la probă și panou pentru personal." },
-      { name: "Programări online", status: "Prototip funcțional", visual: "bookflow", text: "Clientul alege singur serviciul și ora liberă." },
+      { name: "Site de barbershop cu programare", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-site.webp", link: BOOKFLOW_DEMO, text: "Clientul alege serviciul, meșterul și ora în câteva clicuri." },
+      { name: "CRM pentru proprietar", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_DEMO, text: "Programări, încasări și gradul de ocupare pe un singur ecran." },
+      { name: "Cabinetul meșterului", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_DEMO, text: "Programările zilei, câștigul și notificări în Telegram." },
       { name: "Bot Telegram de programări", status: "Versiune privată", visual: "beauty", text: "Programări și mementouri direct în Telegram." },
       { name: "Diagnostic de afacere", status: "Prototip", visual: "diagnostic", text: "Un chestionar arată unde afacerea pierde timp și bani." },
-      { name: "Video promo cu AI", status: "Funcționează local", visual: "shorts", text: "Video vertical din poze și un text scurt." },
     ],
     openDemo: "Deschide demo",
     honestTitle: "De ce scriu „prototip”",
@@ -157,9 +162,8 @@ export const copy: Record<Lang, BizCopy> = {
     langLabel: "RU",
     otherLang: { href: "/ro", label: "RO" },
     heroKicker: "САЙТЫ · КАЛЬКУЛЯТОРЫ · БОТЫ · АВТОМАТИЗАЦИЯ",
-    heroTitle: ["Клиент получает ответ сразу,", "вы — готовую заявку."],
-    heroText:
-      "Я Адриан, фрилансер из Кишинёва. Делаю сайты, калькуляторы цены, онлайн-запись и ИИ-ботов для мебельщиков, ремонтных компаний, стоматологий и сервисов, чтобы ни одна заявка не терялась.",
+    heroTitle: ["Сайты и боты,", "которые приносят заявки."],
+    heroText: "Покажу бесплатно, как это будет выглядеть у вас. Попробуйте прямо сейчас:",
     heroCta: "Смотреть демо",
     heroCta2: "Написать мне",
     servicesTitle: "Что я могу сделать для вашей компании",
@@ -188,11 +192,11 @@ export const copy: Record<Lang, BizCopy> = {
     projectsTitle: "Проекты, которые я сделал",
     projectsAside: "Реальные проекты, описанные ровно такими, какие они сейчас.",
     projects: [
-      { name: "CRM для магазина", status: "Демо-проект", visual: "boutique", text: "Каталог, запись на примерку и панель для персонала." },
-      { name: "Онлайн-запись", status: "Рабочий прототип", visual: "bookflow", text: "Клиент сам выбирает услугу и свободное время." },
+      { name: "Сайт барбершопа с записью", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-site.webp", link: BOOKFLOW_DEMO, text: "Клиент выбирает услугу, мастера и время в пару кликов." },
+      { name: "CRM для владельца", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_DEMO, text: "Записи, выручка и загрузка мастеров на одном экране." },
+      { name: "Кабинет мастера", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_DEMO, text: "Записи на день, заработок и уведомления в Telegram." },
       { name: "Telegram-бот записи", status: "Частная версия", visual: "beauty", text: "Запись и напоминания прямо в Telegram." },
       { name: "Диагностика бизнеса", status: "Прототип", visual: "diagnostic", text: "Опросник показывает, где бизнес теряет время и деньги." },
-      { name: "Промо-видео с AI", status: "Работает локально", visual: "shorts", text: "Вертикальное видео из фото и короткого текста." },
     ],
     openDemo: "Открыть демо",
     honestTitle: "Почему я пишу «прототип»",
