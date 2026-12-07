@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Calculator, Bot, MessageSquareText, MonitorSmartphone, Mail, Phone, Send } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Calculator, Bot, CalendarCheck, Inbox, MessageSquareText, Mail, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { PriceCalculator } from "@/components/price-calculator";
+import { DemoTabs } from "@/components/demo-tabs";
 import { contact, copy, type Lang } from "@/data/business";
 
-const serviceIcons = [Calculator, Send, Bot, MonitorSmartphone];
+const serviceIcons = [Calculator, Bot, CalendarCheck, Inbox];
 
 export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
@@ -64,7 +64,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
           <span className="eyebrow">{t.demoKicker}</span>
           <h2 className="biz-h2">{t.demoTitle}</h2>
           <p className="biz-sub">{t.demoText}</p>
-          <PriceCalculator t={t.calc} />
+          <DemoTabs lang={lang} t={t} />
         </div>
       </section>
 

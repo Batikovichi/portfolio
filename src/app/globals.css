@@ -200,3 +200,38 @@ html[data-theme="dark"] .calc-tabs button.active{background:var(--accent);color:
 .fb-cta{background:var(--night);color:#f3f4ee;margin-top:70px;padding:70px 0}.fb-cta h2{font-size:clamp(28px,3.6vw,46px);max-width:800px;color:#fff}.fb-cta p{color:#b9c2b1;font-size:16px}.fb-cta a{color:#e3ecd6;text-decoration:underline}
 @media (max-width:980px){.fb-steps ol{grid-template-columns:1fr}}
 @media (max-width:640px){.fb .container{width:calc(100% - 32px)}.fb-hero{padding:110px 0 50px}.fb-stats{grid-template-columns:1fr}.fb-tabs{grid-template-columns:1fr}}
+
+/* Business demo tabs */
+.demo-tablist{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}
+.demo-tablist button{flex:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:100px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+.demo-tablist button:hover{border-color:var(--muted)}
+.demo-tablist button.active{background:var(--deep);color:#f3f5eb;border-color:var(--deep)}
+html[data-theme="dark"] .demo-tablist button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.demo-tablist button:focus-visible{outline:2px solid #5d8b52;outline-offset:2px}
+.demo-panel-head{margin-bottom:20px;max-width:760px}
+.demo-panel-head h3{font-family:var(--font-display);font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.demo-panel-head p{color:var(--muted);line-height:1.55;margin:0}
+.demo-points{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
+.tg-empty{color:#7f91a4;font-size:14px;line-height:1.5;margin:0}
+.bk-services{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-services button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:15px}
+.bk-services button small{color:var(--muted);font-size:12.5px}
+.bk-services button.active{border-color:#5d8b52;box-shadow:0 0 0 1px #5d8b52;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.bk-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.bk-slots button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 0;font-size:15px;cursor:pointer}
+.bk-slots button.active{background:var(--deep);color:#f3f5eb;border-color:var(--deep)}
+html[data-theme="dark"] .bk-slots button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bk-slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.calc-send:disabled{opacity:.55;cursor:not-allowed}
+.bk-ok{display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--accent) 30%,transparent);font-size:14px;line-height:1.45}
+.ib-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ib-sources{display:flex;flex-wrap:wrap;gap:6px}
+.ib-sources span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:100px;padding:6px 11px;font-size:13px;color:var(--muted)}
+.ib-table{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.ib-row{display:grid;grid-template-columns:56px 1.1fr 1fr 1.5fr 1.15fr;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.ib-row:first-child{border-top:0}
+.ib-head{background:var(--soft);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ib-src{display:inline-flex;align-items:center;gap:6px}
+.ib-status{border:0;border-radius:100px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ib-status.s0{background:#f6d7a7;color:#5b3a07}.ib-status.s1{background:#cfe0f5;color:#1d3c63}.ib-status.s2{background:#cfe8c0;color:#22401b}
+@media (max-width:700px){.bk-services{grid-template-columns:1fr}.bk-slots{grid-template-columns:repeat(3,1fr)}.ib-row{grid-template-columns:48px 1fr 1fr;row-gap:4px}.ib-row>:nth-child(4){grid-column:2/4;color:var(--muted)}.ib-row>:nth-child(5){grid-column:2/4}.ib-head>:nth-child(n+4){display:none}.demo-tablist button{padding:10px 14px;font-size:14px}}

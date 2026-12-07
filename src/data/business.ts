@@ -25,6 +25,7 @@ export interface BizCopy {
   demoKicker: string;
   demoTitle: string;
   demoText: string;
+  demos: Record<"calc" | "responder" | "booking" | "catalog" | "inbox", { tab: string; title: string; text: string }>;
   stepsTitle: string;
   steps: { title: string; text: string }[];
   projectsTitle: string;
@@ -71,22 +72,29 @@ export const copy: Record<Lang, BizCopy> = {
   ro: {
     langLabel: "RO",
     otherLang: { href: "/ru", label: "RU" },
-    heroKicker: "SITE-URI · CALCULATOARE · CHAT-BOȚI",
-    heroTitle: ["Clientul vede prețul,", "voi primiți cererea."],
+    heroKicker: "SITE-URI · CALCULATOARE · BOȚI · AUTOMATIZĂRI",
+    heroTitle: ["Clientul primește răspuns imediat,", "voi primiți cererea gata."],
     heroText:
-      "Sunt Adrian, freelancer din Chișinău. Fac site-uri, calculatoare de preț și chat-boți pentru firme de mobilă, metal, construcții și producție, ca cererile să vină gata cu dimensiuni direct în Telegram.",
-    heroCta: "Încercați calculatorul",
+      "Sunt Adrian, freelancer din Chișinău. Fac site-uri, calculatoare de preț, programări online și boți AI pentru firme de mobilă, renovări, clinici stomatologice și servicii, ca nicio cerere să nu se piardă.",
+    heroCta: "Vedeți demo-urile",
     heroCta2: "Scrieți-mi",
     servicesTitle: "Ce pot face pentru firma voastră",
     services: [
-      { title: "Calculator de preț pe site", text: "Clientul introduce dimensiunile și vede un preț orientativ. Voi primiți cererea cu toate datele, gata pentru măsurare." },
-      { title: "Cereri direct în Telegram", text: "Formularele de pe site, Facebook sau Instagram ajung într-un singur loc, cu notificare imediată pentru manager." },
-      { title: "Chat-bot care răspunde seara", text: "Botul întreabă ce vrea clientul, dimensiunile și telefonul, iar dimineața managerul are totul pregătit." },
-      { title: "Site nou sau actualizat", text: "Site rapid, pe telefon, în română și rusă, cu lucrările voastre și un buton clar de cerere." },
+      { title: "Site cu calculator de preț", text: "Site rapid pe telefon, în română și rusă. Clientul vede un preț orientativ, voi primiți cererea cu toate datele." },
+      { title: "Bot AI care răspunde imediat", text: "Răspunde noaptea și în weekend, pune întrebări de clarificare, calculează prețul și predă cererea managerului." },
+      { title: "Programări online", text: "Clientul alege serviciul și ora liberă, primește memento, iar administratorul vede totul în Telegram." },
+      { title: "Toate cererile într-un loc", text: "Site, Instagram, WhatsApp și apelurile pierdute ajung într-un tabel, cu raport pentru proprietar în fiecare dimineață." },
     ],
     demoKicker: "DEMO LIVE",
-    demoTitle: "Încercați: așa ar arăta pe site-ul vostru",
-    demoText: "Alegeți produsul și dimensiunile. În dreapta vedeți mesajul pe care l-ar primi managerul în Telegram.",
+    demoTitle: "Încercați: așa ar arăta la voi",
+    demoText: "Cinci soluții pe care le pot pune pe site-ul sau în Telegram-ul vostru. Toate funcționează chiar aici, cu date de exemplu.",
+    demos: {
+      calc: { tab: "Calculator", title: "Calculator de preț pe site", text: "Alegeți produsul și dimensiunile. În dreapta e mesajul pe care l-ar primi managerul în Telegram." },
+      responder: { tab: "Răspuns la cereri", title: "Bot care răspunde la cerere în 1 minut", text: "Pentru renovări și bucătării: clarifică suprafața, varianta și termenul, spune intervalul de preț și ia telefonul." },
+      booking: { tab: "Programări", title: "Programare online fără telefoane", text: "Pentru stomatologii și service-uri auto: clientul alege serviciul și ora liberă, administratorul primește programarea." },
+      catalog: { tab: "Bot din catalog", title: "Bot care răspunde din prețurile voastre", text: "Botul a primit catalogul, lista de prețuri și condițiile de livrare. Răspunde doar din ele și arată sursa." },
+      inbox: { tab: "Automatizare", title: "Toate cererile într-un singur tabel", text: "Cererile din toate canalele se adună singure, iar proprietarul primește dimineața un raport scurt." },
+    },
     stepsTitle: "Cum lucrăm",
     steps: [
       { title: "Apel de 10 minute", text: "Îmi spuneți cum primiți acum comenzile și unde se pierde timpul." },
@@ -136,7 +144,7 @@ export const copy: Record<Lang, BizCopy> = {
     honestText:
       "Nu am încă nume mari în portofoliu și nu vreau să inventez. De aceea propun o schiță gratuită pe exemplul firmei voastre: vedeți rezultatul înainte să decideți.",
     contactTitle: "Vă arăt pe un exemplu în 10 minute",
-    contactText: "Scrieți-mi ce produceți și cum primiți acum comenzile. Răspund în aceeași zi.",
+    contactText: "Scrieți-mi cu ce se ocupă firma și cum primiți acum cererile. Răspund în aceeași zi.",
     emailLabel: "Email",
     phoneLabel: "Telefon",
     telegramLabel: "Telegram",
@@ -172,22 +180,29 @@ export const copy: Record<Lang, BizCopy> = {
   ru: {
     langLabel: "RU",
     otherLang: { href: "/ro", label: "RO" },
-    heroKicker: "САЙТЫ · КАЛЬКУЛЯТОРЫ · ЧАТ-БОТЫ",
-    heroTitle: ["Клиент видит цену,", "вы получаете заявку."],
+    heroKicker: "САЙТЫ · КАЛЬКУЛЯТОРЫ · БОТЫ · АВТОМАТИЗАЦИЯ",
+    heroTitle: ["Клиент получает ответ сразу,", "вы — готовую заявку."],
     heroText:
-      "Я Адриан, фрилансер из Кишинёва. Делаю сайты, калькуляторы стоимости и чат-боты для мебельщиков, металлистов, строителей и производителей, чтобы заявки приходили сразу с размерами в Telegram.",
-    heroCta: "Попробовать калькулятор",
+      "Я Адриан, фрилансер из Кишинёва. Делаю сайты, калькуляторы цены, онлайн-запись и ИИ-ботов для мебельщиков, ремонтных компаний, стоматологий и сервисов, чтобы ни одна заявка не терялась.",
+    heroCta: "Смотреть демо",
     heroCta2: "Написать мне",
     servicesTitle: "Что я могу сделать для вашей компании",
     services: [
-      { title: "Калькулятор цены на сайте", text: "Клиент вводит размеры и видит ориентировочную цену. Вы получаете заявку со всеми данными, готовую к замеру." },
-      { title: "Заявки сразу в Telegram", text: "Формы с сайта, Facebook и Instagram собираются в одном месте, менеджер получает уведомление сразу." },
-      { title: "Чат-бот, который отвечает вечером", text: "Бот спрашивает, что нужно клиенту, размеры и телефон, а утром у менеджера всё готово." },
-      { title: "Новый или обновлённый сайт", text: "Быстрый сайт для телефона на румынском и русском, с вашими работами и понятной кнопкой заявки." },
+      { title: "Сайт с калькулятором цены", text: "Быстрый сайт для телефона. Клиент сам видит ориентировочную цену, а вы получаете заявку со всеми размерами." },
+      { title: "ИИ-бот, который отвечает сразу", text: "Отвечает ночью и в выходные, задаёт уточняющие вопросы, считает цену и передаёт заявку менеджеру." },
+      { title: "Онлайн-запись", text: "Клиент выбирает услугу и свободное время, получает напоминание, а администратор видит всё в Telegram." },
+      { title: "Все заявки в одном месте", text: "Сайт, Instagram, WhatsApp и пропущенные звонки собираются в одну таблицу, а утром владельцу приходит отчёт." },
     ],
     demoKicker: "ЖИВОЕ ДЕМО",
-    demoTitle: "Попробуйте: так это выглядело бы на вашем сайте",
-    demoText: "Выберите изделие и размеры. Справа видно сообщение, которое получит менеджер в Telegram.",
+    demoTitle: "Попробуйте: так это выглядело бы у вас",
+    demoText: "Пять решений, которые я могу поставить на ваш сайт или в Telegram. Всё работает прямо здесь, на условных данных.",
+    demos: {
+      calc: { tab: "Калькулятор", title: "Калькулятор цены на сайте", text: "Выберите изделие и размеры. Справа — сообщение, которое получит менеджер в Telegram." },
+      responder: { tab: "Ответчик на заявки", title: "Бот, который отвечает на заявку за минуту", text: "Для ремонта и кухонь: уточняет площадь, вариант и сроки, называет вилку цены и берёт телефон." },
+      booking: { tab: "Онлайн-запись", title: "Запись без звонков", text: "Для стоматологий и автосервисов: клиент выбирает услугу и свободное время, администратор получает запись." },
+      catalog: { tab: "Бот по прайсу", title: "Бот, который отвечает по вашему прайсу", text: "Боту дали каталог, прайс и условия доставки. Он отвечает только по ним и показывает источник." },
+      inbox: { tab: "Автоматизация", title: "Все заявки в одной таблице", text: "Заявки из всех каналов собираются сами, а утром владелец получает короткий отчёт." },
+    },
     stepsTitle: "Как работаем",
     steps: [
       { title: "Звонок на 10 минут", text: "Рассказываете, как сейчас приходят заказы и где теряется время." },
@@ -237,7 +252,7 @@ export const copy: Record<Lang, BizCopy> = {
     honestText:
       "Громких имён в портфолио пока нет, и выдумывать я не хочу. Поэтому предлагаю бесплатный набросок на примере вашей компании: вы видите результат до того, как решите.",
     contactTitle: "Покажу на примере за 10 минут",
-    contactText: "Напишите, что вы производите и как сейчас принимаете заказы. Отвечу в тот же день.",
+    contactText: "Напишите, чем занимается компания и как вы сейчас принимаете заявки. Отвечу в тот же день.",
     emailLabel: "Email",
     phoneLabel: "Телефон",
     telegramLabel: "Telegram",
