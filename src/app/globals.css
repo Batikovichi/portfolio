@@ -263,3 +263,9 @@ html[data-theme="dark"] .pixel-backdrop canvas{opacity:.42}
 @media (max-width:700px){.pixel-dragon{top:9vh}.pixel-dragon svg{width:44px;height:30px}.pixel-backdrop canvas{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.pixel-dragon{animation:none;transform:translateX(calc(100vw - 110px))}.pixel-dragon svg,.pixel-dragon .dragon-up,.pixel-dragon .dragon-down{animation:none}.pixel-dragon .dragon-down{opacity:0}}
 .site-footer{position:relative;z-index:2}
+
+/* Hero shortcut pills */
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
+.hero-pills a{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);border-radius:100px;padding:10px 16px;font-size:15px;font-weight:600;transition:.15s}
+.hero-pills a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.demo-tabs{scroll-margin-top:96px}

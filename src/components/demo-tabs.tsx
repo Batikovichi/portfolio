@@ -1,21 +1,37 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Bot, Calculator, CalendarCheck, FileSpreadsheet, Inbox } from "lucide-react";
-import type { BizCopy, Lang } from "@/data/business";
+import { DEMO_ORDER, type BizCopy, type DemoId, type Lang } from "@/data/business";
 import { PriceCalculator } from "@/components/price-calculator";
 import { LeadResponderDemo } from "@/components/lead-responder-demo";
 import { BookingDemo } from "@/components/booking-demo";
 import { CatalogBotDemo } from "@/components/catalog-bot-demo";
 import { InboxDemo } from "@/components/inbox-demo";
 
-const ICONS = { calc: Calculator, responder: Bot, booking: CalendarCheck, catalog: FileSpreadsheet, inbox: Inbox };
-export type DemoId = keyof typeof ICONS;
-const ORDER: DemoId[] = ["calc", "responder", "booking", "catalog", "inbox"];
+const ICONS: Record<DemoId, typeof Calculator> = { calc: Calculator, responder: Bot, booking: CalendarCheck, catalog: FileSpreadsheet, inbox: Inbox };
+const ORDER = DEMO_ORDER;
 
 export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
   const [active, setActive] = useState<DemoId>("calc");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+
+  // Hero pills link to #demo-<id>: open that tab and scroll to the demo block.
+  useEffect(() => {
+    const open = () => {
+      const id = location.hash.replace("#demo-", "") as DemoId;
+      if (!ORDER.includes(id)) return;
+      setActive(id);
+      box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const first = setTimeout(open, 0); // a link from another page may already carry the hash
+    addEventListener("hashchange", open);
+    return () => {
+      clearTimeout(first);
+      removeEventListener("hashchange", open);
+    };
+  }, []);
 
   // Arrow keys move between tabs, as in the WAI-ARIA tabs pattern.
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -28,7 +44,7 @@ export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
   };
 
   return (
-    <div className="demo-tabs">
+    <div className="demo-tabs" ref={box}>
       <div className="demo-tablist" role="tablist" aria-label={t.demoKicker}>
         {ORDER.map((id, i) => {
           const Icon = ICONS[id];
