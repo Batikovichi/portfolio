@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const links = [{href:"/#work", label:"Work"},{href:"/#about", label:"About"},{href:"/#contact", label:"Contact"}];
+const links = [{href:"/#work", label:"Work"},{href:"/#about", label:"About"},{href:"/#contact", label:"Contact"},{href:"/ru", label:"RU"},{href:"/ro", label:"RO"}];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);

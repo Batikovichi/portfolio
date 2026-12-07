@@ -98,8 +98,8 @@ export const copy: Record<Lang, BizCopy> = {
     projects: [
       {
         name: "Site trilingv cu programări și CRM",
-        tag: "Butic de haine, Chișinău",
-        status: "Construit complet, lansarea publică în așteptare",
+        tag: "Proiect demonstrativ: butic de haine",
+        status: "Construit complet, proiect de studiu",
         text: "Site în română, rusă și engleză cu catalog și programare la probă, plus un panou pentru personal.",
         points: ["Programare pe stilist, zi și oră", "Istoricul clienților și preferințele lor", "Asistent AI pentru echipă"],
       },
@@ -199,8 +199,8 @@ export const copy: Record<Lang, BizCopy> = {
     projects: [
       {
         name: "Трёхъязычный сайт с записью и CRM",
-        tag: "Бутик одежды, Кишинёв",
-        status: "Полностью собран, ждёт публичного запуска",
+        tag: "Демо-проект: бутик одежды",
+        status: "Полностью собран, учебный проект",
         text: "Сайт на румынском, русском и английском с каталогом и записью на примерку, плюс панель для персонала.",
         points: ["Запись по стилисту, дню и времени", "История клиентов и их предпочтения", "AI-ассистент для команды"],
       },
