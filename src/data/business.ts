@@ -1,6 +1,8 @@
 // Client-facing copy for Moldovan businesses (RO / RU).
 // Keep claims honest: every project is a prototype or private build, no invented clients or results.
 
+import type { ProjectVisual as VisualType } from "@/data/projects";
+
 export type Lang = "ro" | "ru";
 
 export const contact = {
@@ -10,7 +12,9 @@ export const contact = {
   telegram: "batikovichi" as string,
 };
 
-type BizProject = { name: string; tag: string; status: string; text: string; points: string[] };
+// image: a screenshot in /public/projects (until there is one, the card shows a drawn concept).
+// link: a live demo URL; the "Open" button appears only when it is set.
+type BizProject = { name: string; status: string; text: string; visual: VisualType; image?: string; link?: string };
 
 export interface BizCopy {
   langLabel: string;
@@ -31,6 +35,7 @@ export interface BizCopy {
   projectsTitle: string;
   projectsAside: string;
   projects: BizProject[];
+  openDemo: string;
   honestTitle: string;
   honestText: string;
   contactTitle: string;
@@ -102,44 +107,15 @@ export const copy: Record<Lang, BizCopy> = {
       { title: "Lansare și suport", text: "Pun totul pe site, conectez Telegram și ajustez după primele cereri reale." },
     ],
     projectsTitle: "Proiecte pe care le-am construit",
-    projectsAside: "Lucrez ca freelancer de jumătate de an. Mai jos sunt proiecte reale, descrise exact așa cum sunt astăzi.",
+    projectsAside: "Proiecte reale, descrise exact așa cum sunt astăzi.",
     projects: [
-      {
-        name: "Site trilingv cu programări și CRM",
-        tag: "Proiect demonstrativ: butic de haine",
-        status: "Construit complet, proiect de studiu",
-        text: "Site în română, rusă și engleză cu catalog și programare la probă, plus un panou pentru personal.",
-        points: ["Programare pe stilist, zi și oră", "Istoricul clienților și preferințele lor", "Asistent AI pentru echipă"],
-      },
-      {
-        name: "Sistem de programări online",
-        tag: "BookFlow",
-        status: "Prototip funcțional",
-        text: "Clientul alege serviciul și ora liberă, iar sistemul nu permite două rezervări pe același interval.",
-        points: ["Ore calculate pe fusul orar al Chișinăului", "Pagină publică de rezervare", "Configurare rapidă pentru o afacere nouă"],
-      },
-      {
-        name: "Bot Telegram de programări",
-        tag: "Bot cu panou pentru proprietar",
-        status: "Versiune privată",
-        text: "Clienții aleg serviciul și ora direct în Telegram, iar proprietarul vede toate programările.",
-        points: ["Rezervare și anulare din chat", "Vedere a programărilor pentru proprietar", "Memento-uri automate"],
-      },
-      {
-        name: "Diagnostic de afacere",
-        tag: "Chestionar web în 3 limbi",
-        status: "Prototip",
-        text: "Un chestionar care găsește unde pierde timp sau bani afacerea și calculează efectul doar din cifrele introduse.",
-        points: ["Română, rusă, engleză", "Întrebări care se adaptează răspunsurilor", "Colectează contactele în baza de date"],
-      },
-      {
-        name: "Video promo cu AI",
-        tag: "Producție video automată",
-        status: "Funcționează local",
-        text: "Din fotografii și un text scurt se generează video vertical cu voce, subtitrări și animație.",
-        points: ["Format pentru Reels și TikTok", "Voce și subtitrări automate", "Două promo-uri de brand realizate"],
-      },
+      { name: "CRM pentru magazin", status: "Proiect demo", visual: "boutique", text: "Catalog, programare la probă și panou pentru personal." },
+      { name: "Programări online", status: "Prototip funcțional", visual: "bookflow", text: "Clientul alege singur serviciul și ora liberă." },
+      { name: "Bot Telegram de programări", status: "Versiune privată", visual: "beauty", text: "Programări și mementouri direct în Telegram." },
+      { name: "Diagnostic de afacere", status: "Prototip", visual: "diagnostic", text: "Un chestionar arată unde afacerea pierde timp și bani." },
+      { name: "Video promo cu AI", status: "Funcționează local", visual: "shorts", text: "Video vertical din poze și un text scurt." },
     ],
+    openDemo: "Deschide demo",
     honestTitle: "De ce scriu „prototip”",
     honestText:
       "Nu am încă nume mari în portofoliu și nu vreau să inventez. De aceea propun o schiță gratuită pe exemplul firmei voastre: vedeți rezultatul înainte să decideți.",
@@ -210,44 +186,15 @@ export const copy: Record<Lang, BizCopy> = {
       { title: "Запуск и поддержка", text: "Ставлю всё на сайт, подключаю Telegram и дорабатываю после первых реальных заявок." },
     ],
     projectsTitle: "Проекты, которые я сделал",
-    projectsAside: "Работаю фрилансером полгода. Ниже реальные проекты, описанные ровно такими, какие они сейчас.",
+    projectsAside: "Реальные проекты, описанные ровно такими, какие они сейчас.",
     projects: [
-      {
-        name: "Трёхъязычный сайт с записью и CRM",
-        tag: "Демо-проект: бутик одежды",
-        status: "Полностью собран, учебный проект",
-        text: "Сайт на румынском, русском и английском с каталогом и записью на примерку, плюс панель для персонала.",
-        points: ["Запись по стилисту, дню и времени", "История клиентов и их предпочтения", "AI-ассистент для команды"],
-      },
-      {
-        name: "Система онлайн-записи",
-        tag: "BookFlow",
-        status: "Рабочий прототип",
-        text: "Клиент выбирает услугу и свободное время, а система не даёт записать двоих на один слот.",
-        points: ["Время по часовому поясу Кишинёва", "Публичная страница записи", "Быстрая настройка для нового бизнеса"],
-      },
-      {
-        name: "Telegram-бот записи",
-        tag: "Бот с кабинетом владельца",
-        status: "Частная версия",
-        text: "Клиенты выбирают услугу и время прямо в Telegram, владелец видит все записи.",
-        points: ["Запись и отмена в чате", "Просмотр записей для владельца", "Автоматические напоминания"],
-      },
-      {
-        name: "Диагностика бизнеса",
-        tag: "Веб-опросник на 3 языках",
-        status: "Прототип",
-        text: "Опросник находит, где бизнес теряет время или деньги, и считает эффект только по введённым цифрам.",
-        points: ["Румынский, русский, английский", "Вопросы подстраиваются под ответы", "Сохраняет контакты в базу"],
-      },
-      {
-        name: "Промо-видео с AI",
-        tag: "Автоматический видеомонтаж",
-        status: "Работает локально",
-        text: "Из фотографий и короткого текста собирается вертикальное видео с голосом, субтитрами и анимацией.",
-        points: ["Формат для Reels и TikTok", "Голос и субтитры автоматически", "Сделано два промо для брендов"],
-      },
+      { name: "CRM для магазина", status: "Демо-проект", visual: "boutique", text: "Каталог, запись на примерку и панель для персонала." },
+      { name: "Онлайн-запись", status: "Рабочий прототип", visual: "bookflow", text: "Клиент сам выбирает услугу и свободное время." },
+      { name: "Telegram-бот записи", status: "Частная версия", visual: "beauty", text: "Запись и напоминания прямо в Telegram." },
+      { name: "Диагностика бизнеса", status: "Прототип", visual: "diagnostic", text: "Опросник показывает, где бизнес теряет время и деньги." },
+      { name: "Промо-видео с AI", status: "Работает локально", visual: "shorts", text: "Вертикальное видео из фото и короткого текста." },
     ],
+    openDemo: "Открыть демо",
     honestTitle: "Почему я пишу «прототип»",
     honestText:
       "Громких имён в портфолио пока нет, и выдумывать я не хочу. Поэтому предлагаю бесплатный набросок на примере вашей компании: вы видите результат до того, как решите.",
