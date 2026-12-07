@@ -15,8 +15,12 @@ export const contact = {
   telegram: "batikovichi" as string,
 };
 
-// Live BookFlow demo (fictional barbershop "Atelier 97"); the CRM opens from its "Демо-Админ" button.
+// Live BookFlow demo (fictional barbershop "Atelier 97").
+// ?view=admin / ?view=master open the CRM / master cabinet in demo mode once BookFlow reads
+// that parameter; until then BookFlow ignores it and shows its home page.
 const BOOKFLOW_DEMO = "https://remix-bookflow-ai-1-2-9803.ai.studio";
+const BOOKFLOW_CRM = `${BOOKFLOW_DEMO}/?view=admin`;
+const BOOKFLOW_MASTER = `${BOOKFLOW_DEMO}/?view=master`;
 
 // image: a screenshot in /public/projects (until there is one, the card shows a drawn concept).
 // link: a live demo URL; the "Open" button appears only when it is set.
@@ -115,8 +119,8 @@ export const copy: Record<Lang, BizCopy> = {
     projectsAside: "Proiecte reale, descrise exact așa cum sunt astăzi.",
     projects: [
       { name: "Site de barbershop cu programare", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-site.webp", link: BOOKFLOW_DEMO, text: "Clientul alege serviciul, meșterul și ora în câteva clicuri." },
-      { name: "CRM pentru proprietar", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_DEMO, text: "Programări, încasări și gradul de ocupare pe un singur ecran." },
-      { name: "Cabinetul meșterului", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_DEMO, text: "Programările zilei, câștigul și notificări în Telegram." },
+      { name: "CRM pentru proprietar", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_CRM, text: "Programări, încasări și gradul de ocupare pe un singur ecran." },
+      { name: "Cabinetul meșterului", status: "Proiect demo", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_MASTER, text: "Programările zilei, câștigul și notificări în Telegram." },
       { name: "Bot Telegram de programări", status: "Versiune privată", visual: "beauty", text: "Programări și mementouri direct în Telegram." },
       { name: "Diagnostic de afacere", status: "Prototip", visual: "diagnostic", text: "Un chestionar arată unde afacerea pierde timp și bani." },
     ],
@@ -193,8 +197,8 @@ export const copy: Record<Lang, BizCopy> = {
     projectsAside: "Реальные проекты, описанные ровно такими, какие они сейчас.",
     projects: [
       { name: "Сайт барбершопа с записью", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-site.webp", link: BOOKFLOW_DEMO, text: "Клиент выбирает услугу, мастера и время в пару кликов." },
-      { name: "CRM для владельца", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_DEMO, text: "Записи, выручка и загрузка мастеров на одном экране." },
-      { name: "Кабинет мастера", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_DEMO, text: "Записи на день, заработок и уведомления в Telegram." },
+      { name: "CRM для владельца", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-crm.webp", link: BOOKFLOW_CRM, text: "Записи, выручка и загрузка мастеров на одном экране." },
+      { name: "Кабинет мастера", status: "Демо-проект", visual: "bookflow", image: "/projects/bookflow-master.webp", link: BOOKFLOW_MASTER, text: "Записи на день, заработок и уведомления в Telegram." },
       { name: "Telegram-бот записи", status: "Частная версия", visual: "beauty", text: "Запись и напоминания прямо в Telegram." },
       { name: "Диагностика бизнеса", status: "Прототип", visual: "diagnostic", text: "Опросник показывает, где бизнес теряет время и деньги." },
     ],
