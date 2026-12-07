@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Manrope, Onest } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Both fonts include Cyrillic and Latin Extended (ă, ș, ț), so RU and RO text never falls back to Arial mid-word.
+const display = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-display", display: "swap" });
+const body = Onest({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body", display: "swap" });
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {

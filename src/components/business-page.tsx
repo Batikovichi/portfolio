@@ -3,6 +3,8 @@ import { ArrowDown, ArrowUpRight, Calculator, Bot, CalendarCheck, Inbox, Message
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
+import { PixelBackdrop } from "@/components/pixel-backdrop";
+import { ProjectVisual } from "@/components/project-visual";
 import { contact, copy, type Lang } from "@/data/business";
 
 const serviceIcons = [Calculator, Bot, CalendarCheck, Inbox];
@@ -11,6 +13,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <main className="biz" lang={lang}>
+      <PixelBackdrop />
       <section className="container biz-hero">
         <div className="biz-topline">
           <span className="eyebrow">{t.heroKicker}</span>
@@ -87,18 +90,26 @@ export function BusinessPage({ lang }: { lang: Lang }) {
         <div className="biz-projects">
           {t.projects.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.04}>
-              <article className="biz-card biz-project">
-                <div className="biz-project-top">
-                  <span>{p.tag}</span>
-                  <span className="status-badge">{p.status}</span>
+              <article className="biz-project">
+                <div className="biz-project-media">
+                  {p.image ? (
+                    // Plain <img>: screenshots are small static files in /public/projects.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.image} alt={p.name} loading="lazy" />
+                  ) : (
+                    <ProjectVisual type={p.visual} compact />
+                  )}
                 </div>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-                <ul>
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
+                <div className="biz-project-body">
+                  <span className="status-badge">{p.status}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  {p.link && (
+                    <a className="biz-project-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                      {t.openDemo} <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
               </article>
             </Reveal>
           ))}
