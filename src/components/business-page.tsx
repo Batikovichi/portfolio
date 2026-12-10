@@ -1,26 +1,19 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Calculator, Bot, CalendarCheck, Inbox, MessageSquareText, Mail, Phone, Send } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
-import { PixelBackdrop } from "@/components/pixel-backdrop";
+import { LaptopServices } from "@/components/laptop-services";
 import { ProjectVisual } from "@/components/project-visual";
 import { contact, copy, DEMO_ORDER, type Lang } from "@/data/business";
-
-const serviceIcons = [Calculator, Bot, CalendarCheck, Inbox];
 
 export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <main className="biz" lang={lang}>
-      <PixelBackdrop />
       <section className="container biz-hero">
         <div className="biz-topline">
           <span className="eyebrow">Adrian · Chișinău</span>
-          <nav className="biz-lang" aria-label="Language">
-            <span aria-current="page">{t.langLabel}</span>
-            <Link href={t.otherLang.href}>{t.otherLang.label}</Link>
-          </nav>
         </div>
         <h1>
           {t.heroTitle[0]}
@@ -49,25 +42,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="section container">
-        <h2 className="biz-h2">{t.servicesTitle}</h2>
-        <div className="biz-services">
-          {t.services.map((s, i) => {
-            const Icon = serviceIcons[i] ?? MessageSquareText;
-            return (
-              <Reveal key={s.title} delay={i * 0.05}>
-                <div className="biz-card">
-                  <span className="capability-icon">
-                    <Icon size={22} />
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
+      <LaptopServices t={t} />
 
       <section id="demo" className="section biz-demo">
         <div className="container">
@@ -91,7 +66,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
         </ol>
       </section>
 
-      <section className="section container">
+      <section id="projects" className="section container">
         <h2 className="biz-h2">{t.projectsTitle}</h2>
         <p className="biz-sub">{t.projectsAside}</p>
         <div className="biz-projects">
@@ -146,7 +121,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
               </a>
             )}
           </div>
-          <Link className="biz-dev-link" href="/">
+          <Link className="biz-dev-link" href="/dev">
             {t.devPortfolio} <ArrowUpRight size={15} />
           </Link>
         </div>
