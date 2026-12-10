@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Mail, PenTool, Phone, PhoneCall, Rocket, Send } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
 import { LaptopServices } from "@/components/laptop-services";
+import { PixelBackdrop } from "@/components/pixel-backdrop";
 import { ProjectVisual } from "@/components/project-visual";
 import { contact, copy, type Lang } from "@/data/business";
+
+const STEP_ICONS = [PhoneCall, PenTool, Rocket];
 
 export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <main className="biz" lang={lang}>
+      <PixelBackdrop />
       <LaptopServices t={t} />
 
       <section id="demo" className="section biz-demo">
@@ -23,15 +27,38 @@ export function BusinessPage({ lang }: { lang: Lang }) {
 
       <section className="section container">
         <h2 className="biz-h2">{t.stepsTitle}</h2>
-        <ol className="biz-steps">
-          {t.steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="biz-step-n">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="biz-steps-wrap">
+          <ol className="biz-steps">
+            {t.steps.map((s, i) => {
+              const Icon = STEP_ICONS[i] ?? PhoneCall;
+              return (
+                <li key={s.title}>
+                  <div className="biz-step-top">
+                    <span className="biz-step-icon">
+                      <Icon size={22} />
+                    </span>
+                    <span className="biz-step-tag">{s.tag}</span>
+                  </div>
+                  <span className="biz-step-n">0{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="biz-steps-cta">
+            <h3>{t.stepsCta.title}</h3>
+            <p>{t.stepsCta.text}</p>
+            <a href={`https://t.me/${contact.telegram}`} target="_blank" rel="noopener noreferrer">
+              <Send size={18} /> {t.stepsCta.button}
+            </a>
+            {contact.phone && (
+              <a className="ghost" href={`tel:${contact.phone}`}>
+                <Phone size={18} /> {contact.phone}
+              </a>
+            )}
+          </div>
+        </div>
       </section>
 
       <section id="projects" className="section container">

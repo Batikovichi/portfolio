@@ -41,7 +41,8 @@ export interface BizCopy {
   demoText: string;
   demos: Record<DemoId, { tab: string; title: string; text: string }>;
   stepsTitle: string;
-  steps: { title: string; text: string }[];
+  steps: { title: string; text: string; tag: string }[];
+  stepsCta: { title: string; text: string; button: string };
   projectsTitle: string;
   projectsAside: string;
   projects: BizProject[];
@@ -111,10 +112,11 @@ export const copy: Record<Lang, BizCopy> = {
     },
     stepsTitle: "Cum lucrăm",
     steps: [
-      { title: "Apel de 10 minute", text: "Îmi spuneți cum primiți acum comenzile și unde se pierde timpul." },
-      { title: "Schiță gratuită", text: "Fac o schiță pe exemplul firmei voastre. Dacă nu vă convine, nu pierdeți nimic." },
-      { title: "Lansare și suport", text: "Pun totul pe site, conectez Telegram și ajustez după primele cereri reale." },
+      { title: "Apel de 10 minute", text: "Îmi spuneți cum primiți acum comenzile și unde se pierde timpul.", tag: "10 minute" },
+      { title: "Schiță gratuită", text: "Fac o schiță pe exemplul firmei voastre. Dacă nu vă convine, nu pierdeți nimic.", tag: "1–2 zile" },
+      { title: "Lansare și suport", text: "Pun totul pe site, conectez Telegram și ajustez după primele cereri reale.", tag: "după lansare" },
     ],
+    stepsCta: { title: "Începem cu un apel?", text: "Fără obligații: aflați ce se poate face și cât ar costa.", button: "Scrieți în Telegram" },
     projectsTitle: "Proiecte pe care le-am construit",
     projectsAside: "Proiecte reale, descrise exact așa cum sunt astăzi.",
     projects: [
@@ -189,10 +191,11 @@ export const copy: Record<Lang, BizCopy> = {
     },
     stepsTitle: "Как работаем",
     steps: [
-      { title: "Звонок на 10 минут", text: "Рассказываете, как сейчас приходят заказы и где теряется время." },
-      { title: "Бесплатный набросок", text: "Делаю набросок на примере вашей компании. Не подойдёт — вы ничего не теряете." },
-      { title: "Запуск и поддержка", text: "Ставлю всё на сайт, подключаю Telegram и дорабатываю после первых реальных заявок." },
+      { title: "Звонок на 10 минут", text: "Рассказываете, как сейчас приходят заказы и где теряется время.", tag: "10 минут" },
+      { title: "Бесплатный набросок", text: "Делаю набросок на примере вашей компании. Не подойдёт — вы ничего не теряете.", tag: "1–2 дня" },
+      { title: "Запуск и поддержка", text: "Ставлю всё на сайт, подключаю Telegram и дорабатываю после первых реальных заявок.", tag: "после запуска" },
     ],
+    stepsCta: { title: "Начнём со звонка?", text: "Без обязательств: узнаете, что можно сделать и сколько это будет стоить.", button: "Написать в Telegram" },
     projectsTitle: "Проекты, которые я сделал",
     projectsAside: "Реальные проекты, описанные ровно такими, какие они сейчас.",
     projects: [
