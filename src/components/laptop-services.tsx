@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Bot, Calculator, CalendarCheck, Inbox } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Bot, Calculator, CalendarCheck, Inbox } from "lucide-react";
 import type { BizCopy } from "@/data/business";
 
 const ICONS = [Calculator, Bot, CalendarCheck, Inbox];
@@ -46,7 +46,7 @@ export function LaptopServices({ t }: { t: BizCopy }) {
 
       const opening = span(p, 0.06, 0.42); // cover lifts, then the lid rises
       const zoom = span(p, 0.46, 0.82);
-      const show = span(p, 0.8, 0.93);
+      const show = span(p, 0.8, 0.9);
 
       // Laptop screen size before the zoom.
       const lw = Math.min(vw * (vw < 700 ? 0.8 : 0.56), 680);
@@ -75,8 +75,8 @@ export function LaptopServices({ t }: { t: BizCopy }) {
       deck.style.transform = `translate(-50%, ${hinge}px) scale(${sx / (lw / vw)})`;
       deck.style.opacity = String(1 - zoom);
 
-      content.style.opacity = String(show);
-      content.style.transform = `translateY(${(1 - show) * 24}px)`;
+      // Text is on the screen as soon as the lid rises; it sharpens as the screen grows.
+      content.style.opacity = String(Math.max(lidK, show));
       hint.style.opacity = String(1 - span(p, 0, 0.08));
     };
     const onScroll = () => {
@@ -105,9 +105,9 @@ export function LaptopServices({ t }: { t: BizCopy }) {
           <div className="lp-lid">
             <div className="lp-screen">
               <div className="lp-content container">
-                <h2 id="lp-title" className="biz-h2">
-                  {t.servicesTitle}
-                </h2>
+                <h1 id="lp-title" className="lp-title">
+                  {t.heroTitle[0]} <em>{t.heroTitle[1]}</em>
+                </h1>
                 <div className="lp-grid">
                   {t.services.map((s, i) => {
                     const Icon = ICONS[i] ?? Calculator;
@@ -121,6 +121,14 @@ export function LaptopServices({ t }: { t: BizCopy }) {
                       </div>
                     );
                   })}
+                </div>
+                <div className="lp-actions">
+                  <a className="lp-btn primary" href="#demo">
+                    {t.heroCta} <ArrowDown size={17} />
+                  </a>
+                  <a className="lp-btn" href="#contact">
+                    {t.heroCta2} <ArrowUpRight size={17} />
+                  </a>
                 </div>
               </div>
             </div>

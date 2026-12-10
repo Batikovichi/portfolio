@@ -1,47 +1,15 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Mail, Phone, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Mail, Phone, Send } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
 import { LaptopServices } from "@/components/laptop-services";
 import { ProjectVisual } from "@/components/project-visual";
-import { contact, copy, DEMO_ORDER, type Lang } from "@/data/business";
+import { contact, copy, type Lang } from "@/data/business";
 
 export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <main className="biz" lang={lang}>
-      <section className="container biz-hero">
-        <div className="biz-topline">
-          <span className="eyebrow">Adrian · Chișinău</span>
-        </div>
-        <h1>
-          {t.heroTitle[0]}
-          <br />
-          <em>{t.heroTitle[1]}</em>
-        </h1>
-        <p className="biz-lead">{t.heroText}</p>
-        <div className="hero-pills">
-          {DEMO_ORDER.map((id) => (
-            <a key={id} href={`#demo-${id}`}>
-              {t.demos[id].tab}
-            </a>
-          ))}
-        </div>
-        <div className="hero-actions">
-          <Button asChild>
-            <a href="#demo">
-              {t.heroCta} <ArrowDown size={17} />
-            </a>
-          </Button>
-          <Button asChild variant="ghost">
-            <a href="#contact">
-              {t.heroCta2} <ArrowUpRight size={17} />
-            </a>
-          </Button>
-        </div>
-      </section>
-
       <LaptopServices t={t} />
 
       <section id="demo" className="section biz-demo">
