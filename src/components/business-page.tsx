@@ -1,73 +1,20 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Calculator, Bot, CalendarCheck, Inbox, MessageSquareText, Mail, Phone, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Mail, PenTool, Phone, PhoneCall, Rocket, Send } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { DemoTabs } from "@/components/demo-tabs";
+import { LaptopServices } from "@/components/laptop-services";
 import { PixelBackdrop } from "@/components/pixel-backdrop";
 import { ProjectVisual } from "@/components/project-visual";
-import { contact, copy, DEMO_ORDER, type Lang } from "@/data/business";
+import { contact, copy, type Lang } from "@/data/business";
 
-const serviceIcons = [Calculator, Bot, CalendarCheck, Inbox];
+const STEP_ICONS = [PhoneCall, PenTool, Rocket];
 
 export function BusinessPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <main className="biz" lang={lang}>
       <PixelBackdrop />
-      <section className="container biz-hero">
-        <div className="biz-topline">
-          <span className="eyebrow">Adrian · Chișinău</span>
-          <nav className="biz-lang" aria-label="Language">
-            <span aria-current="page">{t.langLabel}</span>
-            <Link href={t.otherLang.href}>{t.otherLang.label}</Link>
-          </nav>
-        </div>
-        <h1>
-          {t.heroTitle[0]}
-          <br />
-          <em>{t.heroTitle[1]}</em>
-        </h1>
-        <p className="biz-lead">{t.heroText}</p>
-        <div className="hero-pills">
-          {DEMO_ORDER.map((id) => (
-            <a key={id} href={`#demo-${id}`}>
-              {t.demos[id].tab}
-            </a>
-          ))}
-        </div>
-        <div className="hero-actions">
-          <Button asChild>
-            <a href="#demo">
-              {t.heroCta} <ArrowDown size={17} />
-            </a>
-          </Button>
-          <Button asChild variant="ghost">
-            <a href="#contact">
-              {t.heroCta2} <ArrowUpRight size={17} />
-            </a>
-          </Button>
-        </div>
-      </section>
-
-      <section className="section container">
-        <h2 className="biz-h2">{t.servicesTitle}</h2>
-        <div className="biz-services">
-          {t.services.map((s, i) => {
-            const Icon = serviceIcons[i] ?? MessageSquareText;
-            return (
-              <Reveal key={s.title} delay={i * 0.05}>
-                <div className="biz-card">
-                  <span className="capability-icon">
-                    <Icon size={22} />
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
+      <LaptopServices t={t} />
 
       <section id="demo" className="section biz-demo">
         <div className="container">
@@ -80,18 +27,41 @@ export function BusinessPage({ lang }: { lang: Lang }) {
 
       <section className="section container">
         <h2 className="biz-h2">{t.stepsTitle}</h2>
-        <ol className="biz-steps">
-          {t.steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="biz-step-n">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="biz-steps-wrap">
+          <ol className="biz-steps">
+            {t.steps.map((s, i) => {
+              const Icon = STEP_ICONS[i] ?? PhoneCall;
+              return (
+                <li key={s.title}>
+                  <div className="biz-step-top">
+                    <span className="biz-step-icon">
+                      <Icon size={22} />
+                    </span>
+                    <span className="biz-step-tag">{s.tag}</span>
+                  </div>
+                  <span className="biz-step-n">0{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="biz-steps-cta">
+            <h3>{t.stepsCta.title}</h3>
+            <p>{t.stepsCta.text}</p>
+            <a href={`https://t.me/${contact.telegram}`} target="_blank" rel="noopener noreferrer">
+              <Send size={18} /> {t.stepsCta.button}
+            </a>
+            {contact.phone && (
+              <a className="ghost" href={`tel:${contact.phone}`}>
+                <Phone size={18} /> {contact.phone}
+              </a>
+            )}
+          </div>
+        </div>
       </section>
 
-      <section className="section container">
+      <section id="projects" className="section container">
         <h2 className="biz-h2">{t.projectsTitle}</h2>
         <p className="biz-sub">{t.projectsAside}</p>
         <div className="biz-projects">
@@ -146,7 +116,7 @@ export function BusinessPage({ lang }: { lang: Lang }) {
               </a>
             )}
           </div>
-          <Link className="biz-dev-link" href="/">
+          <Link className="biz-dev-link" href="/dev">
             {t.devPortfolio} <ArrowUpRight size={15} />
           </Link>
         </div>

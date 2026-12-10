@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
  */
 
 const CELL = 14;
-const GREENS = ["#b9db9b", "#8fc074", "#6f9a63", "#4f7d45", "#d7ebc4"];
+const GREENS = ["#2f5233", "#4a6b4c", "#6d8a6a", "#a8bfa2", "#1f3a26"];
 
 // Cheap deterministic hash, so every pixel keeps its colour and place between frames.
 const hash = (x: number, y: number) => {
