@@ -100,7 +100,7 @@ export const copy: Record<Lang, BizCopy> = {
       { title: "Programări online", text: "Clientul alege serviciul și ora liberă, primește memento, iar administratorul vede totul în Telegram." },
       { title: "Toate cererile într-un loc", text: "Site, Instagram, WhatsApp și apelurile pierdute ajung într-un tabel, cu raport pentru proprietar în fiecare dimineață." },
     ],
-    demoKicker: "DEMO LIVE",
+    demoKicker: "Demo live",
     demoTitle: "Încercați: așa ar arăta la voi",
     demoText: "Cinci soluții pe care le pot pune pe site-ul sau în Telegram-ul vostru. Toate funcționează chiar aici, cu date de exemplu.",
     demos: {
@@ -179,7 +179,7 @@ export const copy: Record<Lang, BizCopy> = {
       { title: "Онлайн-запись", text: "Клиент выбирает услугу и свободное время, получает напоминание, а администратор видит всё в Telegram." },
       { title: "Все заявки в одном месте", text: "Сайт, Instagram, WhatsApp и пропущенные звонки собираются в одну таблицу, а утром владельцу приходит отчёт." },
     ],
-    demoKicker: "ЖИВОЕ ДЕМО",
+    demoKicker: "Живое демо",
     demoTitle: "Попробуйте: так это выглядело бы у вас",
     demoText: "Пять решений, которые я могу поставить на ваш сайт или в Telegram. Всё работает прямо здесь, на условных данных.",
     demos: {
