@@ -53,7 +53,10 @@ export function LaptopServices({ t }: { t: BizCopy }) {
       const lh = lw * 0.62;
       const sx = lw / vw + (1 - lw / vw) * zoom;
       const sy = lh / vh + (1 - lh / vh) * zoom;
-      const lift = (1 - zoom) * -vh * 0.06; // keep the closed laptop a bit above centre
+      // Closed, the laptop is just its base, so centre the base; open, centre the whole laptop.
+      const liftClosed = -lh / 2 - lh * 0.17;
+      const liftOpen = -vh * 0.06;
+      const lift = (1 - zoom) * (liftClosed + (liftOpen - liftClosed) * opening);
 
       rig.style.transform = `translateY(${lift}px) scale(${sx}, ${sy})`;
       // Lid: first half of the opening, the cover (closed lid seen from above) folds up
@@ -100,9 +103,11 @@ export function LaptopServices({ t }: { t: BizCopy }) {
             <span>a.</span>
           </div>
           <div className="lp-keys" />
+          <div className="lp-floor" />
         </div>
         <div className="lp-rig">
           <div className="lp-lid">
+            <i className="lp-cam" />
             <div className="lp-screen">
               <div className="lp-content container">
                 <h1 id="lp-title" className="lp-title">
@@ -114,7 +119,7 @@ export function LaptopServices({ t }: { t: BizCopy }) {
                     return (
                       <div key={s.title} className="lp-card">
                         <span className="capability-icon">
-                          <Icon size={20} />
+                          <Icon size={20} strokeWidth={1.5} />
                         </span>
                         <h3>{s.title}</h3>
                         <p>{s.text}</p>

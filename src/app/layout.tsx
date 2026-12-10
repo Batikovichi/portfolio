@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+// Both cover Cyrillic and Latin Extended (ă, ș, ț), so RU and RO never fall back mid-word.
+const display = Cormorant_Garamond({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
+const body = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body", display: "swap" });
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
@@ -24,5 +28,5 @@ export const metadata: Metadata = {
 const themeScript = `try{const saved=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}} /></head><body id="top"><SiteHeader/>{children}<SiteFooter/></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}} /></head><body className={`${display.variable} ${body.variable}`} id="top"><SiteHeader/>{children}<SiteFooter/></body></html>;
 }
