@@ -144,10 +144,11 @@ export function StoryScroll({ s, waHref, pricesHref }: Props) {
       set(phone, { transform: `translate(${hx.toFixed(1)} ${(hy + k * 4).toFixed(1)}) rotate(${lerp(-12, 90, k).toFixed(1)}) scale(${lerp(1, 0.42, k).toFixed(2)} 1)` });
     };
     const clientArm = (k: number) => {
-      const ex = lerp(410, 384, k);
-      const ey = lerp(304, 302, k);
-      const hx = lerp(408, 340, k);
-      const hy = lerp(338, 312, k);
+      // Hangs at his side, then reaches out to meet the programmer's hand at (341, 302).
+      const ex = lerp(410, 388, k);
+      const ey = lerp(304, 294, k);
+      const hx = lerp(408, 341, k);
+      const hy = lerp(338, 302, k);
       set(ca1, { x2: ex.toFixed(1), y2: ey.toFixed(1) });
       set(ca2, { x1: ex.toFixed(1), y1: ey.toFixed(1), x2: hx.toFixed(1), y2: hy.toFixed(1) });
       set(ch, { cx: hx.toFixed(1), cy: hy.toFixed(1) });

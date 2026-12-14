@@ -129,21 +129,21 @@ function ru(p: MarketPrices): BizCopy {
   const e = (n: number | null) => eur(n, "ru");
   return {
     meta: {
-      home: { title: "Сайты, калькуляторы цены и ИИ-боты для бизнеса", description: "Адриан, фрилансер из Кишинёва: сайты с калькулятором цены, ИИ-боты и онлайн-запись. Заявки сразу в WhatsApp. Срок 2–3 дня, набросок бесплатно." },
+      home: { title: "Сайты, калькуляторы цены и ИИ-боты для бизнеса", description: "Адриан, фрилансер из Кишинёва: сайты с калькулятором цены, ИИ-боты и онлайн-запись. Заявки сразу в WhatsApp. Набросок бесплатно." },
       services: { title: "Услуги: сайты, калькуляторы, ИИ-боты", description: "Что я делаю для мастеров и малого бизнеса в Молдове: сайт, калькулятор цены, ИИ-бот, онлайн-запись и сбор заявок." },
       work: { title: "Работы: демо-сайты для бизнеса", description: "Демо-сайты, которые я сделал для мастеров и компаний из Молдовы: мебель, ремонт, отдых." },
-      prices: { title: "Цены на сайт, калькулятор и ИИ-бота", description: `Сайт — ${e(p.site)}, с калькулятором — ${e(p.calc)}, с ИИ-ботом — ${e(p.bot)}. Срок 2–3 дня, оплата 50/50.` },
+      prices: { title: "Цены на сайт, калькулятор и ИИ-бота", description: `Сайт — ${e(p.site)}, с калькулятором — ${e(p.calc)}, с ИИ-ботом — ${e(p.bot)}. Оплата 50/50.` },
     },
     nav: { services: "Услуги", work: "Работы", demo: "Демо", prices: "Цены", faq: "Вопросы", contact: "Контакты", cta: "Написать", allServices: "Все услуги", menu: "Меню" },
     wa: "Здравствуйте, Адриан! Хочу сайт для своего бизнеса.",
     hero: {
       kicker: "Адриан · Кишинёв · сайты, калькуляторы, ИИ-боты",
-      title: ["Сайты и боты для мастеров", "за 2–3 дня."],
+      title: ["Сайты и боты для мастеров,", "которые приносят заявки."],
       text: "Делаю сайты, калькуляторы цены и ИИ-ботов для мастеров и малого бизнеса. Клиент видит ваши работы и цену, а заявка приходит вам в WhatsApp.",
       cta: "Написать в WhatsApp",
       cta2: "Смотреть работы",
       priceLabel: "Сайт",
-      facts: ["Срок 2–3 дня", "Оплата 50/50", "RU · RO · EN"],
+      facts: ["Под ключ", "Оплата 50/50", "RU · RO · EN"],
       free: "Набросок — бесплатно",
       freeNote: "Покажу первый экран на примере вашей компании до оплаты.",
       stripLabel: "Демо-сайты, которые я сделал",
@@ -163,12 +163,12 @@ function ru(p: MarketPrices): BizCopy {
       title: ["Что я делаю,", "чтобы заявки не терялись?"],
       intro: "Листайте — покажу, как рождается ваш сайт",
       chapters: [
-        { tag: "10 минут", title: "Созваниваемся", text: "Узнаю, чем вы занимаетесь, как сейчас приходят заявки и где теряются клиенты." },
-        { tag: "1–2 дня", title: "Собираю сайт", text: "Ваши работы, цены и понятная кнопка WhatsApp. Набросок первого экрана — бесплатно." },
+        { tag: "знакомство", title: "Созваниваемся", text: "Узнаю, чем вы занимаетесь, как сейчас приходят заявки и где теряются клиенты." },
+        { tag: "сборка", title: "Собираю сайт", text: "Ваши работы, цены и понятная кнопка WhatsApp. Набросок первого экрана — бесплатно." },
         { tag: "по желанию", title: "Калькулятор и ИИ-бот", text: "Клиент сам видит цену, а бот отвечает ночью и в выходные." },
         { tag: "сразу", title: "Заявки — вам в WhatsApp", text: "Каждая заявка приходит на телефон с размерами и контактами." },
       ],
-      finalTitle: "Сайт готов за 2–3 дня",
+      finalTitle: "Сайт запущен — заявки идут к вам",
       finalText: "Вы проверяете, платите вторую половину — и сайт начинает работать на вас.",
       cta: "Написать в WhatsApp",
       cta2: "Цены",
@@ -186,7 +186,7 @@ function ru(p: MarketPrices): BizCopy {
       seeWork: "Смотреть работы",
       from: "Цена",
       items: [
-        { id: "site", title: "Сайт для мастера или компании", text: "Быстрый сайт для телефона: ваши работы, услуги, цены и кнопка WhatsApp.", who: "Мебель на заказ, ремонт, стройка, сервисы, отдых.", features: ["Фото работ и цены", "Версии на RU и RO", "Кнопка WhatsApp или Telegram", "Готово за 2–3 дня"], plan: 0 },
+        { id: "site", title: "Сайт для мастера или компании", text: "Быстрый сайт для телефона: ваши работы, услуги, цены и кнопка WhatsApp.", who: "Мебель на заказ, ремонт, стройка, сервисы, отдых.", features: ["Фото работ и цены", "Версии на RU и RO", "Кнопка WhatsApp или Telegram"], plan: 0 },
         { id: "calc", title: "Калькулятор цены", text: "Клиент вводит размеры и сразу видит ориентировочную цену по вашему прайсу.", who: "Кухни, шкафы, ворота, заборы, полы, ремонт по м².", features: ["Считает по вашим ценам", "Заявка приходит с расчётом и размерами", "Меньше звонков «сколько стоит»"], plan: 1, demo: "calc" },
         { id: "bot", title: "ИИ-бот для ответов", text: "Отвечает клиентам ночью и в выходные, уточняет детали и передаёт заявку вам.", who: "Тем, кому пишут вечером и в выходные.", features: ["Отвечает только по вашему прайсу", "Уточняет размеры, сроки, телефон", "Передаёт заявку менеджеру"], plan: 2, demo: "responder" },
         { id: "booking", title: "Онлайн-запись", text: "Клиент выбирает услугу и свободное время, получает напоминание.", who: "Салоны, барбершопы, стоматологии, автосервисы.", features: ["Без двойных записей", "Напоминания клиентам", "Записи видны администратору"], demo: "booking" },
@@ -234,9 +234,9 @@ function ru(p: MarketPrices): BizCopy {
     stepsKicker: "Процесс",
     stepsTitle: "Как работаем",
     steps: [
-      { title: "Пишете мне", text: "Рассказываете, чем занимаетесь и как сейчас приходят заявки.", tag: "10 минут" },
-      { title: "Бесплатный набросок", text: "Делаю первый экран на примере вашей компании. Не подойдёт — вы ничего не теряете.", tag: "1–2 дня" },
-      { title: "Сборка сайта", text: "Предоплата 50%. Собираю сайт с вашими фото, ценами и контактами.", tag: "2–3 дня" },
+      { title: "Пишете мне", text: "Рассказываете, чем занимаетесь и как сейчас приходят заявки.", tag: "старт" },
+      { title: "Бесплатный набросок", text: "Делаю первый экран на примере вашей компании. Не подойдёт — вы ничего не теряете.", tag: "бесплатно" },
+      { title: "Сборка сайта", text: "Предоплата 50%. Собираю сайт с вашими фото, ценами и контактами.", tag: "предоплата 50%" },
       { title: "Запуск", text: "Вы проверяете и платите вторые 50%. Подключаю заявки и дорабатываю после первых реальных клиентов.", tag: "после запуска" },
     ],
     pricing: {
@@ -251,7 +251,7 @@ function ru(p: MarketPrices): BizCopy {
         { name: "Сайт + ИИ-бот", text: "Отвечает клиентам, пока вы работаете.", features: ["Всё, что в «Сайте»", "Бот отвечает по вашим ценам и условиям", "Передаёт заявку вам"] },
       ],
       cta: "Обсудить в WhatsApp",
-      terms: ["Срок 2–3 дня", "Оплата 50/50: до старта и после запуска", "Набросок до оплаты — бесплатно"],
+      terms: ["Оплата 50/50: до старта и после запуска", "Набросок до оплаты — бесплатно"],
       more: "Подробнее о ценах",
       compareTitle: "Что входит",
       compare: [
@@ -260,7 +260,6 @@ function ru(p: MarketPrices): BizCopy {
         { label: "Кнопка WhatsApp", cells: [true, true, true] },
         { label: "Калькулятор цены", cells: [false, true, false] },
         { label: "ИИ-бот, отвечает 24/7", cells: [false, false, true] },
-        { label: "Срок", cells: ["2–3 дня", "2–3 дня", "2–3 дня"] },
       ],
     },
     faq: {
@@ -268,7 +267,6 @@ function ru(p: MarketPrices): BizCopy {
       title: "Вопросы перед заказом",
       items: [
         { q: "Сколько стоит сайт?", a: `Сайт — ${e(p.site)}, сайт с калькулятором цены — ${e(p.calc)}, сайт с ИИ-ботом — ${e(p.bot)} и ${e(p.monthly)} в месяц.` },
-        { q: "Как быстро будет готово?", a: "2–3 дня с момента, когда у меня есть ваши фото, цены и контакты. Набросок первого экрана — за 1–2 дня, до оплаты." },
         { q: "Как проходит оплата?", a: "50/50: половина перед стартом, вторая половина после того, как вы проверили сайт и он запущен." },
         { q: "Что, если набросок не понравится?", a: "Ничего страшного: набросок бесплатный, вы ничего не должны." },
         { q: "На каких языках будет сайт?", a: "Пишу на русском, румынском и английском. Скажите, какие языки нужны вашим клиентам." },
@@ -278,7 +276,7 @@ function ru(p: MarketPrices): BizCopy {
     pages: {
       services: { kicker: "Услуги", title: "Сайты, калькуляторы и боты, которые приносят заявки", text: "Выберите, что нужно вашему бизнесу, или напишите — подскажу, с чего начать." },
       work: { kicker: "Работы", title: "Демо-сайты для мастеров и компаний", text: "Каждый сайт собран по реальному объявлению с 999.md. Откройте и полистайте." },
-      prices: { kicker: "Цены", title: "Понятные цены без сюрпризов", text: "Три варианта для Молдовы. Срок 2–3 дня, оплата 50/50, набросок — бесплатно." },
+      prices: { kicker: "Цены", title: "Понятные цены без сюрпризов", text: "Три варианта для Молдовы. Оплата 50/50, набросок — бесплатно." },
     },
     contact: { title: "Покажу на примере за 10 минут", text: "Напишите в WhatsApp, чем занимается компания и как вы сейчас принимаете заявки. Отвечу в тот же день.", wa: "Написать в WhatsApp" },
     devPortfolio: "Техническое портфолио (EN)",
@@ -323,22 +321,22 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     meta: {
       home: {
         title: md ? "Site-uri, calculatoare de preț și boți AI pentru firme" : "Site-uri, calculatoare de preț și boți AI pentru afaceri din România",
-        description: `Adrian: site-uri cu calculator de preț, boți AI și programări online. Cererile vin direct în WhatsApp. Termen 2–3 zile, schița gratuită.`,
+        description: `Adrian: site-uri cu calculator de preț, boți AI și programări online. Cererile vin direct în WhatsApp. Schița gratuită.`,
       },
       services: { title: "Servicii: site-uri, calculatoare, boți AI", description: "Ce fac pentru meșteri și afaceri mici: site, calculator de preț, bot AI, programări online și cereri într-un singur loc." },
       work: { title: "Lucrări: site-uri demo pentru afaceri", description: "Site-uri demo făcute pentru meșteri și firme din Moldova: mobilă, reparații, odihnă." },
-      prices: { title: "Prețuri: site, calculator și bot AI", description: `${site} — ${e(p.site)}, cu calculator — ${e(p.calc)}, cu bot AI — ${e(p.bot)}. Termen 2–3 zile, plata 50/50.` },
+      prices: { title: "Prețuri: site, calculator și bot AI", description: `${site} — ${e(p.site)}, cu calculator — ${e(p.calc)}, cu bot AI — ${e(p.bot)}. Plata 50/50.` },
     },
     nav: { services: "Servicii", work: "Lucrări", demo: "Demo", prices: "Prețuri", faq: "Întrebări", contact: "Contact", cta: "Scrieți-mi", allServices: "Toate serviciile", menu: "Meniu" },
     wa: "Bună ziua, Adrian! Vreau un site pentru afacerea mea.",
     hero: {
       kicker: md ? "Adrian · Chișinău · site-uri, calculatoare, boți AI" : "Adrian · site-uri și boți AI pentru afaceri din România",
-      title: md ? ["Site-uri și boți pentru meșteri", "în 2–3 zile."] : ["Site-uri și boți AI pentru afacerea ta", "în 2–3 zile."],
+      title: md ? ["Site-uri și boți pentru meșteri,", "care aduc cereri."] : ["Site-uri și boți AI pentru afacerea ta,", "care aduc cereri."],
       text: "Fac site-uri, calculatoare de preț și boți AI pentru meșteri și afaceri mici. Clientul vede lucrările și prețul, iar cererea vă vine direct în WhatsApp.",
       cta: "Scrieți-mi pe WhatsApp",
       cta2: "Vedeți lucrările",
       priceLabel: site,
-      facts: ["Termen 2–3 zile", "Plata 50/50", md ? "RO · RU · EN" : "RO · EN"],
+      facts: ["La cheie", "Plata 50/50", md ? "RO · RU · EN" : "RO · EN"],
       free: "Schița — gratuit",
       freeNote: "Vă arăt primul ecran pe exemplul firmei voastre, înainte de plată.",
       stripLabel: "Site-uri demo făcute de mine",
@@ -358,12 +356,12 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       title: ["Ce fac eu", "ca cererile să nu se piardă?"],
       intro: "Derulați — vă arăt cum se naște site-ul vostru",
       chapters: [
-        { tag: "10 minute", title: "Vorbim la telefon", text: "Aflu cu ce vă ocupați, cum vin acum cererile și unde se pierd clienții." },
-        { tag: "1–2 zile", title: "Construiesc site-ul", text: "Lucrările, prețurile și un buton clar de WhatsApp. Schița primului ecran — gratuit." },
+        { tag: "cunoaștere", title: "Vorbim la telefon", text: "Aflu cu ce vă ocupați, cum vin acum cererile și unde se pierd clienții." },
+        { tag: "construcție", title: "Construiesc site-ul", text: "Lucrările, prețurile și un buton clar de WhatsApp. Schița primului ecran — gratuit." },
         { tag: "la cerere", title: "Calculator și bot AI", text: "Clientul vede singur prețul, iar botul răspunde noaptea și în weekend." },
         { tag: "imediat", title: "Cererile — în WhatsApp", text: "Fiecare cerere vă vine pe telefon, cu dimensiuni și contacte." },
       ],
-      finalTitle: "Site gata în 2–3 zile",
+      finalTitle: "Site-ul e lansat — cererile vin la voi",
       finalText: "Verificați, achitați a doua jumătate — și site-ul începe să lucreze pentru voi.",
       cta: "Scrieți-mi pe WhatsApp",
       cta2: "Prețuri",
@@ -381,7 +379,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       seeWork: "Vedeți lucrările",
       from: "Preț",
       items: [
-        { id: "site", title: md ? "Site pentru meșter sau firmă" : "Landing page pentru afacere", text: "Site rapid pe telefon: lucrările, serviciile, prețurile și butonul WhatsApp.", who: "Mobilă la comandă, reparații, construcții, servicii, odihnă.", features: ["Poze cu lucrări și prețuri", md ? "Versiuni în RO și RU" : "Versiuni în RO și EN", "Buton WhatsApp", "Gata în 2–3 zile"], plan: 0 },
+        { id: "site", title: md ? "Site pentru meșter sau firmă" : "Landing page pentru afacere", text: "Site rapid pe telefon: lucrările, serviciile, prețurile și butonul WhatsApp.", who: "Mobilă la comandă, reparații, construcții, servicii, odihnă.", features: ["Poze cu lucrări și prețuri", md ? "Versiuni în RO și RU" : "Versiuni în RO și EN", "Buton WhatsApp"], plan: 0 },
         { id: "calc", title: "Calculator de preț", text: "Clientul introduce dimensiunile și vede imediat un preț orientativ după prețurile voastre.", who: "Bucătării, dulapuri, porți, garduri, pardoseli, reparații pe m².", features: ["Calculează după prețurile voastre", "Cererea vine cu calcul și dimensiuni", "Mai puține apeluri „cât costă”"], plan: 1, demo: "calc" },
         { id: "bot", title: "Bot AI pentru răspunsuri", text: "Răspunde clienților noaptea și în weekend, clarifică detaliile și vă predă cererea.", who: "Celor care primesc mesaje seara și în weekend.", features: ["Răspunde doar după lista voastră de prețuri", "Clarifică dimensiuni, termene, telefon", "Predă cererea managerului"], plan: 2, ...(md ? { demo: "responder" as const } : {}) },
         { id: "booking", title: "Programări online", text: "Clientul alege serviciul și ora liberă și primește memento.", who: "Saloane, frizerii, stomatologii, service-uri auto.", features: ["Fără programări duble", "Mementouri pentru clienți", "Administratorul vede tot"], ...(md ? { demo: "booking" as const } : {}) },
@@ -431,9 +429,9 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     stepsKicker: "Proces",
     stepsTitle: "Cum lucrăm",
     steps: [
-      { title: "Îmi scrieți", text: "Îmi spuneți cu ce vă ocupați și cum primiți acum cererile.", tag: "10 minute" },
-      { title: "Schiță gratuită", text: "Fac primul ecran pe exemplul firmei voastre. Dacă nu vă convine, nu pierdeți nimic.", tag: "1–2 zile" },
-      { title: "Construiesc site-ul", text: "Avans 50%. Fac site-ul cu pozele, prețurile și contactele voastre.", tag: "2–3 zile" },
+      { title: "Îmi scrieți", text: "Îmi spuneți cu ce vă ocupați și cum primiți acum cererile.", tag: "start" },
+      { title: "Schiță gratuită", text: "Fac primul ecran pe exemplul firmei voastre. Dacă nu vă convine, nu pierdeți nimic.", tag: "gratuit" },
+      { title: "Construiesc site-ul", text: "Avans 50%. Fac site-ul cu pozele, prețurile și contactele voastre.", tag: "avans 50%" },
       { title: "Lansare", text: "Verificați și achitați restul de 50%. Conectez cererile și ajustez după primii clienți reali.", tag: "după lansare" },
     ],
     pricing: {
@@ -448,7 +446,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
         { name: md ? "Site + bot AI" : "Landing + bot AI", text: "Răspunde clienților cât timp lucrați.", features: [`Tot ce e în „${site}”`, "Botul răspunde după prețurile și condițiile voastre", "Vă trimite cererea"] },
       ],
       cta: "Discutăm pe WhatsApp",
-      terms: ["Termen 2–3 zile", "Plata 50/50: înainte de start și după lansare", "Schița înainte de plată — gratuit"],
+      terms: ["Plata 50/50: înainte de start și după lansare", "Schița înainte de plată — gratuit"],
       more: "Detalii despre prețuri",
       compareTitle: "Ce include",
       compare: [
@@ -457,7 +455,6 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
         { label: "Buton WhatsApp", cells: [true, true, true] },
         { label: "Calculator de preț", cells: [false, true, false] },
         { label: "Bot AI, răspunde 24/7", cells: [false, false, true] },
-        { label: "Termen", cells: ["2–3 zile", "2–3 zile", "2–3 zile"] },
       ],
     },
     faq: {
@@ -465,7 +462,6 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       title: "Întrebări înainte de comandă",
       items: [
         { q: "Cât costă un site?", a: md ? `Site — ${e(p.site)}, site cu calculator de preț — ${e(p.calc)}, site cu bot AI — ${e(p.bot)} și ${e(p.monthly)} pe lună.` : `Landing page — ${e(p.site)}, cu calculator de preț — ${e(p.calc)}, cu bot AI — ${e(p.bot)} plus ${e(p.monthly)} pe lună pentru suport.` },
-        { q: "Cât de repede e gata?", a: "2–3 zile din momentul în care am pozele, prețurile și contactele voastre. Schița primului ecran — în 1–2 zile, înainte de plată." },
         { q: "Cum se face plata?", a: "50/50: jumătate înainte de start, a doua jumătate după ce ați verificat site-ul și e lansat." },
         { q: "Ce se întâmplă dacă schița nu vă place?", a: "Nimic: schița e gratuită, nu datorați nimic." },
         md
@@ -477,7 +473,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     pages: {
       services: { kicker: "Servicii", title: "Site-uri, calculatoare și boți care aduc cereri", text: "Alegeți ce îi trebuie afacerii voastre sau scrieți-mi — vă spun de unde să începem." },
       work: { kicker: "Lucrări", title: "Site-uri demo pentru meșteri și firme", text: "Fiecare site e făcut după un anunț real de pe 999.md. Deschideți-l și răsfoiți." },
-      prices: { kicker: "Prețuri", title: "Prețuri clare, fără surprize", text: `Trei variante pentru ${md ? "Moldova" : "România"}. Termen 2–3 zile, plata 50/50, schița — gratuit.` },
+      prices: { kicker: "Prețuri", title: "Prețuri clare, fără surprize", text: `Trei variante pentru ${md ? "Moldova" : "România"}. Plata 50/50, schița — gratuit.` },
     },
     contact: { title: "Vă arăt pe un exemplu în 10 minute", text: "Scrieți-mi pe WhatsApp cu ce se ocupă firma și cum primiți acum cererile. Răspund în aceeași zi.", wa: "Scrieți-mi pe WhatsApp" },
     devPortfolio: "Portofoliu tehnic (EN)",
@@ -520,21 +516,21 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
   const known = p.calc !== null && p.bot !== null;
   return {
     meta: {
-      home: { title: `Websites, price calculators and AI bots for businesses in ${country}`, description: "Adrian: websites with price calculators, AI chat bots and online booking. Enquiries go straight to WhatsApp. Ready in 2–3 days, free mock-up first." },
+      home: { title: `Websites, price calculators and AI bots for businesses in ${country}`, description: "Adrian: websites with price calculators, AI chat bots and online booking. Enquiries go straight to WhatsApp. Free mock-up first." },
       services: { title: "Services: websites, calculators, AI bots", description: "What I build for tradespeople and small businesses: landing pages, price calculators, AI bots, online booking and one inbox for enquiries." },
       work: { title: "Work: demo websites for small businesses", description: "Demo sites I built for tradespeople and companies: furniture, renovation, leisure." },
-      prices: { title: "Pricing: landing page, calculator, AI bot", description: `Landing page ${e(p.site)}. Ready in 2–3 days, 50/50 payment, free mock-up first.` },
+      prices: { title: "Pricing: landing page, calculator, AI bot", description: `Landing page ${e(p.site)}. 50/50 payment, free mock-up first.` },
     },
     nav: { services: "Services", work: "Work", demo: "Demo", prices: "Pricing", faq: "FAQ", contact: "Contact", cta: "Message me", allServices: "All services", menu: "Menu" },
     wa: "Hi Adrian, I'd like a website for my business.",
     hero: {
       kicker: `Adrian · websites and AI bots for businesses in ${country}`,
-      title: ["Websites and AI bots", "ready in 2–3 days."],
+      title: ["Websites and AI bots", "that bring you enquiries."],
       text: "I build landing pages, price calculators and AI chat bots for tradespeople and small businesses. Customers see your work and your prices, and every enquiry lands in your WhatsApp.",
       cta: "Message me on WhatsApp",
       cta2: "See my work",
       priceLabel: "Landing page",
-      facts: ["Ready in 2–3 days", "50/50 payment", market === "ro" ? "EN · RO" : "EN · ES"],
+      facts: ["Turnkey", "50/50 payment", market === "ro" ? "EN · RO" : "EN · ES"],
       free: "Free mock-up",
       freeNote: "I show you the first screen, built for your business, before you pay anything.",
       stripLabel: "Demo sites I built",
@@ -554,12 +550,12 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       title: ["What do I do", "so no enquiry gets lost?"],
       intro: "Scroll — watch your website come to life",
       chapters: [
-        { tag: "10 minutes", title: "We talk", text: "I learn what you do, how enquiries reach you today and where customers drop off." },
-        { tag: "1–2 days", title: "I build the site", text: "Your work, your prices and a clear WhatsApp button. The first-screen mock-up is free." },
+        { tag: "first call", title: "We talk", text: "I learn what you do, how enquiries reach you today and where customers drop off." },
+        { tag: "build", title: "I build the site", text: "Your work, your prices and a clear WhatsApp button. The first-screen mock-up is free." },
         { tag: "optional", title: "Calculator and AI bot", text: "Customers see the price themselves, and the bot answers at night and at weekends." },
         { tag: "instantly", title: "Enquiries in your WhatsApp", text: "Every enquiry reaches your phone with measurements and contact details." },
       ],
-      finalTitle: "Your site is live in 2–3 days",
+      finalTitle: "Your site is live — enquiries come to you",
       finalText: "You check it, pay the second half, and the site starts working for you.",
       cta: "Message me on WhatsApp",
       cta2: "Pricing",
@@ -577,7 +573,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       seeWork: "See my work",
       from: "Price",
       items: [
-        { id: "site", title: "Landing page", text: "A fast, mobile-first page with your work, services, prices and a WhatsApp button.", who: "Custom furniture, renovation, building trades, services, rentals.", features: ["Photos of your work and prices", market === "ro" ? "English and Romanian versions" : "English and Spanish versions", "WhatsApp button", "Ready in 2–3 days"], plan: 0 },
+        { id: "site", title: "Landing page", text: "A fast, mobile-first page with your work, services, prices and a WhatsApp button.", who: "Custom furniture, renovation, building trades, services, rentals.", features: ["Photos of your work and prices", market === "ro" ? "English and Romanian versions" : "English and Spanish versions", "WhatsApp button"], plan: 0 },
         { id: "calc", title: "Price calculator", text: "Customers enter their measurements and instantly see an estimate based on your price list.", who: "Kitchens, wardrobes, gates, fences, floors, renovation per m².", features: ["Uses your own prices", "Enquiries arrive with the estimate and measurements", "Fewer “how much is it” calls"], plan: 1, demo: "calc" },
         { id: "bot", title: "AI reply bot", text: "Answers customers at night and at weekends, asks follow-up questions and hands the lead to you.", who: "Businesses that get messages after hours.", features: ["Answers only from your price list", "Asks for size, timing and phone number", "Passes the enquiry to you"], plan: 2 },
         { id: "booking", title: "Online booking", text: "Customers pick a service and a free slot and get a reminder.", who: "Salons, barbers, clinics, car services.", features: ["No double bookings", "Reminders for customers", "Every booking visible to staff"] },
@@ -625,9 +621,9 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     stepsKicker: "Process",
     stepsTitle: "How we work",
     steps: [
-      { title: "You message me", text: "Tell me what your business does and how enquiries come in today.", tag: "10 minutes" },
-      { title: "Free mock-up", text: "I build the first screen for your business. If you do not like it, you lose nothing.", tag: "1–2 days" },
-      { title: "I build the site", text: "50% upfront. I build the site with your photos, prices and contacts.", tag: "2–3 days" },
+      { title: "You message me", text: "Tell me what your business does and how enquiries come in today.", tag: "start" },
+      { title: "Free mock-up", text: "I build the first screen for your business. If you do not like it, you lose nothing.", tag: "free" },
+      { title: "I build the site", text: "50% upfront. I build the site with your photos, prices and contacts.", tag: "50% upfront" },
       { title: "Launch", text: "You check it and pay the other 50%. I connect enquiries and fine-tune after the first real customers.", tag: "after launch" },
     ],
     pricing: {
@@ -642,7 +638,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
         { name: "Landing + AI bot", text: "Answers customers while you work.", features: ["Everything in “Landing page”", "The bot answers from your prices and terms", "Sends each enquiry to you"] },
       ],
       cta: "Discuss on WhatsApp",
-      terms: ["Ready in 2–3 days", "50/50 payment: before start and after launch", "Free mock-up before you pay"],
+      terms: ["50/50 payment: before start and after launch", "Free mock-up before you pay"],
       more: "Pricing details",
       compareTitle: "What's included",
       compare: [
@@ -651,7 +647,6 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
         { label: "WhatsApp button", cells: [true, true, true] },
         { label: "Price calculator", cells: [false, true, false] },
         { label: "AI bot, answers 24/7", cells: [false, false, true] },
-        { label: "Timeline", cells: ["2–3 days", "2–3 days", "2–3 days"] },
       ],
     },
     faq: {
@@ -664,7 +659,6 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
             ? `A landing page is ${e(p.site)}, with a price calculator ${e(p.calc)}, with an AI bot ${e(p.bot)} plus ${e(p.monthly)} a month for support.`
             : `A landing page is ${e(p.site)}. I confirm the price with a calculator or an AI bot before we start.`,
         },
-        { q: "How fast is it ready?", a: "2–3 days from the moment I have your photos, prices and contacts. The free mock-up of the first screen takes 1–2 days." },
         { q: "How does payment work?", a: "50/50: half before I start, half after you have checked the site and it is live." },
         { q: "What if I don't like the mock-up?", a: "Nothing happens: the mock-up is free and you owe nothing." },
         {
@@ -677,7 +671,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     pages: {
       services: { kicker: "Services", title: "Websites, calculators and bots that bring enquiries", text: "Pick what your business needs, or message me and I will suggest where to start." },
       work: { kicker: "Work", title: "Demo websites for tradespeople and companies", text: "Each site was built from a real public listing. Open one and look around." },
-      prices: { kicker: "Pricing", title: "Clear prices, no surprises", text: `Three options for ${country}. Ready in 2–3 days, 50/50 payment, free mock-up first.` },
+      prices: { kicker: "Pricing", title: "Clear prices, no surprises", text: `Three options for ${country}. 50/50 payment, free mock-up first.` },
     },
     contact: { title: "Let me show you on an example", text: "Message me on WhatsApp: what your business does and how you take enquiries today. I reply the same day.", wa: "Message me on WhatsApp" },
     devPortfolio: "Technical portfolio",
@@ -718,21 +712,21 @@ function es(p: MarketPrices): BizCopy {
   const known = p.calc !== null && p.bot !== null;
   return {
     meta: {
-      home: { title: "Webs, calculadoras de precio y bots de IA para negocios en España", description: "Adrian: webs con calculadora de precio, bots de IA y reservas online. Las solicitudes llegan directas a WhatsApp. Lista en 2–3 días, maqueta gratis." },
+      home: { title: "Webs, calculadoras de precio y bots de IA para negocios en España", description: "Adrian: webs con calculadora de precio, bots de IA y reservas online. Las solicitudes llegan directas a WhatsApp. Maqueta gratis." },
       services: { title: "Servicios: webs, calculadoras, bots de IA", description: "Lo que hago para profesionales y pequeños negocios: landing page, calculadora de precio, bot de IA, reservas online y todas las solicitudes en un sitio." },
       work: { title: "Trabajos: webs demo para negocios", description: "Webs demo que he hecho para profesionales y empresas: muebles, reformas, ocio." },
-      prices: { title: "Precios: landing page, calculadora y bot de IA", description: `Landing page: ${e(p.site)}. Lista en 2–3 días, pago 50/50, maqueta gratis.` },
+      prices: { title: "Precios: landing page, calculadora y bot de IA", description: `Landing page: ${e(p.site)}. Pago 50/50, maqueta gratis.` },
     },
     nav: { services: "Servicios", work: "Trabajos", demo: "Demo", prices: "Precios", faq: "Preguntas", contact: "Contacto", cta: "Escríbeme", allServices: "Todos los servicios", menu: "Menú" },
     wa: "Hola Adrian, me interesa una web para mi negocio.",
     hero: {
       kicker: "Adrian · webs y bots de IA para negocios en España",
-      title: ["Webs y bots de IA", "listos en 2–3 días."],
+      title: ["Webs y bots de IA", "que te traen solicitudes."],
       text: "Hago landing pages, calculadoras de precio y bots de IA para profesionales y pequeños negocios. El cliente ve tus trabajos y tus precios, y cada solicitud te llega a WhatsApp.",
       cta: "Escríbeme por WhatsApp",
       cta2: "Ver trabajos",
       priceLabel: "Landing page",
-      facts: ["Lista en 2–3 días", "Pago 50/50", "ES · EN"],
+      facts: ["Llave en mano", "Pago 50/50", "ES · EN"],
       free: "Maqueta gratis",
       freeNote: "Te enseño la primera pantalla hecha para tu negocio antes de pagar nada.",
       stripLabel: "Webs demo que he hecho",
@@ -752,12 +746,12 @@ function es(p: MarketPrices): BizCopy {
       title: ["¿Qué hago", "para que no se pierda ninguna solicitud?"],
       intro: "Desliza y verás cómo nace tu web",
       chapters: [
-        { tag: "10 minutos", title: "Hablamos", text: "Entiendo a qué te dedicas, cómo te llegan hoy las solicitudes y dónde se pierden clientes." },
-        { tag: "1–2 días", title: "Monto la web", text: "Tus trabajos, tus precios y un botón de WhatsApp bien visible. La maqueta de la primera pantalla es gratis." },
+        { tag: "primer contacto", title: "Hablamos", text: "Entiendo a qué te dedicas, cómo te llegan hoy las solicitudes y dónde se pierden clientes." },
+        { tag: "montaje", title: "Monto la web", text: "Tus trabajos, tus precios y un botón de WhatsApp bien visible. La maqueta de la primera pantalla es gratis." },
         { tag: "opcional", title: "Calculadora y bot de IA", text: "El cliente ve el precio solo y el bot responde de noche y los fines de semana." },
         { tag: "al instante", title: "Solicitudes en tu WhatsApp", text: "Cada solicitud llega a tu móvil con medidas y datos de contacto." },
       ],
-      finalTitle: "Tu web lista en 2–3 días",
+      finalTitle: "Tu web publicada: las solicitudes llegan a ti",
       finalText: "La revisas, pagas la segunda mitad y la web empieza a trabajar para ti.",
       cta: "Escríbeme por WhatsApp",
       cta2: "Precios",
@@ -775,7 +769,7 @@ function es(p: MarketPrices): BizCopy {
       seeWork: "Ver trabajos",
       from: "Precio",
       items: [
-        { id: "site", title: "Landing page", text: "Una página rápida y pensada para móvil: tus trabajos, servicios, precios y botón de WhatsApp.", who: "Muebles a medida, reformas, construcción, servicios, alquileres.", features: ["Fotos de tus trabajos y precios", "Versión en español e inglés", "Botón de WhatsApp", "Lista en 2–3 días"], plan: 0 },
+        { id: "site", title: "Landing page", text: "Una página rápida y pensada para móvil: tus trabajos, servicios, precios y botón de WhatsApp.", who: "Muebles a medida, reformas, construcción, servicios, alquileres.", features: ["Fotos de tus trabajos y precios", "Versión en español e inglés", "Botón de WhatsApp"], plan: 0 },
         { id: "calc", title: "Calculadora de precio", text: "El cliente introduce las medidas y ve al momento un precio orientativo según tu tarifa.", who: "Cocinas, armarios, puertas, vallas, suelos, reformas por m².", features: ["Calcula con tus precios", "La solicitud llega con cálculo y medidas", "Menos llamadas de «¿cuánto cuesta?»"], plan: 1, demo: "calc" },
         { id: "bot", title: "Bot de IA para responder", text: "Responde a los clientes de noche y en fin de semana, pregunta los detalles y te pasa la solicitud.", who: "Negocios que reciben mensajes fuera de horario.", features: ["Responde solo según tu tarifa", "Pregunta medidas, plazos y teléfono", "Te pasa la solicitud"], plan: 2 },
         { id: "booking", title: "Reservas online", text: "El cliente elige servicio y hora libre y recibe un recordatorio.", who: "Peluquerías, barberías, clínicas, talleres.", features: ["Sin reservas dobles", "Recordatorios para clientes", "El equipo ve todas las reservas"] },
@@ -823,9 +817,9 @@ function es(p: MarketPrices): BizCopy {
     stepsKicker: "Proceso",
     stepsTitle: "Cómo trabajamos",
     steps: [
-      { title: "Me escribes", text: "Me cuentas a qué te dedicas y cómo te llegan hoy las solicitudes.", tag: "10 minutos" },
-      { title: "Maqueta gratis", text: "Hago la primera pantalla para tu negocio. Si no te gusta, no pierdes nada.", tag: "1–2 días" },
-      { title: "Monto la web", text: "50% por adelantado. Monto la web con tus fotos, precios y contactos.", tag: "2–3 días" },
+      { title: "Me escribes", text: "Me cuentas a qué te dedicas y cómo te llegan hoy las solicitudes.", tag: "inicio" },
+      { title: "Maqueta gratis", text: "Hago la primera pantalla para tu negocio. Si no te gusta, no pierdes nada.", tag: "gratis" },
+      { title: "Monto la web", text: "50% por adelantado. Monto la web con tus fotos, precios y contactos.", tag: "50% por adelantado" },
       { title: "Publicación", text: "La revisas y pagas el otro 50%. Conecto las solicitudes y ajusto tras los primeros clientes reales.", tag: "tras publicar" },
     ],
     pricing: {
@@ -840,7 +834,7 @@ function es(p: MarketPrices): BizCopy {
         { name: "Landing + bot de IA", text: "Responde a los clientes mientras trabajas.", features: ["Todo lo de «Landing page»", "El bot responde con tus precios y condiciones", "Te pasa cada solicitud"] },
       ],
       cta: "Hablamos por WhatsApp",
-      terms: ["Lista en 2–3 días", "Pago 50/50: antes de empezar y tras publicar", "Maqueta gratis antes de pagar"],
+      terms: ["Pago 50/50: antes de empezar y tras publicar", "Maqueta gratis antes de pagar"],
       more: "Ver precios",
       compareTitle: "Qué incluye",
       compare: [
@@ -849,7 +843,6 @@ function es(p: MarketPrices): BizCopy {
         { label: "Botón de WhatsApp", cells: [true, true, true] },
         { label: "Calculadora de precio", cells: [false, true, false] },
         { label: "Bot de IA, responde 24/7", cells: [false, false, true] },
-        { label: "Plazo", cells: ["2–3 días", "2–3 días", "2–3 días"] },
       ],
     },
     faq: {
@@ -862,7 +855,6 @@ function es(p: MarketPrices): BizCopy {
             ? `Una landing page cuesta ${e(p.site)}, con calculadora ${e(p.calc)} y con bot de IA ${e(p.bot)} más ${e(p.monthly)} al mes.`
             : `Una landing page cuesta ${e(p.site)}. El precio con calculadora o con bot de IA te lo confirmo antes de empezar.`,
         },
-        { q: "¿Cuánto tarda?", a: "2–3 días desde que tengo tus fotos, precios y contactos. La maqueta gratis de la primera pantalla, 1–2 días." },
         { q: "¿Cómo se paga?", a: "50/50: la mitad antes de empezar y la otra mitad cuando has revisado la web y está publicada." },
         { q: "¿Y si no me gusta la maqueta?", a: "No pasa nada: la maqueta es gratis y no me debes nada." },
         { q: "¿Trabajas con negocios en España?", a: "Sí. Trabajo en remoto desde Chisináu (Moldavia); hablamos por WhatsApp en inglés, y tu web puede estar en español y en inglés." },
@@ -872,7 +864,7 @@ function es(p: MarketPrices): BizCopy {
     pages: {
       services: { kicker: "Servicios", title: "Webs, calculadoras y bots que traen solicitudes", text: "Elige lo que necesita tu negocio o escríbeme y te digo por dónde empezar." },
       work: { kicker: "Trabajos", title: "Webs demo para profesionales y empresas", text: "Cada web se hizo a partir de un anuncio público real. Ábrela y échale un vistazo." },
-      prices: { kicker: "Precios", title: "Precios claros, sin sorpresas", text: "Tres opciones para España. Lista en 2–3 días, pago 50/50, maqueta gratis." },
+      prices: { kicker: "Precios", title: "Precios claros, sin sorpresas", text: "Tres opciones para España. Pago 50/50, maqueta gratis." },
     },
     contact: { title: "Te lo enseño con un ejemplo", text: "Escríbeme por WhatsApp a qué se dedica tu negocio y cómo recibes hoy las solicitudes. Respondo el mismo día.", wa: "Escríbeme por WhatsApp" },
     devPortfolio: "Portfolio técnico (EN)",
