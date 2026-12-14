@@ -110,9 +110,9 @@ export function LaptopServices({ t }: { t: BizCopy }) {
             <i className="lp-cam" />
             <div className="lp-screen">
               <div className="lp-content container">
-                <h1 id="lp-title" className="lp-title">
-                  {t.heroTitle[0]} <em>{t.heroTitle[1]}</em>
-                </h1>
+                <h2 id="lp-title" className="lp-title">
+                  {t.servicesTitle[0]} <em>{t.servicesTitle[1]}</em>
+                </h2>
                 <div className="lp-grid">
                   {t.services.map((s, i) => {
                     const Icon = ICONS[i] ?? Calculator;
@@ -129,10 +129,10 @@ export function LaptopServices({ t }: { t: BizCopy }) {
                 </div>
                 <div className="lp-actions">
                   <a className="lp-btn primary" href="#demo">
-                    {t.heroCta} <ArrowDown size={17} />
+                    {t.servicesCta} <ArrowDown size={17} />
                   </a>
-                  <a className="lp-btn" href="#contact">
-                    {t.heroCta2} <ArrowUpRight size={17} />
+                  <a className="lp-btn" href="#prices">
+                    {t.servicesCta2} <ArrowUpRight size={17} />
                   </a>
                 </div>
               </div>

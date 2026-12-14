@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Lang } from "@/data/business";
+import type { PageLang } from "@/data/business";
 
 function FlagRu() {
   return (
@@ -21,13 +21,30 @@ function FlagRo() {
   );
 }
 
-const LANGS: { id: Lang; label: string; name: string; Flag: () => React.JSX.Element }[] = [
+// EU flag: the /en page is for clients across Europe.
+function FlagEu() {
+  const stars = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    // Rounded so server and client render the same attribute strings.
+    const r2 = (n: number) => Math.round(n * 100) / 100;
+    return <circle key={i} cx={r2(4.5 + 1.9 * Math.cos(a))} cy={r2(3 + 1.9 * Math.sin(a))} r=".28" fill="#ffcc00" />;
+  });
+  return (
+    <svg viewBox="0 0 9 6" width="21" height="14" aria-hidden="true">
+      <rect width="9" height="6" fill="#003399" />
+      {stars}
+    </svg>
+  );
+}
+
+const LANGS: { id: PageLang; label: string; name: string; Flag: () => React.JSX.Element }[] = [
   { id: "ru", label: "RU", name: "Русский", Flag: FlagRu },
   { id: "ro", label: "RO", name: "Română", Flag: FlagRo },
+  { id: "en", label: "EN", name: "English", Flag: FlagEu },
 ];
 
 /** Language switch with flags; the current language is marked, the other one links to its page. */
-export function LangSwitch({ lang, onNavigate }: { lang: Lang; onNavigate?: () => void }) {
+export function LangSwitch({ lang, onNavigate }: { lang: PageLang; onNavigate?: () => void }) {
   return (
     <nav className="lang-switch" aria-label="Language">
       {LANGS.map(({ id, label, name, Flag }) =>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Bot, Calculator, CalendarCheck, FileSpreadsheet, Inbox } from "lucide-react";
-import { DEMO_ORDER, type BizCopy, type DemoId, type Lang } from "@/data/business";
+import { DEMOS_BY_LANG, type BizCopy, type DemoId, type Lang, type PageLang } from "@/data/business";
 import { PriceCalculator } from "@/components/price-calculator";
 import { LeadResponderDemo } from "@/components/lead-responder-demo";
 import { BookingDemo } from "@/components/booking-demo";
@@ -10,9 +10,11 @@ import { CatalogBotDemo } from "@/components/catalog-bot-demo";
 import { InboxDemo } from "@/components/inbox-demo";
 
 const ICONS: Record<DemoId, typeof Calculator> = { calc: Calculator, responder: Bot, booking: CalendarCheck, catalog: FileSpreadsheet, inbox: Inbox };
-const ORDER = DEMO_ORDER;
 
-export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
+export function DemoTabs({ lang, t }: { lang: PageLang; t: BizCopy }) {
+  // /en has only the calculator; the bot and booking demos are written in RU / RO.
+  const ORDER = DEMOS_BY_LANG[lang];
+  const demoLang: Lang = lang === "en" ? "ru" : lang;
   const [active, setActive] = useState<DemoId>("calc");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const box = useRef<HTMLDivElement>(null);
@@ -31,7 +33,7 @@ export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
       clearTimeout(first);
       removeEventListener("hashchange", open);
     };
-  }, []);
+  }, [ORDER]);
 
   // Arrow keys move between tabs, as in the WAI-ARIA tabs pattern.
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -45,7 +47,7 @@ export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
 
   return (
     <div className="demo-tabs" ref={box}>
-      <div className="demo-tablist" role="tablist" aria-label={t.demoKicker}>
+      <div className="demo-tablist" role="tablist" aria-label={t.demoKicker} hidden={ORDER.length < 2}>
         {ORDER.map((id, i) => {
           const Icon = ICONS[id];
           const on = active === id;
@@ -80,10 +82,10 @@ export function DemoTabs({ lang, t }: { lang: Lang; t: BizCopy }) {
             <p>{t.demos[id].text}</p>
           </div>
           {id === "calc" && <PriceCalculator t={t.calc} />}
-          {id === "responder" && <LeadResponderDemo lang={lang} />}
-          {id === "booking" && <BookingDemo lang={lang} />}
-          {id === "catalog" && <CatalogBotDemo lang={lang} />}
-          {id === "inbox" && <InboxDemo lang={lang} />}
+          {id === "responder" && <LeadResponderDemo lang={demoLang} />}
+          {id === "booking" && <BookingDemo lang={demoLang} />}
+          {id === "catalog" && <CatalogBotDemo lang={demoLang} />}
+          {id === "inbox" && <InboxDemo lang={demoLang} />}
         </div>
       ))}
     </div>
