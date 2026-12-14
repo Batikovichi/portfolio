@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Bot, Calculator, CalendarCheck, FileSpreadsheet, Inbox } from "lucide-react";
-import { DEMOS_BY_LANG, type BizCopy, type DemoId, type Lang, type PageLang } from "@/data/business";
+import type { BizCopy, DemoId, Lang } from "@/data/business";
 import { PriceCalculator } from "@/components/price-calculator";
 import { LeadResponderDemo } from "@/components/lead-responder-demo";
 import { BookingDemo } from "@/components/booking-demo";
@@ -11,10 +11,10 @@ import { InboxDemo } from "@/components/inbox-demo";
 
 const ICONS: Record<DemoId, typeof Calculator> = { calc: Calculator, responder: Bot, booking: CalendarCheck, catalog: FileSpreadsheet, inbox: Inbox };
 
-export function DemoTabs({ lang, t }: { lang: PageLang; t: BizCopy }) {
-  // /en has only the calculator; the bot and booking demos are written in RU / RO.
-  const ORDER = DEMOS_BY_LANG[lang];
-  const demoLang: Lang = lang === "en" ? "ru" : lang;
+type Props = { ids: readonly DemoId[]; demoLang: Lang; label: string; demos: BizCopy["demos"]; calc: BizCopy["calc"] };
+
+/** Live demos as tabs. Outside Moldova only the calculator is shown: the bot and booking demos are Moldova-specific. */
+export function DemoTabs({ ids: ORDER, demoLang, label, demos, calc }: Props) {
   const [active, setActive] = useState<DemoId>("calc");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const box = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ export function DemoTabs({ lang, t }: { lang: PageLang; t: BizCopy }) {
 
   return (
     <div className="demo-tabs" ref={box}>
-      <div className="demo-tablist" role="tablist" aria-label={t.demoKicker} hidden={ORDER.length < 2}>
+      <div className="demo-tablist" role="tablist" aria-label={label} hidden={ORDER.length < 2}>
         {ORDER.map((id, i) => {
           const Icon = ICONS[id];
           const on = active === id;
@@ -68,7 +68,7 @@ export function DemoTabs({ lang, t }: { lang: PageLang; t: BizCopy }) {
               onKeyDown={(e) => onKey(e, i)}
             >
               <Icon size={18} />
-              <span>{t.demos[id].tab}</span>
+              <span>{demos[id].tab}</span>
             </button>
           );
         })}
@@ -78,10 +78,10 @@ export function DemoTabs({ lang, t }: { lang: PageLang; t: BizCopy }) {
         // Inactive panels stay mounted (hidden) so a half-finished demo keeps its state.
         <div key={id} role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden={active !== id} className="demo-panel">
           <div className="demo-panel-head">
-            <h3>{t.demos[id].title}</h3>
-            <p>{t.demos[id].text}</p>
+            <h3>{demos[id].title}</h3>
+            <p>{demos[id].text}</p>
           </div>
-          {id === "calc" && <PriceCalculator t={t.calc} />}
+          {id === "calc" && <PriceCalculator t={calc} />}
           {id === "responder" && <LeadResponderDemo lang={demoLang} />}
           {id === "booking" && <BookingDemo lang={demoLang} />}
           {id === "catalog" && <CatalogBotDemo lang={demoLang} />}

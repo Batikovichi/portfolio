@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { PageLang } from "@/data/business";
+import { MARKET_SITES, SITES, sitePath, type PageId, type PageLang, type SiteId } from "@/data/sites";
 
 function FlagRu() {
   return (
@@ -21,43 +21,52 @@ function FlagRo() {
   );
 }
 
-// EU flag: the /en page is for clients across Europe.
-function FlagEu() {
-  const stars = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    // Rounded so server and client render the same attribute strings.
-    const r2 = (n: number) => Math.round(n * 100) / 100;
-    return <circle key={i} cx={r2(4.5 + 1.9 * Math.cos(a))} cy={r2(3 + 1.9 * Math.sin(a))} r=".28" fill="#ffcc00" />;
-  });
+function FlagEn() {
   return (
-    <svg viewBox="0 0 9 6" width="21" height="14" aria-hidden="true">
-      <rect width="9" height="6" fill="#003399" />
-      {stars}
+    <svg viewBox="0 0 60 30" width="21" height="14" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0 0L60 30M60 0L0 30" stroke="#fff" strokeWidth="6" />
+      <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" strokeWidth="2.4" />
+      <path d="M30 0V30M0 15H60" stroke="#fff" strokeWidth="10" />
+      <path d="M30 0V30M0 15H60" stroke="#c8102e" strokeWidth="6" />
     </svg>
   );
 }
 
-const LANGS: { id: PageLang; label: string; name: string; Flag: () => React.JSX.Element }[] = [
-  { id: "ru", label: "RU", name: "Русский", Flag: FlagRu },
-  { id: "ro", label: "RO", name: "Română", Flag: FlagRo },
-  { id: "en", label: "EN", name: "English", Flag: FlagEu },
-];
+function FlagEs() {
+  return (
+    <svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true">
+      <rect width="3" height="2" fill="#aa151b" />
+      <rect y=".5" width="3" height="1" fill="#f1bf00" />
+    </svg>
+  );
+}
 
-/** Language switch with flags; the current language is marked, the other one links to its page. */
-export function LangSwitch({ lang, onNavigate }: { lang: PageLang; onNavigate?: () => void }) {
+const FLAGS: Record<PageLang, { name: string; Flag: () => React.JSX.Element }> = {
+  ru: { name: "Русский", Flag: FlagRu },
+  ro: { name: "Română", Flag: FlagRo },
+  en: { name: "English", Flag: FlagEn },
+  es: { name: "Español", Flag: FlagEs },
+};
+
+/** The two languages of the current market. The other one links to the same page in that language. */
+export function LangSwitch({ site, page }: { site: SiteId; page: PageId }) {
+  const pair = MARKET_SITES[SITES[site].market];
   return (
     <nav className="lang-switch" aria-label="Language">
-      {LANGS.map(({ id, label, name, Flag }) =>
-        id === lang ? (
+      {pair.map((id) => {
+        const { lang, label } = SITES[id];
+        const { name, Flag } = FLAGS[lang];
+        return id === site ? (
           <span key={id} aria-current="page" title={name}>
             <Flag /> {label}
           </span>
         ) : (
-          <Link key={id} href={`/${id}`} title={name} lang={id} onClick={onNavigate}>
+          <Link key={id} href={sitePath(id, page)} title={name} hrefLang={lang} lang={lang}>
             <Flag /> {label}
           </Link>
-        ),
-      )}
+        );
+      })}
     </nav>
   );
 }

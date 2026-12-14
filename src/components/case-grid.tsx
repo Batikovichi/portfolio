@@ -2,29 +2,30 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { CASES, caseImage, copy, type CaseCat, type PageLang } from "@/data/business";
+import { CASES, caseImage, type BizCopy, type CaseCat } from "@/data/business";
 
 const CATS: CaseCat[] = ["furniture", "renovation", "leisure"];
 
-/** Demo-site cards with a category filter. Every card links to the live demo site. */
-export function CaseGrid({ lang }: { lang: PageLang }) {
-  const t = copy[lang].cases;
+/** Demo-site cards, optionally with a category filter. Every card links to the live demo site. */
+export function CaseGrid({ t, items, limit, filter = true }: { t: BizCopy["cases"]; items: BizCopy["caseItems"]; limit?: number; filter?: boolean }) {
   const [cat, setCat] = useState<CaseCat | "all">("all");
-  const shown = CASES.filter((c) => cat === "all" || c.cat === cat);
+  const shown = CASES.filter((c) => cat === "all" || c.cat === cat).slice(0, limit);
   const count = (k: CaseCat | "all") => (k === "all" ? CASES.length : CASES.filter((c) => c.cat === k).length);
 
   return (
     <>
-      <div className="case-filter" role="group" aria-label={t.kicker}>
-        {(["all", ...CATS] as const).map((k) => (
-          <button key={k} type="button" aria-pressed={cat === k} onClick={() => setCat(k)}>
-            {k === "all" ? t.all : t.cats[k]} <span>{count(k)}</span>
-          </button>
-        ))}
-      </div>
+      {filter && (
+        <div className="case-filter" role="group" aria-label={t.kicker}>
+          {(["all", ...CATS] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={cat === k} onClick={() => setCat(k)}>
+              {k === "all" ? t.all : t.cats[k]} <span>{count(k)}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="case-grid">
         {shown.map((c) => {
-          const item = t.items[c.id];
+          const item = items[c.id];
           return (
             <article key={c.id} className="case">
               <div className="case-media">

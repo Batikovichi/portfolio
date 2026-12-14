@@ -25,7 +25,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const themeScript = `try{const saved=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}`;
+// Light theme by default; dark only when the visitor picked it with the toggle.
+const themeScript = `try{const saved=localStorage.getItem('portfolio-theme');document.documentElement.dataset.theme=saved==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
   return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}} /></head><body className={`${display.variable} ${body.variable}`} id="top"><SiteHeader/>{children}<SiteFooter/></body></html>;
