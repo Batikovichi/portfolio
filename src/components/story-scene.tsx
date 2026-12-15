@@ -198,9 +198,9 @@ export function StoryScene({ s }: { s: BizCopy["story"] }) {
 
         {/* handshake arm */}
         <g className="sc-shake-me">
-          <line className="sc-sa1" x1="232" y1="290" x2="276" y2="314" stroke="#356039" strokeWidth="18" strokeLinecap="round" />
-          <line className="sc-sa2" x1="276" y1="314" x2="330" y2="312" stroke="#356039" strokeWidth="16" strokeLinecap="round" />
-          <circle className="sc-sh" cx="330" cy="312" r="8" fill="#ebb995" />
+          {/* one smooth curve from the shoulder, so the reach has no broken elbow */}
+          <path d="M228 290 C258 296 300 300 330 302" fill="none" stroke="#356039" strokeWidth="17" strokeLinecap="round" />
+          <circle cx="334" cy="302" r="8" fill="#ebb995" />
         </g>
 
         {/* client */}
