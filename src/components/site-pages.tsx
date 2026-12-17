@@ -8,8 +8,9 @@ import { StoryScroll } from "@/components/story-scroll";
 import { PixelBackdrop } from "@/components/pixel-backdrop";
 import { ProjectVisual } from "@/components/project-visual";
 import { CaseGrid } from "@/components/case-grid";
+import { CaseStrip } from "@/components/case-strip";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { CASES, DEMOS_BY_MARKET, caseImage, getCopy, type BizCopy, type ServiceId } from "@/data/business";
+import { DEMOS_BY_MARKET, getCopy, type BizCopy, type ServiceId } from "@/data/business";
 import { PRICES, SITES, contact, eur, sitePath, waLink, type PageId, type SiteId, type SubPage } from "@/data/sites";
 
 const STEP_ICONS = [PhoneCall, PenTool, Wrench, Rocket];
@@ -66,32 +67,17 @@ function PageHead({ head, children }: { head: { kicker: string; title: string; t
   );
 }
 
-/** Endless strip of demo-site screenshots under the hero; pauses on hover, static for reduced motion. */
-function CaseStrip({ t }: { t: BizCopy }) {
-  const frame = (c: (typeof CASES)[number], hidden: boolean) => (
-    <a key={`${c.id}-${hidden}`} className="strip-frame" href={c.url} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined} aria-hidden={hidden || undefined}>
-      <span className="strip-bar">
-        <i />
-        <i />
-        <i />
-        <span>{c.url.replace("https://", "")}</span>
-      </span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={caseImage(c.id)} alt={hidden ? "" : t.caseItems[c.id].niche} loading="lazy" width={960} height={600} />
-      <span className="strip-caption">{t.caseItems[c.id].niche}</span>
-    </a>
-  );
-  return (
-    <div className="strip" role="region" aria-label={t.hero.stripLabel}>
-      <div className="strip-track">
-        {CASES.map((c) => frame(c, false))}
-        {CASES.map((c) => frame(c, true))}
-      </div>
-    </div>
-  );
+/** Where each pain's fix leads: the live demo if this market has it, otherwise the service or the work. */
+function painLinks(site: SiteId) {
+  const { market } = SITES[site];
+  const home = sitePath(site);
+  const services = sitePath(site, "services");
+  const md = market === "md";
+  return [`${home}#demo-calc`, md ? `${home}#demo-responder` : `${services}#bot`, sitePath(site, "work"), md ? `${home}#demo-inbox` : `${services}#inbox`];
 }
 
-function Pains({ t }: { t: BizCopy }) {
+function Pains({ t, site }: { t: BizCopy; site: SiteId }) {
+  const links = painLinks(site);
   return (
     <section className="section container pains">
       <span className="eyebrow sec-kicker">{t.pains.kicker}</span>
@@ -103,9 +89,9 @@ function Pains({ t }: { t: BizCopy }) {
               <span className="pain-n">0{i + 1}</span>
               <h3>{it.title}</h3>
               <p>{it.text}</p>
-              <span className="pain-fix">
+              <a className="pain-fix" href={links[i]}>
                 <ArrowDown size={15} /> {it.fix}
-              </span>
+              </a>
             </article>
           </Reveal>
         ))}
@@ -295,7 +281,7 @@ export function HomePage({ site }: { site: SiteId }) {
       </section>
 
       {/* 2. Pains */}
-      <Pains t={t} />
+      <Pains t={t} site={site} />
 
       {/* 3. How I work: the scroll story */}
       <StoryScroll s={t.story} waHref={wa} pricesHref={sitePath(site, "prices")} />
