@@ -352,10 +352,11 @@ html[data-theme="dark"] .btn-main{background:var(--accent);color:var(--accent-in
 .hero2-free span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
 
 /* Hero strip of demo-site screenshots */
-.strip{margin-top:64px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.strip-track{display:flex;width:max-content;animation:strip-run 70s linear infinite;padding:6px 0 18px}
-.strip:hover .strip-track,.strip:focus-within .strip-track{animation-play-state:paused}
-@keyframes strip-run{to{transform:translateX(-50%)}}
+.strip{margin-top:64px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{cursor:grabbing}
+.strip.dragging .strip-frame{pointer-events:none}
+.strip-track{display:flex;width:max-content;padding:6px 0 18px}
 .strip-frame{flex:none;width:380px;margin-right:22px;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 22px 40px -30px rgba(20,37,26,.55);transition:transform .25s}
 .strip-frame:hover{transform:translateY(-4px)}
 .strip-frame img,.case-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -363,7 +364,6 @@ html[data-theme="dark"] .btn-main{background:var(--accent);color:var(--accent-in
 .strip-bar i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
 .strip-bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip-caption{display:block;padding:10px 14px 12px;font-size:13px;font-weight:700}
-@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.strip-track{animation:none}.strip-frame[aria-hidden="true"]{display:none}}
 
 /* Pains */
 .pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
@@ -450,7 +450,7 @@ html[data-theme="dark"] .plan.featured{border-color:var(--accent)}
   .hero2 h1{font-size:40px}
   .hero2-price{font-size:56px}
   .strip{margin-top:40px}
-  .strip-frame{width:260px;margin-right:14px}
+  .strip-frame{width:min(80vw,330px);margin-right:14px}
   .pain-grid,.biz-steps.steps4{grid-template-columns:1fr}
   .pain h3{font-size:21px}
   .plan{padding:22px}
@@ -561,7 +561,7 @@ html[data-theme="dark"] .plan.featured{border-color:var(--accent)}
 
 /* ---------- Story scroll: 3D laptop → full-screen 0/1 rain → the programmer builds a site ---------- */
 .story{position:relative;height:560vh}
-.story-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--bg)}
+.story-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:var(--bg)}
 .story-glow{position:absolute;left:50%;top:60%;width:min(120vw,1200px);aspect-ratio:1.7;translate:-50% -50%;background:radial-gradient(closest-side,rgba(47,211,106,.16),transparent);pointer-events:none}
 .story-intro{position:absolute;z-index:2;left:0;right:0;top:calc(88px + 3vh);padding:0 20px;text-align:center;will-change:opacity,transform}
 .story-intro h2{font-family:var(--font-display);font-weight:500;font-size:clamp(36px,5.2vw,76px);line-height:1;margin:4px auto 16px;max-width:15em}
@@ -700,3 +700,12 @@ html[data-theme="dark"] .plan.featured{border-color:var(--accent)}
 .story.is-static .story-copy-body>*{grid-area:auto}
 .story.is-static .story-steps{opacity:1;visibility:visible;margin-bottom:24px}
 .story.is-static .story-steps li{display:grid;opacity:1}
+
+/* Pain cards: the fix links to the matching demo */
+a.pain-fix{text-decoration:none;transition:gap .2s,color .2s}
+a.pain-fix:hover{gap:12px;color:var(--ink)}
+
+/* Burger menu: full-width panel under the header, not squeezed into the header row */
+.site-header{position:sticky}
+.site-header .mobile-nav{position:absolute;left:0;right:0;top:100%;max-height:calc(100svh - 68px);overflow-y:auto;box-shadow:0 24px 40px -24px rgba(20,37,26,.35)}
+.biz-header .mobile-nav-extra .btn-wa{display:flex;width:100%;font-size:16px}
