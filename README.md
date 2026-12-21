@@ -19,6 +19,10 @@ npm run typecheck
 npm run build
 ```
 
+## Business pages
+
+`/ru`, `/ro`, `/romania` and `/spain` share one design: a tiler's wall. Copy lives in `src/data/business.ts`, prices in `src/data/sites.ts`, styles in `src/app/tile.css` (scoped to `.biz-site`). The scroll scene is `src/components/tile-wall-scene.ts` (three.js, loaded after the text); its timing is in `tile-wall-timeline.ts`. The three sites shown on the wall are set by `WALL` in `site-pages.tsx`, with pictures in `public/wall` (`-d` 1600×1000, `-m` 800×1280). Hide owners' phone numbers when retaking screenshots.
+
 ## Update a project
 
 Add or edit one object in `src/data/projects.ts`. Set `featured: true` for the large cards, or `false` for More Projects. The same object provides the case-study route at `/projects/[slug]`. Use `demoUrl` and `sourceUrl` only for publicly accessible links that have been checked. A private repository should keep those fields absent and use `repository: "Private repository"`.

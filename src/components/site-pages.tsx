@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
+import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Calculator, CalendarCheck, Check, CircleHelp, Gift, Inbox, LayoutTemplate, Mail, Minus, PenTool, Phone, PhoneCall, Rocket, Send, Wrench } from "lucide-react";
+import { Check, Minus } from "lucide-react";
+import "@/app/tile.css";
 import { BizHeader } from "@/components/biz-header";
-import { Reveal } from "@/components/reveal";
-import { DemoTabs } from "@/components/demo-tabs";
-import { StoryScroll } from "@/components/story-scroll";
-import { PixelBackdrop } from "@/components/pixel-backdrop";
-import { ProjectVisual } from "@/components/project-visual";
 import { CaseGrid } from "@/components/case-grid";
-import { CaseStrip } from "@/components/case-strip";
+import { CaseRibbon } from "@/components/case-ribbon";
+import { DemoTabs } from "@/components/demo-tabs";
+import { DragonMosaic } from "@/components/dragon-mosaic";
+import { ForceLight } from "@/components/force-light";
+import { ProjectVisual } from "@/components/project-visual";
+import { TileWall } from "@/components/tile-wall";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { DEMOS_BY_MARKET, getCopy, type BizCopy, type ServiceId } from "@/data/business";
+import { CASES, DEMOS_BY_MARKET, getCopy, type BizCopy, type CaseId } from "@/data/business";
 import { PRICES, SITES, contact, eur, sitePath, waLink, type PageId, type SiteId, type SubPage } from "@/data/sites";
 
-const STEP_ICONS = [PhoneCall, PenTool, Wrench, Rocket];
-const SERVICE_ICONS: Record<ServiceId, typeof Calculator> = { site: LayoutTemplate, calc: Calculator, bot: Bot, booking: CalendarCheck, inbox: Inbox };
+// Condensed grotesque, like the lettering on a tradesman's van. Both cover Cyrillic and Romanian ș, ț.
+const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["700", "800"], variable: "--font-van", display: "swap" });
+const text = Sofia_Sans({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-text", display: "swap" });
+
+/** The three demo sites the wall turns into. Russian visitors see Russian sites, everyone else Romanian ones. */
+const WALL: Record<"ru" | "other", readonly [CaseId, CaseId, CaseId]> = {
+  ru: ["md003-villa", "belov-mebel", "anatolii"],
+  other: ["sobar", "agentconstruct", "mihai-mobila"],
+};
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -43,10 +52,10 @@ export function bizMetadata(site: SiteId, page: PageId): Metadata {
 
 function Shell({ site, page, children }: { site: SiteId; page: PageId; children: React.ReactNode }) {
   return (
-    <div className="biz-site" lang={SITES[site].lang}>
+    <div className={`biz-site ${display.variable} ${text.variable}`} lang={SITES[site].lang}>
+      <ForceLight />
       <BizHeader site={site} page={page} />
-      <main className="biz">
-        <PixelBackdrop />
+      <main>
         {children}
         <Contact site={site} />
       </main>
@@ -54,132 +63,108 @@ function Shell({ site, page, children }: { site: SiteId; page: PageId; children:
   );
 }
 
-function PageHead({ head, children }: { head: { kicker: string; title: string; text: string }; children?: React.ReactNode }) {
+function PageHead({ head, children }: { head: { title: string; text: string }; children?: React.ReactNode }) {
   return (
-    <section className="page-head">
-      <div className="container">
-        <span className="eyebrow sec-kicker">{head.kicker}</span>
-        <h1>{head.title}</h1>
-        <p>{head.text}</p>
-        {children}
-      </div>
+    <section className="head wrap">
+      <h1>{head.title}</h1>
+      <p>{head.text}</p>
+      {children}
     </section>
+  );
+}
+
+function WaButton({ href, children, big }: { href: string; children: React.ReactNode; big?: boolean }) {
+  return (
+    <a className={`wa${big ? " wa-big" : ""}`} href={href} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon size={big ? 24 : 19} /> {children}
+    </a>
   );
 }
 
 /** Where each pain's fix leads: the live demo if this market has it, otherwise the service or the work. */
 function painLinks(site: SiteId) {
-  const { market } = SITES[site];
   const home = sitePath(site);
   const services = sitePath(site, "services");
-  const md = market === "md";
+  const md = SITES[site].market === "md";
   return [`${home}#demo-calc`, md ? `${home}#demo-responder` : `${services}#bot`, sitePath(site, "work"), md ? `${home}#demo-inbox` : `${services}#inbox`];
 }
 
 function Pains({ t, site }: { t: BizCopy; site: SiteId }) {
   const links = painLinks(site);
   return (
-    <section className="section container pains">
-      <span className="eyebrow sec-kicker">{t.pains.kicker}</span>
-      <h2 className="biz-h2">{t.pains.title}</h2>
-      <div className="pain-grid">
+    <section className="band wrap pains">
+      <h2>{t.pains.title}</h2>
+      <dl>
         {t.pains.items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 0.05}>
-            <article className="pain">
-              <span className="pain-n">0{i + 1}</span>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
-              <a className="pain-fix" href={links[i]}>
-                <ArrowDown size={15} /> {it.fix}
-              </a>
-            </article>
-          </Reveal>
+          <div key={it.title}>
+            <dt>{it.title}</dt>
+            <dd>
+              {it.text} <a href={links[i]}>{it.fix}</a>
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
 
+/** The four steps of an order, marked on a tape measure that pulls out as you scroll to it. */
 function Steps({ t }: { t: BizCopy }) {
   return (
-    <section id="process" className="section container">
-      <span className="eyebrow sec-kicker">{t.stepsKicker}</span>
-      <h2 className="biz-h2">{t.stepsTitle}</h2>
-      <ol className="biz-steps steps4">
-        {t.steps.map((s, i) => {
-          const Icon = STEP_ICONS[i] ?? PhoneCall;
-          return (
-            <li key={s.title}>
-              <div className="biz-step-top">
-                <span className="biz-step-icon">
-                  <Icon size={22} />
-                </span>
-                <span className="biz-step-tag">{s.tag}</span>
-              </div>
-              <span className="biz-step-n">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          );
-        })}
+    <section id="process" className="band wrap process">
+      <h2>{t.stepsTitle}</h2>
+      <div className="tape" aria-hidden="true">
+        <i />
+      </div>
+      <ol>
+        {t.steps.map((s) => (
+          <li key={s.title}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
       </ol>
     </section>
   );
 }
 
-function Plans({ site, more }: { site: SiteId; more?: boolean }) {
-  const { t, plans, price, monthly, wa } = ctx(site);
+/** Prices as an estimate sheet: the one document every tradesman already knows how to read. */
+function Estimate({ site }: { site: SiteId }) {
+  const { t, plans, price, monthly } = ctx(site);
   return (
-    <>
-      <div className="plan-grid">
+    <div className="estimate">
+      <ul>
         {t.pricing.plans.map((plan, i) => (
-          <Reveal key={plan.name} delay={i * 0.06}>
-            <article className={`plan${plan.featured ? " featured" : ""}`}>
+          <li key={plan.name}>
+            <div className="est-name">
               <h3>{plan.name}</h3>
-              <p className="plan-text">{plan.text}</p>
-              <b className={`plan-price${plans[i] === null ? " tbd" : ""}`}>{price(plans[i])}</b>
-              {i === 2 && monthly && plans[i] !== null && <span className="plan-monthly">{monthly}</span>}
-              <ul>
-                {plan.features.map((f) => (
-                  <li key={f}>
-                    <Check size={16} /> {f}
-                  </li>
-                ))}
-              </ul>
-              <a className={plan.featured ? "btn-main" : "btn-line"} href={wa} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon size={17} /> {t.pricing.cta}
-              </a>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-      <ul className="plan-terms">
-        {t.pricing.terms.map((term) => (
-          <li key={term}>
-            <Check size={16} /> {term}
+              <p>{plan.text}</p>
+            </div>
+            <ul className="est-what">
+              {plan.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <div className="est-price">
+              <b>{price(plans[i])}</b>
+              {i === 2 && monthly && plans[i] !== null && <small>{monthly}</small>}
+            </div>
+            <WaButton href={waLink(`${t.wa} ${plan.name}${plans[i] === null ? "" : `, ${price(plans[i])}`}.`)}>{t.pricing.cta}</WaButton>
           </li>
         ))}
       </ul>
-      {more && (
-        <Link className="more-link" href={sitePath(site, "prices")}>
-          {t.pricing.more} <ArrowRight size={16} />
-        </Link>
-      )}
-    </>
+      <p className="est-terms">{t.pricing.terms.join(". ")}.</p>
+    </div>
   );
 }
 
 function Faq({ t }: { t: BizCopy }) {
   return (
-    <section id="faq" className="section container faq">
-      <div className="faq-head">
-        <span className="eyebrow sec-kicker">{t.faq.kicker}</span>
-        <h2 className="biz-h2">{t.faq.title}</h2>
-        <CircleHelp className="faq-mark" size={88} strokeWidth={1} aria-hidden="true" />
-      </div>
-      <div className="faq-list">
-        {t.faq.items.map((it, i) => (
-          <details key={it.q} open={i === 0}>
+    <section id="faq" className="band wrap faq2">
+      <h2>{t.faq.title}</h2>
+      <div>
+        {t.faq.items.map((it) => (
+          <details key={it.q}>
             <summary>{it.q}</summary>
             <p>{it.a}</p>
           </details>
@@ -192,11 +177,10 @@ function Faq({ t }: { t: BizCopy }) {
 function Demos({ site }: { site: SiteId }) {
   const { t, lang, market } = ctx(site);
   return (
-    <section id="demo" className="section biz-demo">
-      <div className="container">
-        <span className="eyebrow sec-kicker">{t.demoKicker}</span>
-        <h2 className="biz-h2">{t.demoTitle}</h2>
-        <p className="biz-sub">{t.demoText}</p>
+    <section id="demo" className="demo-band">
+      <div className="wrap">
+        <h2>{t.demoTitle}</h2>
+        <p className="lead">{t.demoText}</p>
         <DemoTabs ids={DEMOS_BY_MARKET[market]} demoLang={lang === "ru" ? "ru" : "ro"} label={t.demoKicker} demos={t.demos} calc={t.calc} />
       </div>
     </section>
@@ -206,27 +190,24 @@ function Demos({ site }: { site: SiteId }) {
 function Contact({ site }: { site: SiteId }) {
   const { t, wa } = ctx(site);
   return (
-    <section id="contact" className="contact-section">
-      <div className="container contact-inner">
-        <h2>{t.contact.title}</h2>
-        <p>{t.contact.text}</p>
-        <a className="btn-wa btn-wa-lg" href={wa} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon size={22} /> {t.contact.wa}
-        </a>
-        <div className="biz-contacts">
-          <a href={`tel:${contact.phone}`}>
-            <Phone size={20} /> {contact.phone}
-          </a>
-          <a href={`https://t.me/${contact.telegram}`} target="_blank" rel="noopener noreferrer">
-            <Send size={20} /> @{contact.telegram}
-          </a>
-          <a href={`mailto:${contact.email}`}>
-            <Mail size={20} /> {contact.email}
-          </a>
+    <section id="contact" className="closing">
+      <div className="wrap closing-grid">
+        <div>
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.text}</p>
+          <WaButton href={wa} big>
+            {t.contact.wa}
+          </WaButton>
+          <address>
+            <a href={`tel:${contact.phone}`}>{contact.phone}</a>
+            <a href={`https://t.me/${contact.telegram}`} target="_blank" rel="noopener noreferrer">
+              Telegram @{contact.telegram}
+            </a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <Link href="/dev">{t.devPortfolio}</Link>
+          </address>
         </div>
-        <Link className="biz-dev-link" href="/dev">
-          {t.devPortfolio} <ArrowUpRight size={15} />
-        </Link>
+        <DragonMosaic />
       </div>
     </section>
   );
@@ -235,85 +216,69 @@ function Contact({ site }: { site: SiteId }) {
 /* ------------------------------------------------------------------ pages */
 
 export function HomePage({ site }: { site: SiteId }) {
-  const { t, p, price, wa } = ctx(site);
+  const { t, lang, p, price, wa } = ctx(site);
+  const wall = WALL[lang === "ru" ? "ru" : "other"].map((id) => ({ id, name: t.caseItems[id].niche, url: CASES.find((c) => c.id === id)!.url }));
   return (
     <Shell site={site} page="home">
-      {/* 1. Offer */}
-      <section className="hero2">
-        <div className="container hero2-grid">
-          <div className="hero2-copy">
-            <span className="eyebrow hero2-kicker">
-              <i className="availability-dot" /> {t.hero.kicker}
-            </span>
-            <h1>
-              {t.hero.title[0]} <em>{t.hero.title[1]}</em>
-            </h1>
-            <p className="hero2-lead">{t.hero.text}</p>
-            <div className="hero2-actions">
-              <a className="btn-main" href={wa} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon size={18} /> {t.hero.cta}
-              </a>
-              <Link className="btn-line" href={sitePath(site, "work")}>
-                {t.hero.cta2} <ArrowRight size={17} />
+      <TileWall
+        chapters={t.story.chapters}
+        cases={wall}
+        openLabel={t.cases.open}
+        toasts={t.story.toasts}
+        hero={
+          <>
+            <h1>{t.hero.title}</h1>
+            <p>{t.hero.text}</p>
+            <div className="acts">
+              <WaButton href={wa} big>
+                {t.hero.cta}
+              </WaButton>
+              <Link className="quiet" href={sitePath(site, "work")}>
+                {t.hero.cta2}
               </Link>
             </div>
-          </div>
-          <aside className="hero2-card">
-            <span className="hero2-card-label">{t.hero.priceLabel}</span>
-            <b className="hero2-price">{price(p.site)}</b>
-            <ul>
-              {t.hero.facts.map((f) => (
-                <li key={f}>
-                  <Check size={15} /> {f}
-                </li>
-              ))}
-            </ul>
-            <div className="hero2-free">
-              <Gift size={20} />
-              <div>
-                <b>{t.hero.free}</b>
-                <span>{t.hero.freeNote}</span>
-              </div>
+            <p className="hero-price">
+              <b>
+                {t.hero.priceLabel} {price(p.site)}.
+              </b>{" "}
+              {t.hero.freeNote}
+            </p>
+          </>
+        }
+        final={
+          <>
+            <h2>{t.story.finalTitle}</h2>
+            <p>{t.story.finalText}</p>
+            <div className="acts">
+              <WaButton href={wa} big>
+                {t.story.cta}
+              </WaButton>
+              <Link className="quiet" href={sitePath(site, "prices")}>
+                {t.story.cta2}
+              </Link>
             </div>
-          </aside>
+          </>
+        }
+      />
+
+      <section id="cases" className="band">
+        <div className="wrap">
+          <h2>{t.cases.title}</h2>
+          <p className="lead">{t.cases.aside}</p>
         </div>
-        <CaseStrip t={t} />
+        <CaseRibbon t={t} />
       </section>
 
-      {/* 2. Pains */}
       <Pains t={t} site={site} />
-
-      {/* 3. How I work: the scroll story */}
-      <StoryScroll s={t.story} waHref={wa} pricesHref={sitePath(site, "prices")} />
-
-      {/* 4. Work preview */}
-      <section id="cases" className="section container">
-        <span className="eyebrow sec-kicker">{t.cases.kicker}</span>
-        <h2 className="biz-h2">{t.cases.title}</h2>
-        <p className="biz-sub">{t.cases.aside}</p>
-        <CaseGrid t={t.cases} items={t.caseItems} limit={4} filter={false} />
-        <Link className="more-link" href={sitePath(site, "work")}>
-          {t.cases.more} <ArrowRight size={16} />
-        </Link>
-      </section>
-
-      {/* 5. Live demos */}
       <Demos site={site} />
-
-      {/* 6. Process */}
       <Steps t={t} />
 
-      {/* 7. Pricing */}
-      <section id="prices" className="section prices">
-        <div className="container">
-          <span className="eyebrow sec-kicker">{t.pricing.kicker}</span>
-          <h2 className="biz-h2">{t.pricing.title}</h2>
-          <p className="biz-sub">{t.pricing.aside}</p>
-          <Plans site={site} more />
-        </div>
+      <section id="prices" className="band wrap">
+        <h2>{t.pricing.title}</h2>
+        <p className="lead">{t.pricing.aside}</p>
+        <Estimate site={site} />
       </section>
 
-      {/* 8. FAQ */}
       <Faq t={t} />
     </Shell>
   );
@@ -325,61 +290,41 @@ function ServicesPage({ site }: { site: SiteId }) {
   const demos = DEMOS_BY_MARKET[market];
   return (
     <Shell site={site} page="services">
-      <PageHead head={t.pages.services}>
-        <nav className="svc-chips" aria-label={t.services.kicker}>
-          {t.services.items.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-      </PageHead>
-      <section className="container svc-list">
-        {t.services.items.map((s, i) => {
-          const Icon = SERVICE_ICONS[s.id];
+      <PageHead head={t.pages.services} />
+      <section className="wrap jobs">
+        {t.services.items.map((s) => {
           const amount = s.plan === undefined ? undefined : plans[s.plan];
           return (
-            <Reveal key={s.id}>
-              <article id={s.id} className="svc">
-                <div className="svc-side">
-                  <span className="svc-n">0{i + 1}</span>
-                  <span className="svc-icon">
-                    <Icon size={26} strokeWidth={1.6} />
-                  </span>
-                </div>
-                <div className="svc-main">
-                  <h2>{s.title}</h2>
-                  <p className="svc-text">{s.text}</p>
-                  <p className="svc-who">
-                    <b>{t.services.who}:</b> {s.who}
+            <article key={s.id} id={s.id}>
+              <div>
+                <h2>{s.title}</h2>
+                {amount !== undefined && (
+                  <p className="job-price">
+                    <b>{price(amount)}</b>
+                    {s.plan === 2 && monthly && amount !== null && <small> {monthly}</small>}
                   </p>
-                  <ul>
-                    {s.features.map((f) => (
-                      <li key={f}>
-                        <Check size={16} /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="svc-aside">
-                  {amount !== undefined && (
-                    <div className="svc-price">
-                      <span>{t.services.from}</span>
-                      <b>{price(amount)}</b>
-                      {s.plan === 2 && monthly && amount !== null && <small>{monthly}</small>}
-                    </div>
-                  )}
-                  <a className="btn-main" href={wa} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon size={17} /> {t.nav.cta}
-                  </a>
+                )}
+              </div>
+              <div>
+                <p className="job-text">{s.text}</p>
+                <ul>
+                  {s.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <p className="job-who">
+                  {t.services.who}: {s.who}
+                </p>
+                <div className="acts">
+                  <WaButton href={wa}>{t.nav.cta}</WaButton>
                   {s.demo && demos.includes(s.demo) && (
-                    <a className="btn-line" href={`${home}#demo-${s.demo}`}>
-                      {t.services.tryDemo} <ArrowRight size={16} />
+                    <a className="quiet" href={`${home}#demo-${s.demo}`}>
+                      {t.services.tryDemo}
                     </a>
                   )}
                 </div>
-              </article>
-            </Reveal>
+              </div>
+            </article>
           );
         })}
       </section>
@@ -393,34 +338,26 @@ function WorkPage({ site }: { site: SiteId }) {
   return (
     <Shell site={site} page="work">
       <PageHead head={t.pages.work} />
-      <section className="container work-page">
+      <section className="wrap works">
         <CaseGrid t={t.cases} items={t.caseItems} />
-        <h2 className="biz-h3">{t.productsTitle}</h2>
-        <p className="biz-sub">{t.productsAside}</p>
-        <div className="biz-projects">
-          {t.projects.map((pr, i) => (
-            <Reveal key={pr.name} delay={i * 0.04}>
-              <article className="biz-project">
-                <div className="biz-project-media">
-                  {pr.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={pr.image} alt={pr.name} loading="lazy" />
-                  ) : (
-                    <ProjectVisual type={pr.visual} compact />
-                  )}
-                </div>
-                <div className="biz-project-body">
-                  <span className="status-badge">{pr.status}</span>
-                  <h3>{pr.name}</h3>
-                  <p>{pr.text}</p>
-                  {pr.link && (
-                    <a className="biz-project-link" href={pr.link} target="_blank" rel="noopener noreferrer">
-                      {t.openDemo} <ArrowUpRight size={16} />
-                    </a>
-                  )}
-                </div>
-              </article>
-            </Reveal>
+      </section>
+      <section className="band wrap">
+        <h2>{t.productsTitle}</h2>
+        <p className="lead">{t.productsAside}</p>
+        <div className="works-grid three">
+          {t.projects.map((pr) => (
+            <article key={pr.name} className="work">
+              <div className="work-pic">
+                {pr.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={pr.image} alt="" loading="lazy" />
+                ) : (
+                  <ProjectVisual type={pr.visual} compact />
+                )}
+              </div>
+              <h3>{pr.link ? <a href={pr.link} target="_blank" rel="noopener noreferrer">{pr.name}</a> : pr.name}</h3>
+              <p>{pr.text}</p>
+            </article>
           ))}
         </div>
       </section>
@@ -430,20 +367,22 @@ function WorkPage({ site }: { site: SiteId }) {
 
 function PricesPage({ site }: { site: SiteId }) {
   const { t } = ctx(site);
-  const cell = (c: boolean | string) => (c === true ? <Check size={18} aria-label="✓" /> : c === false ? <Minus size={18} aria-label="—" /> : c);
+  const cell = (c: boolean | string) => (c === true ? <Check size={20} aria-label="✓" /> : c === false ? <Minus size={18} aria-label="—" /> : c);
   return (
     <Shell site={site} page="prices">
       <PageHead head={t.pages.prices} />
-      <section className="container prices-page">
-        <Plans site={site} />
-        <h2 className="biz-h3">{t.pricing.compareTitle}</h2>
-        <div className="compare-wrap">
-          <table className="compare">
+      <section className="wrap">
+        <Estimate site={site} />
+      </section>
+      <section className="band wrap">
+        <h2>{t.pricing.compareTitle}</h2>
+        <div className="matrix">
+          <table>
             <thead>
               <tr>
-                <th scope="col" />
+                <td />
                 {t.pricing.plans.map((pl) => (
-                  <th key={pl.name} scope="col" className={pl.featured ? "featured" : undefined}>
+                  <th key={pl.name} scope="col">
                     {pl.name}
                   </th>
                 ))}

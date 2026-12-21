@@ -45,7 +45,7 @@ export interface BizCopy {
   meta: Record<"home" | "services" | "work" | "prices", { title: string; description: string }>;
   nav: { services: string; work: string; demo: string; prices: string; faq: string; contact: string; cta: string; allServices: string; menu: string };
   wa: string;
-  hero: { kicker: string; title: [string, string]; text: string; cta: string; cta2: string; priceLabel: string; facts: string[]; free: string; freeNote: string; stripLabel: string };
+  hero: { kicker: string; title: string; text: string; cta: string; cta2: string; priceLabel: string; facts: string[]; free: string; freeNote: string; stripLabel: string };
   pains: { kicker: string; title: string; items: { title: string; text: string; fix: string }[] };
   story: {
     kicker: string;
@@ -138,8 +138,8 @@ function ru(p: MarketPrices): BizCopy {
     wa: "Здравствуйте, Адриан! Хочу сайт для своего бизнеса.",
     hero: {
       kicker: "Адриан · Кишинёв · сайты, калькуляторы, ИИ-боты",
-      title: ["Сайты и боты для мастеров,", "которые приносят заявки."],
-      text: "Делаю сайты, калькуляторы цены и ИИ-ботов для мастеров и малого бизнеса. Клиент видит ваши работы и цену, а заявка приходит вам в WhatsApp.",
+      title: "Сайты для мастеров, которым некогда сидеть в телефоне",
+      text: "Я Адриан из Кишинёва. Клиент открывает ваш сайт, видит работы и цену и сам пишет вам в WhatsApp.",
       cta: "Написать в WhatsApp",
       cta2: "Смотреть работы",
       priceLabel: "Сайт",
@@ -173,7 +173,7 @@ function ru(p: MarketPrices): BizCopy {
       cta: "Написать в WhatsApp",
       cta2: "Цены",
       bubble: ["Алло! Расскажите,", "как приходят заявки?"],
-      toasts: ["Новая заявка · кухня 3,2 м", "Новая заявка · ворота 4 м"],
+      toasts: ["Новая заявка: ванная, 6 м²", "Новая заявка: фартук, 3 м²"],
       live: "Сайт запущен",
       domain: "vasha-firma.md",
     },
@@ -274,7 +274,7 @@ function ru(p: MarketPrices): BizCopy {
       ],
     },
     pages: {
-      services: { kicker: "Услуги", title: "Сайты, калькуляторы и боты, которые приносят заявки", text: "Выберите, что нужно вашему бизнесу, или напишите — подскажу, с чего начать." },
+      services: { kicker: "Услуги", title: "Сайты, калькуляторы и боты для мастеров", text: "Выберите, что нужно вашему бизнесу, или напишите — подскажу, с чего начать." },
       work: { kicker: "Работы", title: "Демо-сайты для мастеров и компаний", text: "Каждый сайт собран по реальному объявлению с 999.md. Откройте и полистайте." },
       prices: { kicker: "Цены", title: "Понятные цены без сюрпризов", text: "Три варианта для Молдовы. Оплата 50/50, набросок — бесплатно." },
     },
@@ -331,8 +331,8 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     wa: "Bună ziua, Adrian! Vreau un site pentru afacerea mea.",
     hero: {
       kicker: md ? "Adrian · Chișinău · site-uri, calculatoare, boți AI" : "Adrian · site-uri și boți AI pentru afaceri din România",
-      title: md ? ["Site-uri și boți pentru meșteri,", "care aduc cereri."] : ["Site-uri și boți AI pentru afacerea ta,", "care aduc cereri."],
-      text: "Fac site-uri, calculatoare de preț și boți AI pentru meșteri și afaceri mici. Clientul vede lucrările și prețul, iar cererea vă vine direct în WhatsApp.",
+      title: "Site-uri pentru meșteri care n-au timp să stea pe telefon",
+      text: `Sunt Adrian${md ? " din Chișinău" : ""}. Clientul deschide site-ul, vede lucrările și prețul și vă scrie singur pe WhatsApp.`,
       cta: "Scrieți-mi pe WhatsApp",
       cta2: "Vedeți lucrările",
       priceLabel: site,
@@ -366,7 +366,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       cta: "Scrieți-mi pe WhatsApp",
       cta2: "Prețuri",
       bubble: ["Alo! Spuneți-mi,", "cum vin cererile?"],
-      toasts: ["Cerere nouă · bucătărie 3,2 m", "Cerere nouă · poartă 4 m"],
+      toasts: ["Cerere nouă: bucătărie, 3,2 m", "Cerere nouă: dulap, 2 m"],
       live: "Site lansat",
       domain: md ? "firma-ta.md" : "firma-ta.ro",
     },
@@ -471,7 +471,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       ],
     },
     pages: {
-      services: { kicker: "Servicii", title: "Site-uri, calculatoare și boți care aduc cereri", text: "Alegeți ce îi trebuie afacerii voastre sau scrieți-mi — vă spun de unde să începem." },
+      services: { kicker: "Servicii", title: "Site-uri, calculatoare și boți pentru meșteri", text: "Alegeți ce îi trebuie afacerii voastre sau scrieți-mi — vă spun de unde să începem." },
       work: { kicker: "Lucrări", title: "Site-uri demo pentru meșteri și firme", text: "Fiecare site e făcut după un anunț real de pe 999.md. Deschideți-l și răsfoiți." },
       prices: { kicker: "Prețuri", title: "Prețuri clare, fără surprize", text: `Trei variante pentru ${md ? "Moldova" : "România"}. Plata 50/50, schița — gratuit.` },
     },
@@ -525,8 +525,8 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     wa: "Hi Adrian, I'd like a website for my business.",
     hero: {
       kicker: `Adrian · websites and AI bots for businesses in ${country}`,
-      title: ["Websites and AI bots", "that bring you enquiries."],
-      text: "I build landing pages, price calculators and AI chat bots for tradespeople and small businesses. Customers see your work and your prices, and every enquiry lands in your WhatsApp.",
+      title: "Websites for tradespeople with no time to sit on the phone",
+      text: "I am Adrian. Customers open your site, see your work and your prices, and message you on WhatsApp.",
       cta: "Message me on WhatsApp",
       cta2: "See my work",
       priceLabel: "Landing page",
@@ -560,7 +560,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       cta: "Message me on WhatsApp",
       cta2: "Pricing",
       bubble: ["Hello! Tell me how", "enquiries reach you?"],
-      toasts: ["New enquiry · kitchen 3.2 m", "New enquiry · gate 4 m"],
+      toasts: ["New enquiry: kitchen, 3.2 m", "New enquiry: wardrobe, 2 m"],
       live: "Site is live",
       domain: market === "ro" ? "your-business.ro" : "your-business.es",
     },
@@ -669,7 +669,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       ],
     },
     pages: {
-      services: { kicker: "Services", title: "Websites, calculators and bots that bring enquiries", text: "Pick what your business needs, or message me and I will suggest where to start." },
+      services: { kicker: "Services", title: "Websites, calculators and bots for tradespeople", text: "Pick what your business needs, or message me and I will suggest where to start." },
       work: { kicker: "Work", title: "Demo websites for tradespeople and companies", text: "Each site was built from a real public listing. Open one and look around." },
       prices: { kicker: "Pricing", title: "Clear prices, no surprises", text: `Three options for ${country}. 50/50 payment, free mock-up first.` },
     },
@@ -721,8 +721,8 @@ function es(p: MarketPrices): BizCopy {
     wa: "Hola Adrian, me interesa una web para mi negocio.",
     hero: {
       kicker: "Adrian · webs y bots de IA para negocios en España",
-      title: ["Webs y bots de IA", "que te traen solicitudes."],
-      text: "Hago landing pages, calculadoras de precio y bots de IA para profesionales y pequeños negocios. El cliente ve tus trabajos y tus precios, y cada solicitud te llega a WhatsApp.",
+      title: "Webs para profesionales que no pueden estar todo el día al teléfono",
+      text: "Soy Adrian. El cliente abre tu web, ve tus trabajos y tus precios y te escribe por WhatsApp.",
       cta: "Escríbeme por WhatsApp",
       cta2: "Ver trabajos",
       priceLabel: "Landing page",
@@ -756,7 +756,7 @@ function es(p: MarketPrices): BizCopy {
       cta: "Escríbeme por WhatsApp",
       cta2: "Precios",
       bubble: ["¡Hola! ¿Cómo te llegan", "las solicitudes?"],
-      toasts: ["Nueva solicitud · cocina 3,2 m", "Nueva solicitud · puerta 4 m"],
+      toasts: ["Nueva solicitud: cocina, 3,2 m", "Nueva solicitud: armario, 2 m"],
       live: "Web publicada",
       domain: "tu-negocio.es",
     },
@@ -862,7 +862,7 @@ function es(p: MarketPrices): BizCopy {
       ],
     },
     pages: {
-      services: { kicker: "Servicios", title: "Webs, calculadoras y bots que traen solicitudes", text: "Elige lo que necesita tu negocio o escríbeme y te digo por dónde empezar." },
+      services: { kicker: "Servicios", title: "Webs, calculadoras y bots para profesionales", text: "Elige lo que necesita tu negocio o escríbeme y te digo por dónde empezar." },
       work: { kicker: "Trabajos", title: "Webs demo para profesionales y empresas", text: "Cada web se hizo a partir de un anuncio público real. Ábrela y échale un vistazo." },
       prices: { kicker: "Precios", title: "Precios claros, sin sorpresas", text: "Tres opciones para España. Pago 50/50, maqueta gratis." },
     },

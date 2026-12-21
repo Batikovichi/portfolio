@@ -5,9 +5,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+// Fonts of the technical pages (/dev, /projects, /demo); the business pages load their own in site-pages.tsx.
 // Both cover Cyrillic and Latin Extended (ă, ș, ț), so RU and RO never fall back mid-word.
-const display = Cormorant_Garamond({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
-const body = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body", display: "swap" });
+const display = Cormorant_Garamond({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["500", "600"], variable: "--font-display", display: "swap", preload: false });
+const body = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body", display: "swap", preload: false });
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
