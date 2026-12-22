@@ -1,7 +1,7 @@
 // Client-facing copy for the business site: Moldova (RU / RO), Romania (EN / RO), Spain (EN / ES).
-// Keep claims honest: no invented clients, reviews or results. The case sites are demo concepts
-// Adrian built from public 999.md listings in Moldova and are labelled as demos.
+// Keep claims honest: no invented clients, reviews or results. The demo sites are described in demos.ts.
 
+import { DEMO_COPY, type CaseCat, type DemoCopy } from "@/data/demos";
 import type { ProjectVisual as VisualType } from "@/data/projects";
 import { PRICES, SITES, eur, type Market, type MarketPrices, type PageLang, type SiteId } from "@/data/sites";
 
@@ -18,52 +18,21 @@ const BOOKFLOW_DEMO = "https://remix-bookflow-ai-1-2-9803.ai.studio";
 const BOOKFLOW_CRM = `${BOOKFLOW_DEMO}/?view=admin`;
 const BOOKFLOW_MASTER = `${BOOKFLOW_DEMO}/?view=master`;
 
-// Demo sites. Screenshots are taken from the live pages (1280×800) into /public/projects/demos.
-export type CaseCat = "furniture" | "renovation" | "leisure";
-export const CASES = [
-  { id: "belov-mebel", url: "https://belov-mebel-site.vercel.app", cat: "furniture", siteLang: "RU" },
-  { id: "anatolii", url: "https://anatolii-site.vercel.app", cat: "renovation", siteLang: "RU" },
-  { id: "md003-villa", url: "https://md003-villa-site.vercel.app", cat: "leisure", siteLang: "RU · RO" },
-  { id: "mirfa-mobila", url: "https://mirfa-mobila-site.vercel.app", cat: "furniture", siteLang: "RO" },
-  { id: "agentconstruct", url: "https://agentconstruct-site.vercel.app", cat: "renovation", siteLang: "RO" },
-  { id: "dv-expert", url: "https://dv-expert-site.vercel.app", cat: "renovation", siteLang: "RU" },
-  { id: "mihai-mobila", url: "https://mihai-mobila-site.vercel.app", cat: "furniture", siteLang: "RO" },
-  { id: "sobar", url: "https://sobar-site.vercel.app", cat: "renovation", siteLang: "RO" },
-] as const satisfies readonly { id: string; url: string; cat: CaseCat; siteLang: string }[];
-export type CaseId = (typeof CASES)[number]["id"];
-export const caseImage = (id: CaseId) => `/projects/demos/${id}.webp`;
-
 export type ServiceId = "site" | "calc" | "bot" | "booking" | "inbox";
 type Service = { id: ServiceId; title: string; text: string; who: string; features: string[]; plan?: 0 | 1 | 2; demo?: DemoId };
-type CaseCopy = { niche: string; text: string; features: string[] };
 type BizProject = { name: string; status: string; text: string; visual: VisualType; image?: string; link?: string };
 type Plan = { name: string; text: string; features: string[]; featured?: boolean };
 type Cell = boolean | string;
 type Head = { kicker: string; title: string; text: string };
 
-export interface BizCopy {
+export interface BizCopy extends DemoCopy {
   meta: Record<"home" | "services" | "work" | "prices", { title: string; description: string }>;
   nav: { services: string; work: string; demo: string; prices: string; faq: string; contact: string; cta: string; allServices: string; menu: string };
   wa: string;
   hero: { kicker: string; title: string; text: string; cta: string; cta2: string; priceLabel: string; facts: string[]; free: string; freeNote: string; stripLabel: string };
   pains: { kicker: string; title: string; items: { title: string; text: string; fix: string }[] };
-  story: {
-    kicker: string;
-    title: [string, string];
-    intro: string;
-    chapters: { tag: string; title: string; text: string }[];
-    finalTitle: string;
-    finalText: string;
-    cta: string;
-    cta2: string;
-    bubble: [string, string];
-    toasts: [string, string];
-    live: string;
-    domain: string;
-  };
   services: { kicker: string; title: string; aside: string; who: string; tryDemo: string; seeWork: string; from: string; items: Service[] };
   cases: { kicker: string; title: string; aside: string; all: string; cats: Record<CaseCat, string>; badge: string; open: string; more: string };
-  caseItems: Record<CaseId, CaseCopy>;
   productsTitle: string;
   productsAside: string;
   projects: BizProject[];
@@ -131,15 +100,15 @@ function ru(p: MarketPrices): BizCopy {
     meta: {
       home: { title: "Сайты, калькуляторы цены и ИИ-боты для бизнеса", description: "Адриан, фрилансер из Кишинёва: сайты с калькулятором цены, ИИ-боты и онлайн-запись. Заявки сразу в WhatsApp. Набросок бесплатно." },
       services: { title: "Услуги: сайты, калькуляторы, ИИ-боты", description: "Что я делаю для мастеров и малого бизнеса в Молдове: сайт, калькулятор цены, ИИ-бот, онлайн-запись и сбор заявок." },
-      work: { title: "Работы: демо-сайты для бизнеса", description: "Демо-сайты, которые я сделал для мастеров и компаний из Молдовы: мебель, ремонт, отдых." },
+      work: { title: "Работы: демо-сайты для бизнеса", description: "Семнадцать демо-сайтов для мастеров из Молдовы и Румынии: крыши, ремонт, мебель, плитка, электрика, колодцы." },
       prices: { title: "Цены на сайт, калькулятор и ИИ-бота", description: `Сайт — ${e(p.site)}, с калькулятором — ${e(p.calc)}, с ИИ-ботом — ${e(p.bot)}. Оплата 50/50.` },
     },
     nav: { services: "Услуги", work: "Работы", demo: "Демо", prices: "Цены", faq: "Вопросы", contact: "Контакты", cta: "Написать", allServices: "Все услуги", menu: "Меню" },
     wa: "Здравствуйте, Адриан! Хочу сайт для своего бизнеса.",
     hero: {
       kicker: "Адриан · Кишинёв · сайты, калькуляторы, ИИ-боты",
-      title: "Сайты для мастеров, которым некогда сидеть в телефоне",
-      text: "Я Адриан из Кишинёва. Клиент открывает ваш сайт, видит работы и цену и сам пишет вам в WhatsApp.",
+      title: "Сайт, на котором клиент сам моет крышу",
+      text: "Я Адриан, делаю такие сайты для мастеров. Клиент пробует вашу работу руками и сам пишет вам в WhatsApp.",
       cta: "Написать в WhatsApp",
       cta2: "Смотреть работы",
       priceLabel: "Сайт",
@@ -157,25 +126,6 @@ function ru(p: MarketPrices): BizCopy {
         { title: "Есть только объявление на 999.md", text: "Клиенту негде спокойно посмотреть ваши работы, цены и как вы работаете.", fix: "Свой сайт с фото и ценами" },
         { title: "Заявки в WhatsApp, Instagram и звонках", text: "Что-то теряется, и непонятно, сколько клиентов было за неделю.", fix: "Все заявки в одном месте" },
       ],
-    },
-    story: {
-      kicker: "Как я работаю",
-      title: ["Что я делаю,", "чтобы заявки не терялись?"],
-      intro: "Листайте — покажу, как рождается ваш сайт",
-      chapters: [
-        { tag: "знакомство", title: "Созваниваемся", text: "Узнаю, чем вы занимаетесь, как сейчас приходят заявки и где теряются клиенты." },
-        { tag: "сборка", title: "Собираю сайт", text: "Ваши работы, цены и понятная кнопка WhatsApp. Набросок первого экрана — бесплатно." },
-        { tag: "по желанию", title: "Калькулятор и ИИ-бот", text: "Клиент сам видит цену, а бот отвечает ночью и в выходные." },
-        { tag: "сразу", title: "Заявки — вам в WhatsApp", text: "Каждая заявка приходит на телефон с размерами и контактами." },
-      ],
-      finalTitle: "Сайт запущен — заявки идут к вам",
-      finalText: "Вы проверяете, платите вторую половину — и сайт начинает работать на вас.",
-      cta: "Написать в WhatsApp",
-      cta2: "Цены",
-      bubble: ["Алло! Расскажите,", "как приходят заявки?"],
-      toasts: ["Новая заявка: ванная, 6 м²", "Новая заявка: фартук, 3 м²"],
-      live: "Сайт запущен",
-      domain: "vasha-firma.md",
     },
     services: {
       kicker: "Услуги",
@@ -195,24 +145,15 @@ function ru(p: MarketPrices): BizCopy {
     },
     cases: {
       kicker: "Работы",
-      title: "Сайты, которые я сделал",
-      aside: "Демо-сайты для мастеров и компаний из Молдовы: по их объявлениям и фото я собрал, как мог бы выглядеть их сайт. Откройте любой — они работают.",
+      title: "И ещё восемь",
+      aside: "Дом выше собран из девяти отдельных демо-сайтов. Все они сделаны по объявлениям и фото настоящих мастеров из Молдовы и Румынии и работают прямо сейчас.",
       all: "Все",
-      cats: { furniture: "Мебель", renovation: "Ремонт и стройка", leisure: "Отдых" },
+      cats: { interior: "Ремонт и отделка", furniture: "Мебель", outside: "Крыша, дом, участок" },
       badge: "Демо-концепт",
       open: "Открыть сайт",
       more: "Все работы",
     },
-    caseItems: {
-      "belov-mebel": { niche: "Корпусная мебель, Кишинёв", text: "Кухни и шкафы на заказ.", features: ["Калькулятор цены кухни", "Галерея работ", "Заявка с расчётом в WhatsApp"] },
-      anatolii: { niche: "Плиточник, Кишинёв", text: "Плитка и ванная под ключ.", features: ["Цена на первом экране", "Фото работ", "Заявка в WhatsApp"] },
-      "md003-villa": { niche: "Сауна и вилла посуточно", text: "Загородный отдых под Кишинёвом.", features: ["Переключатель RU / RO", "Цены и бронь", "Как добраться"] },
-      "mirfa-mobila": { niche: "Мебель с LED-подсветкой", text: "Кухни и шкафы с подсветкой.", features: ["Переключатель тёплого и холодного света", "Галерея работ", "Заявка в WhatsApp"] },
-      agentconstruct: { niche: "Промышленные полы и ангары", text: "Бетонные полы и металлические ангары.", features: ["Калькулятор пола", "Прайс типовых ангаров", "Запрос предложения"] },
-      "dv-expert": { niche: "Ремонт квартир и электрика", text: "Ремонт под ключ по всей Молдове.", features: ["Видео работ из TikTok", "Услуги и этапы", "Заявка в WhatsApp"] },
-      "mihai-mobila": { niche: "Мебель на заказ", text: "Спальни, шкафы, кухни, прихожие.", features: ["Фильтр работ по типу", "Просмотр фото", "Заявка в WhatsApp"] },
-      sobar: { niche: "Печник: печи и камины", text: "Печи, камины и барбекю из кирпича.", features: ["Атмосферный тёмный дизайн", "Галерея с просмотром", "Заявка в WhatsApp"] },
-    },
+    ...DEMO_COPY.ru,
     productsTitle: "Системы записи и боты",
     productsAside: "Продукты, которые я собрал для салонов и сервисов. Описаны такими, какие они сейчас.",
     projects: [
@@ -275,7 +216,7 @@ function ru(p: MarketPrices): BizCopy {
     },
     pages: {
       services: { kicker: "Услуги", title: "Сайты, калькуляторы и боты для мастеров", text: "Выберите, что нужно вашему бизнесу, или напишите — подскажу, с чего начать." },
-      work: { kicker: "Работы", title: "Демо-сайты для мастеров и компаний", text: "Каждый сайт собран по реальному объявлению с 999.md. Откройте и полистайте." },
+      work: { kicker: "Работы", title: "Демо-сайты для мастеров и компаний", text: "Каждый сайт сделан по реальному объявлению мастера. Откройте любой прямо здесь и потрогайте." },
       prices: { kicker: "Цены", title: "Понятные цены без сюрпризов", text: "Три варианта для Молдовы. Оплата 50/50, набросок — бесплатно." },
     },
     contact: { title: "Покажу на примере за 10 минут", text: "Напишите в WhatsApp, чем занимается компания и как вы сейчас принимаете заявки. Отвечу в тот же день.", wa: "Написать в WhatsApp" },
@@ -324,15 +265,15 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
         description: `Adrian: site-uri cu calculator de preț, boți AI și programări online. Cererile vin direct în WhatsApp. Schița gratuită.`,
       },
       services: { title: "Servicii: site-uri, calculatoare, boți AI", description: "Ce fac pentru meșteri și afaceri mici: site, calculator de preț, bot AI, programări online și cereri într-un singur loc." },
-      work: { title: "Lucrări: site-uri demo pentru afaceri", description: "Site-uri demo făcute pentru meșteri și firme din Moldova: mobilă, reparații, odihnă." },
+      work: { title: "Lucrări: site-uri demo pentru afaceri", description: "Șaptesprezece site-uri demo pentru meșteri din Moldova și România: acoperișuri, renovări, mobilă, faianță, electrică, fântâni." },
       prices: { title: "Prețuri: site, calculator și bot AI", description: `${site} — ${e(p.site)}, cu calculator — ${e(p.calc)}, cu bot AI — ${e(p.bot)}. Plata 50/50.` },
     },
     nav: { services: "Servicii", work: "Lucrări", demo: "Demo", prices: "Prețuri", faq: "Întrebări", contact: "Contact", cta: "Scrieți-mi", allServices: "Toate serviciile", menu: "Meniu" },
     wa: "Bună ziua, Adrian! Vreau un site pentru afacerea mea.",
     hero: {
       kicker: md ? "Adrian · Chișinău · site-uri, calculatoare, boți AI" : "Adrian · site-uri și boți AI pentru afaceri din România",
-      title: "Site-uri pentru meșteri care n-au timp să stea pe telefon",
-      text: `Sunt Adrian${md ? " din Chișinău" : ""}. Clientul deschide site-ul, vede lucrările și prețul și vă scrie singur pe WhatsApp.`,
+      title: "Site-ul pe care clientul își spală singur acoperișul",
+      text: "Sunt Adrian și fac astfel de site-uri pentru meșteri. Clientul încearcă lucrarea cu mâna lui și vă scrie singur pe WhatsApp.",
       cta: "Scrieți-mi pe WhatsApp",
       cta2: "Vedeți lucrările",
       priceLabel: site,
@@ -350,25 +291,6 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
         { title: `Aveți doar un anunț pe ${listing}`, text: "Clientul nu are unde să vadă liniștit lucrările, prețurile și cum lucrați.", fix: "Site propriu cu poze și prețuri" },
         { title: md ? "Cereri în WhatsApp, Instagram și apeluri" : "Cereri în WhatsApp, Facebook și apeluri", text: "Ceva se pierde și nu e clar câți clienți au fost într-o săptămână.", fix: "Toate cererile într-un loc" },
       ],
-    },
-    story: {
-      kicker: "Cum lucrez",
-      title: ["Ce fac eu", "ca cererile să nu se piardă?"],
-      intro: "Derulați — vă arăt cum se naște site-ul vostru",
-      chapters: [
-        { tag: "cunoaștere", title: "Vorbim la telefon", text: "Aflu cu ce vă ocupați, cum vin acum cererile și unde se pierd clienții." },
-        { tag: "construcție", title: "Construiesc site-ul", text: "Lucrările, prețurile și un buton clar de WhatsApp. Schița primului ecran — gratuit." },
-        { tag: "la cerere", title: "Calculator și bot AI", text: "Clientul vede singur prețul, iar botul răspunde noaptea și în weekend." },
-        { tag: "imediat", title: "Cererile — în WhatsApp", text: "Fiecare cerere vă vine pe telefon, cu dimensiuni și contacte." },
-      ],
-      finalTitle: "Site-ul e lansat — cererile vin la voi",
-      finalText: "Verificați, achitați a doua jumătate — și site-ul începe să lucreze pentru voi.",
-      cta: "Scrieți-mi pe WhatsApp",
-      cta2: "Prețuri",
-      bubble: ["Alo! Spuneți-mi,", "cum vin cererile?"],
-      toasts: ["Cerere nouă: bucătărie, 3,2 m", "Cerere nouă: dulap, 2 m"],
-      live: "Site lansat",
-      domain: md ? "firma-ta.md" : "firma-ta.ro",
     },
     services: {
       kicker: "Servicii",
@@ -388,24 +310,15 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     },
     cases: {
       kicker: "Lucrări",
-      title: "Site-uri pe care le-am făcut",
-      aside: "Site-uri demo pentru meșteri și firme din Moldova: din anunțurile și pozele lor de pe 999.md am arătat cum ar putea arăta site-ul lor. Deschideți oricare — funcționează.",
+      title: "Și încă opt",
+      aside: "Casa de mai sus e făcută din nouă site-uri demo separate. Toate pornesc de la anunțurile și pozele unor meșteri reali din Moldova și România și funcționează chiar acum.",
       all: "Toate",
-      cats: { furniture: "Mobilă", renovation: "Reparații și construcții", leisure: "Odihnă" },
+      cats: { interior: "Renovări și finisaje", furniture: "Mobilă", outside: "Acoperiș, casă, curte" },
       badge: "Concept demo",
       open: "Deschide site-ul",
       more: "Toate lucrările",
     },
-    caseItems: {
-      "belov-mebel": { niche: "Mobilă de corp, Chișinău", text: "Bucătării și dulapuri la comandă.", features: ["Calculator de preț pentru bucătărie", "Galerie de lucrări", "Cerere cu calcul în WhatsApp"] },
-      anatolii: { niche: "Faianțar, Chișinău", text: "Faianță și baie la cheie.", features: ["Prețul pe primul ecran", "Poze cu lucrări", "Cerere în WhatsApp"] },
-      "md003-villa": { niche: "Saună și vilă în chirie", text: "Odihnă lângă Chișinău.", features: ["Comutator RU / RO", "Prețuri și rezervare", "Cum ajungeți"] },
-      "mirfa-mobila": { niche: "Mobilă cu iluminare LED", text: "Bucătării și dulapuri cu LED.", features: ["Comutator lumină caldă / rece", "Galerie de lucrări", "Cerere în WhatsApp"] },
-      agentconstruct: { niche: "Pardoseli industriale și hale", text: "Pardoseli din beton și hale metalice.", features: ["Calculator pentru pardoseală", "Prețuri pentru hale tipizate", "Cerere de ofertă"] },
-      "dv-expert": { niche: "Reparații și electricitate", text: "Reparații la cheie în toată Moldova.", features: ["Video cu lucrări din TikTok", "Servicii și etape", "Cerere în WhatsApp"] },
-      "mihai-mobila": { niche: "Mobilă la comandă", text: "Dormitoare, dulapuri, bucătării, antreuri.", features: ["Filtru de lucrări după tip", "Vizualizare poze", "Cerere în WhatsApp"] },
-      sobar: { niche: "Sobar: sobe și șeminee", text: "Sobe, șeminee și grătare din cărămidă.", features: ["Design întunecat, cu atmosferă", "Galerie cu vizualizare", "Cerere în WhatsApp"] },
-    },
+    ...DEMO_COPY.ro,
     productsTitle: "Sisteme de programare și boți",
     productsAside: "Produse construite pentru saloane și service-uri. Descrise exact așa cum sunt astăzi.",
     projects: [
@@ -472,7 +385,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
     },
     pages: {
       services: { kicker: "Servicii", title: "Site-uri, calculatoare și boți pentru meșteri", text: "Alegeți ce îi trebuie afacerii voastre sau scrieți-mi — vă spun de unde să începem." },
-      work: { kicker: "Lucrări", title: "Site-uri demo pentru meșteri și firme", text: "Fiecare site e făcut după un anunț real de pe 999.md. Deschideți-l și răsfoiți." },
+      work: { kicker: "Lucrări", title: "Site-uri demo pentru meșteri și firme", text: "Fiecare site pornește de la anunțul real al unui meșter. Deschideți-l chiar aici și încercați-l." },
       prices: { kicker: "Prețuri", title: "Prețuri clare, fără surprize", text: `Trei variante pentru ${md ? "Moldova" : "România"}. Plata 50/50, schița — gratuit.` },
     },
     contact: { title: "Vă arăt pe un exemplu în 10 minute", text: "Scrieți-mi pe WhatsApp cu ce se ocupă firma și cum primiți acum cererile. Răspund în aceeași zi.", wa: "Scrieți-mi pe WhatsApp" },
@@ -518,15 +431,15 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     meta: {
       home: { title: `Websites, price calculators and AI bots for businesses in ${country}`, description: "Adrian: websites with price calculators, AI chat bots and online booking. Enquiries go straight to WhatsApp. Free mock-up first." },
       services: { title: "Services: websites, calculators, AI bots", description: "What I build for tradespeople and small businesses: landing pages, price calculators, AI bots, online booking and one inbox for enquiries." },
-      work: { title: "Work: demo websites for small businesses", description: "Demo sites I built for tradespeople and companies: furniture, renovation, leisure." },
+      work: { title: "Work: demo websites for small businesses", description: "Seventeen demo sites for tradespeople in Moldova and Romania: roofs, renovation, furniture, tiling, electrics, wells." },
       prices: { title: "Pricing: landing page, calculator, AI bot", description: `Landing page ${e(p.site)}. 50/50 payment, free mock-up first.` },
     },
     nav: { services: "Services", work: "Work", demo: "Demo", prices: "Pricing", faq: "FAQ", contact: "Contact", cta: "Message me", allServices: "All services", menu: "Menu" },
     wa: "Hi Adrian, I'd like a website for my business.",
     hero: {
       kicker: `Adrian · websites and AI bots for businesses in ${country}`,
-      title: "Websites for tradespeople with no time to sit on the phone",
-      text: "I am Adrian. Customers open your site, see your work and your prices, and message you on WhatsApp.",
+      title: "A website where your customer washes the roof",
+      text: "I am Adrian and I build sites like this for tradespeople. Customers try your work with their own hands, then message you on WhatsApp.",
       cta: "Message me on WhatsApp",
       cta2: "See my work",
       priceLabel: "Landing page",
@@ -544,25 +457,6 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
         { title: `Just a listing on ${listing}`, text: "There is no place where a customer can calmly see your work, prices and process.", fix: "Your own site with photos and prices" },
         { title: market === "ro" ? "Enquiries across WhatsApp, Facebook and calls" : "Enquiries across WhatsApp, Instagram and calls", text: "Some get lost, and you cannot tell how many customers you had this week.", fix: "Every enquiry in one place" },
       ],
-    },
-    story: {
-      kicker: "How I work",
-      title: ["What do I do", "so no enquiry gets lost?"],
-      intro: "Scroll — watch your website come to life",
-      chapters: [
-        { tag: "first call", title: "We talk", text: "I learn what you do, how enquiries reach you today and where customers drop off." },
-        { tag: "build", title: "I build the site", text: "Your work, your prices and a clear WhatsApp button. The first-screen mock-up is free." },
-        { tag: "optional", title: "Calculator and AI bot", text: "Customers see the price themselves, and the bot answers at night and at weekends." },
-        { tag: "instantly", title: "Enquiries in your WhatsApp", text: "Every enquiry reaches your phone with measurements and contact details." },
-      ],
-      finalTitle: "Your site is live — enquiries come to you",
-      finalText: "You check it, pay the second half, and the site starts working for you.",
-      cta: "Message me on WhatsApp",
-      cta2: "Pricing",
-      bubble: ["Hello! Tell me how", "enquiries reach you?"],
-      toasts: ["New enquiry: kitchen, 3.2 m", "New enquiry: wardrobe, 2 m"],
-      live: "Site is live",
-      domain: market === "ro" ? "your-business.ro" : "your-business.es",
     },
     services: {
       kicker: "Services",
@@ -582,24 +476,15 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     },
     cases: {
       kicker: "Work",
-      title: "Websites I have built",
-      aside: "Demo sites for tradespeople and companies in Moldova: from their public listings and photos I built what their website could look like. Open any of them — they are live.",
+      title: "And eight more",
+      aside: "The house above is made of nine separate demo sites. All of them start from the listings and photos of real tradespeople in Moldova and Romania, and all of them are live.",
       all: "All",
-      cats: { furniture: "Furniture", renovation: "Renovation & building", leisure: "Leisure" },
+      cats: { interior: "Interiors", furniture: "Furniture", outside: "Roof, house, yard" },
       badge: "Demo concept",
       open: "Open site",
       more: "All work",
     },
-    caseItems: {
-      "belov-mebel": { niche: "Fitted furniture, Chișinău", text: "Made-to-measure kitchens and wardrobes.", features: ["Kitchen price calculator", "Work gallery", "Enquiry with the estimate via WhatsApp"] },
-      anatolii: { niche: "Tiler, Chișinău", text: "Tiling and full bathroom fit-outs.", features: ["Price on the first screen", "Photos of real work", "WhatsApp enquiry"] },
-      "md003-villa": { niche: "Sauna and villa rental", text: "A countryside retreat near Chișinău.", features: ["RU / RO language switch", "Prices and booking", "Directions"] },
-      "mirfa-mobila": { niche: "Furniture with LED lighting", text: "Kitchens and wardrobes with built-in LEDs.", features: ["Warm / cool light switch", "Work gallery", "WhatsApp enquiry"] },
-      agentconstruct: { niche: "Industrial floors and steel halls", text: "Concrete floors and prefabricated steel halls.", features: ["Floor price calculator", "Standard hall price list", "Quote request"] },
-      "dv-expert": { niche: "Renovation and electrics", text: "Turnkey renovation across Moldova.", features: ["Work videos from TikTok", "Services and stages", "WhatsApp enquiry"] },
-      "mihai-mobila": { niche: "Custom furniture", text: "Bedrooms, wardrobes, kitchens, hallways.", features: ["Filter work by type", "Photo viewer", "WhatsApp enquiry"] },
-      sobar: { niche: "Stove and fireplace builder", text: "Brick stoves, fireplaces and barbecues.", features: ["Dark, atmospheric design", "Gallery with viewer", "WhatsApp enquiry"] },
-    },
+    ...DEMO_COPY.en,
     productsTitle: "Booking systems and bots",
     productsAside: "Products I built for salons and service businesses, described as they are today.",
     projects: [
@@ -670,7 +555,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
     },
     pages: {
       services: { kicker: "Services", title: "Websites, calculators and bots for tradespeople", text: "Pick what your business needs, or message me and I will suggest where to start." },
-      work: { kicker: "Work", title: "Demo websites for tradespeople and companies", text: "Each site was built from a real public listing. Open one and look around." },
+      work: { kicker: "Work", title: "Demo websites for tradespeople and companies", text: "Each site starts from a tradesperson's real listing. Open one right here and try it." },
       prices: { kicker: "Pricing", title: "Clear prices, no surprises", text: `Three options for ${country}. 50/50 payment, free mock-up first.` },
     },
     contact: { title: "Let me show you on an example", text: "Message me on WhatsApp: what your business does and how you take enquiries today. I reply the same day.", wa: "Message me on WhatsApp" },
@@ -714,15 +599,15 @@ function es(p: MarketPrices): BizCopy {
     meta: {
       home: { title: "Webs, calculadoras de precio y bots de IA para negocios en España", description: "Adrian: webs con calculadora de precio, bots de IA y reservas online. Las solicitudes llegan directas a WhatsApp. Maqueta gratis." },
       services: { title: "Servicios: webs, calculadoras, bots de IA", description: "Lo que hago para profesionales y pequeños negocios: landing page, calculadora de precio, bot de IA, reservas online y todas las solicitudes en un sitio." },
-      work: { title: "Trabajos: webs demo para negocios", description: "Webs demo que he hecho para profesionales y empresas: muebles, reformas, ocio." },
+      work: { title: "Trabajos: webs demo para negocios", description: "Diecisiete webs demo para profesionales de Moldavia y Rumanía: tejados, reformas, muebles, azulejos, electricidad, pozos." },
       prices: { title: "Precios: landing page, calculadora y bot de IA", description: `Landing page: ${e(p.site)}. Pago 50/50, maqueta gratis.` },
     },
     nav: { services: "Servicios", work: "Trabajos", demo: "Demo", prices: "Precios", faq: "Preguntas", contact: "Contacto", cta: "Escríbeme", allServices: "Todos los servicios", menu: "Menú" },
     wa: "Hola Adrian, me interesa una web para mi negocio.",
     hero: {
       kicker: "Adrian · webs y bots de IA para negocios en España",
-      title: "Webs para profesionales que no pueden estar todo el día al teléfono",
-      text: "Soy Adrian. El cliente abre tu web, ve tus trabajos y tus precios y te escribe por WhatsApp.",
+      title: "La web donde tu cliente lava el tejado",
+      text: "Soy Adrian y hago webs así para profesionales. El cliente prueba tu trabajo con sus manos y te escribe por WhatsApp.",
       cta: "Escríbeme por WhatsApp",
       cta2: "Ver trabajos",
       priceLabel: "Landing page",
@@ -740,25 +625,6 @@ function es(p: MarketPrices): BizCopy {
         { title: "Solo tienes un anuncio en Milanuncios", text: "El cliente no tiene dónde ver con calma tus trabajos, precios y cómo trabajas.", fix: "Tu propia web con fotos y precios" },
         { title: "Solicitudes por WhatsApp, Instagram y llamadas", text: "Algo se pierde y no sabes cuántos clientes tuviste esta semana.", fix: "Todas las solicitudes en un sitio" },
       ],
-    },
-    story: {
-      kicker: "Cómo trabajo",
-      title: ["¿Qué hago", "para que no se pierda ninguna solicitud?"],
-      intro: "Desliza y verás cómo nace tu web",
-      chapters: [
-        { tag: "primer contacto", title: "Hablamos", text: "Entiendo a qué te dedicas, cómo te llegan hoy las solicitudes y dónde se pierden clientes." },
-        { tag: "montaje", title: "Monto la web", text: "Tus trabajos, tus precios y un botón de WhatsApp bien visible. La maqueta de la primera pantalla es gratis." },
-        { tag: "opcional", title: "Calculadora y bot de IA", text: "El cliente ve el precio solo y el bot responde de noche y los fines de semana." },
-        { tag: "al instante", title: "Solicitudes en tu WhatsApp", text: "Cada solicitud llega a tu móvil con medidas y datos de contacto." },
-      ],
-      finalTitle: "Tu web publicada: las solicitudes llegan a ti",
-      finalText: "La revisas, pagas la segunda mitad y la web empieza a trabajar para ti.",
-      cta: "Escríbeme por WhatsApp",
-      cta2: "Precios",
-      bubble: ["¡Hola! ¿Cómo te llegan", "las solicitudes?"],
-      toasts: ["Nueva solicitud: cocina, 3,2 m", "Nueva solicitud: armario, 2 m"],
-      live: "Web publicada",
-      domain: "tu-negocio.es",
     },
     services: {
       kicker: "Servicios",
@@ -778,24 +644,15 @@ function es(p: MarketPrices): BizCopy {
     },
     cases: {
       kicker: "Trabajos",
-      title: "Webs que he hecho",
-      aside: "Webs demo para profesionales y empresas de Moldavia: a partir de sus anuncios públicos y sus fotos monté cómo podría ser su web. Abre cualquiera, están online.",
+      title: "Y ocho más",
+      aside: "La casa de arriba está hecha con nueve webs demo distintas. Todas parten de los anuncios y las fotos de profesionales reales de Moldavia y Rumanía, y todas están online.",
       all: "Todas",
-      cats: { furniture: "Muebles", renovation: "Reformas y obra", leisure: "Ocio" },
+      cats: { interior: "Reformas y acabados", furniture: "Muebles", outside: "Tejado, casa, patio" },
       badge: "Concepto demo",
       open: "Abrir web",
       more: "Todos los trabajos",
     },
-    caseItems: {
-      "belov-mebel": { niche: "Muebles a medida, Chisináu", text: "Cocinas y armarios a medida.", features: ["Calculadora de precio de cocina", "Galería de trabajos", "Solicitud con cálculo por WhatsApp"] },
-      anatolii: { niche: "Alicatador, Chisináu", text: "Alicatado y baños llave en mano.", features: ["Precio en la primera pantalla", "Fotos de trabajos", "Solicitud por WhatsApp"] },
-      "md003-villa": { niche: "Sauna y villa por días", text: "Escapada rural cerca de Chisináu.", features: ["Cambio de idioma RU / RO", "Precios y reserva", "Cómo llegar"] },
-      "mirfa-mobila": { niche: "Muebles con iluminación LED", text: "Cocinas y armarios con LED integrado.", features: ["Interruptor de luz cálida / fría", "Galería de trabajos", "Solicitud por WhatsApp"] },
-      agentconstruct: { niche: "Suelos industriales y naves", text: "Suelos de hormigón y naves metálicas.", features: ["Calculadora de suelo", "Tarifa de naves estándar", "Solicitud de presupuesto"] },
-      "dv-expert": { niche: "Reformas y electricidad", text: "Reformas integrales en toda Moldavia.", features: ["Vídeos de trabajos de TikTok", "Servicios y fases", "Solicitud por WhatsApp"] },
-      "mihai-mobila": { niche: "Muebles a medida", text: "Dormitorios, armarios, cocinas, recibidores.", features: ["Filtro de trabajos por tipo", "Visor de fotos", "Solicitud por WhatsApp"] },
-      sobar: { niche: "Estufas y chimeneas", text: "Estufas, chimeneas y barbacoas de ladrillo.", features: ["Diseño oscuro y cálido", "Galería con visor", "Solicitud por WhatsApp"] },
-    },
+    ...DEMO_COPY.es,
     productsTitle: "Sistemas de reservas y bots",
     productsAside: "Productos que he hecho para salones y talleres, descritos tal como están hoy.",
     projects: [
@@ -863,7 +720,7 @@ function es(p: MarketPrices): BizCopy {
     },
     pages: {
       services: { kicker: "Servicios", title: "Webs, calculadoras y bots para profesionales", text: "Elige lo que necesita tu negocio o escríbeme y te digo por dónde empezar." },
-      work: { kicker: "Trabajos", title: "Webs demo para profesionales y empresas", text: "Cada web se hizo a partir de un anuncio público real. Ábrela y échale un vistazo." },
+      work: { kicker: "Trabajos", title: "Webs demo para profesionales y empresas", text: "Cada web parte del anuncio real de un profesional. Ábrela aquí mismo y pruébala." },
       prices: { kicker: "Precios", title: "Precios claros, sin sorpresas", text: "Tres opciones para España. Pago 50/50, maqueta gratis." },
     },
     contact: { title: "Te lo enseño con un ejemplo", text: "Escríbeme por WhatsApp a qué se dedica tu negocio y cómo recibes hoy las solicitudes. Respondo el mismo día.", wa: "Escríbeme por WhatsApp" },
