@@ -14,7 +14,7 @@ const LIGHT = new Set([2, 3, 7]);
  * All words are ordinary HTML; the picture is drawn by house/film.ts, loaded after them.
  * With reduced motion, or without JavaScript, this is a normal list with pictures.
  */
-export function HouseFilm({ hero, final, scenes, labels }: { hero: React.ReactNode; final: React.ReactNode; scenes: FilmScene[]; labels: { open: string; skip: string; scenes: string } }) {
+export function HouseFilm({ hero, final, scenes, labels, prices }: { hero: React.ReactNode; final: React.ReactNode; scenes: FilmScene[]; labels: { open: string; skip: string; scenes: string }; prices: string }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const ui = useRef<HTMLDivElement>(null);
@@ -135,7 +135,7 @@ export function HouseFilm({ hero, final, scenes, labels }: { hero: React.ReactNo
                     <button key={s.id} type="button" onClick={() => go(i)} aria-label={s.title} aria-current={scene === i || undefined} />
                   ))}
                 </div>
-                <a className="film-skip" href="#prices">
+                <a className="film-skip" href={prices}>
                   {labels.skip}
                 </a>
               </div>

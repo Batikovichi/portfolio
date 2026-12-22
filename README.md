@@ -23,7 +23,9 @@ npm run build
 
 `/ru`, `/ro`, `/romania` and `/spain` share one design. Copy lives in `src/data/business.ts`, demo sites and the words about them in `src/data/demos.ts`, prices in `src/data/sites.ts`, styles in `src/app/tile.css` (scoped to `.biz-site`).
 
-The home page opens with one continuous scroll film, `src/components/house-film.tsx`: nine demo sites from a roof down to a well, each scene doing what that site does. The drawing (Canvas 2D, loaded after the text) is in `src/components/house/`: one file per scene, `passages.ts` for how a scene turns into the next, `timeline.ts` for the timing, `film.ts` for the loop. The first nine entries of `CASES` are the film, in scene order; the rest are listed under it. With reduced motion the film is an ordinary list. Pictures for the scenes are in `public/house`, screenshots in `public/projects/demos` (1280×800). Any link with `data-demo` opens the site in `demo-viewer.tsx`. Hide owners' phone numbers when retaking screenshots.
+The home page opens with `site-sketch.tsx`: the visitor types a business name, picks a trade and sees a sketch of their site (words in `src/data/home.ts`).
+
+The demo page (`/ru/demo` and so on) is one continuous scroll film, `src/components/house-film.tsx`: nine demo sites from a roof down to a well, each scene doing what that site does. The drawing (Canvas 2D, loaded after the text) is in `src/components/house/`: one file per scene, `passages.ts` for how a scene turns into the next, `timeline.ts` for the timing, `film.ts` for the loop. The first nine entries of `CASES` are the film, in scene order; the rest are listed under it. With reduced motion the film is an ordinary list. Pictures for the scenes are in `public/house`, screenshots in `public/projects/demos` (1280×800). Any link with `data-demo` opens the site in `demo-viewer.tsx`. Hide owners' phone numbers when retaking screenshots.
 
 ## Update a project
 

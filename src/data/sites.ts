@@ -5,10 +5,10 @@
 export type Market = "md" | "ro" | "es";
 export type PageLang = "ru" | "ro" | "en" | "es";
 export type SiteId = "md-ru" | "md-ro" | "ro-en" | "ro-ro" | "es-en" | "es-es";
-export type SubPage = "services" | "work" | "prices";
+export type SubPage = "services" | "work" | "demo" | "prices";
 export type PageId = "home" | SubPage;
 
-export const SUBPAGES: readonly SubPage[] = ["services", "work", "prices"];
+export const SUBPAGES: readonly SubPage[] = ["services", "work", "demo", "prices"];
 export const isSubPage = (v: string): v is SubPage => (SUBPAGES as readonly string[]).includes(v);
 
 export const SITES: Record<SiteId, { market: Market; lang: PageLang; base: string; hreflang: string; label: string }> = {

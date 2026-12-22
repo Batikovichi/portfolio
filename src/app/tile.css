@@ -20,7 +20,7 @@ body:has(.biz-site)>.site-footer{display:none}
 .biz-site .lead{margin-top:18px;max-width:40em;font-size:20px;color:var(--muted)}
 .biz-site .band{padding-block:clamp(72px,9vw,136px)}
 .biz-site [id]{scroll-margin-top:84px}
-/* Right after the film: the section's own padding is enough to clear the header. */
+/* The section's own padding is enough to clear the header. */
 .biz-site #cases{scroll-margin-top:0}
 
 /* Buttons: only WhatsApp is a filled button. Everything else is a link. */
@@ -180,6 +180,78 @@ body:has(.biz-site)>.site-footer{display:none}
 .more b{display:block;margin-top:14px;font-size:19px;line-height:1.25}
 .more span{display:block;margin-top:5px;color:var(--muted);font-size:17px;line-height:1.4}
 .more a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Home: the visitor's own site, sketched as they type */
+.sketch{background:var(--deep-glaze);color:#fff;overflow:hidden}
+.sketch-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px 72px;align-items:center;padding-block:clamp(36px,5vw,72px)}
+.biz-site .sketch h1{font-size:clamp(52px,6.6vw,108px);line-height:.88;max-width:8.5em}
+.sketch-say>p{margin-top:20px;max-width:30em;font-size:20px;color:#cfe3d9}
+.sketch label,.sketch legend{display:block;margin:28px 0 9px;padding:0;font-size:17px;font-weight:700}
+.sketch input{display:block;width:100%;max-width:470px;height:58px;padding:0 18px;border:0;border-radius:var(--r);background:#fff;color:var(--ink);font:inherit;font-size:22px;font-weight:600}
+.sketch input::placeholder{color:#64776d;opacity:1}
+.sketch input:focus-visible{outline:4px solid var(--tape)}
+.sketch fieldset{margin:22px 0 0;padding:0;border:0;min-width:0}
+.sketch legend{margin-top:0}
+.sketch fieldset button{margin:0 6px 6px 0;padding:0 15px;height:46px;border:0;border-radius:var(--r);background:#1a4d3b;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.sketch fieldset button:hover{background:#266650}
+.sketch fieldset button[aria-pressed="true"]{background:var(--tape);color:var(--ink)}
+.sketch .quiet{text-decoration-color:var(--tape)}
+.sketch-show{justify-self:center;width:min(100%,372px)}
+.sketch-phone{--c:#b3402d;position:relative;border:9px solid #020d08;border-radius:38px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 34px 70px -24px rgba(0,0,0,.7)}
+.sketch-phone[data-trade="furniture"]{--c:#7a4e2a}
+.sketch-phone[data-trade="tiles"]{--c:#1f4482}
+.sketch-phone[data-trade="rooms"]{--c:#246555}
+.sketch-phone[data-trade="electric"]{--c:#17212b}
+.sk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 20px;background:var(--c);color:#fff;transition:background .4s}
+.sk-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-van);font-weight:800;font-size:27px;line-height:1.2}
+.sk-top span{flex:none;width:22px;height:14px;border-block:3px solid #fff}
+.sk-page>svg{display:block;width:100%;height:auto}
+.biz-site .sk-head{display:flex;align-items:flex-end;margin:14px 20px 0;min-height:1.96em;font-family:var(--font-van);font-weight:800;font-size:36px;line-height:.98;text-wrap:balance}
+.sk-page ul{list-style:none;margin:12px 20px 0;padding:0}
+.sk-page li{padding:9px 0;border-bottom:1px solid #d8dedb;font-size:17px;font-weight:600;line-height:1.3}
+.sk-go{display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 40px);height:52px;margin:18px 20px 22px;border:0;border-radius:var(--r);background:#25d366;color:#052515;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.sk-go:hover{background:#45e580}
+.sk-lead{position:absolute;inset:10px 10px auto}
+.sk-lead>div{padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.38);font-size:16px;line-height:1.35}
+.sk-lead p{margin-top:4px}
+.sk-lead small{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.sketch-note{margin-top:18px!important;text-align:center;font-size:16px;line-height:1.4;color:#cfe3d9}
+@media (prefers-reduced-motion:no-preference){
+  .sk-page>*{animation:sk-in .5s cubic-bezier(.2,.8,.2,1) both}
+  .sk-page>:nth-child(2){animation-delay:.08s}.sk-page>:nth-child(3){animation-delay:.16s}.sk-page>:nth-child(4){animation-delay:.24s}
+  @keyframes sk-in{from{transform:translateY(34px);opacity:0}}
+  .sk-tile{animation:sk-tile .35s both}
+  @keyframes sk-tile{from{opacity:0}}
+  .sk-door{transform-origin:134px 0;animation:sk-door .9s .25s cubic-bezier(.3,.9,.3,1) both}
+  @keyframes sk-door{from{transform:scaleX(-2.3)}}
+  .sk-paint{animation:sk-paint 1s .2s ease-out both}
+  @keyframes sk-paint{from{transform:scaleX(0)}}
+  .sk-glow{animation:sk-glow .6s .5s both}
+  @keyframes sk-glow{from{opacity:0}}
+  .sk-lead>div{animation:sk-lead .45s cubic-bezier(.2,1.2,.3,1) both}
+  @keyframes sk-lead{from{transform:translateY(-130%)}}
+}
+.offer ul{list-style:none;margin:48px 0 0;padding:0}
+.offer li{display:grid;grid-template-columns:1fr 1fr;gap:8px 64px;align-items:center;padding:24px 0;border-top:2px solid var(--grout)}
+.offer li a{font-family:var(--font-van);font-weight:800;font-size:clamp(30px,3.4vw,50px);line-height:1}
+.offer li a:hover{color:var(--glaze);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.offer li p{max-width:32em;color:var(--muted)}
+.biz-site .offer+.pains{padding-top:0}
+@media (max-width:860px){
+  .sketch-grid{grid-template-columns:1fr;gap:36px;padding-block:28px 44px}
+  .biz-site .sketch h1{font-size:clamp(42px,12.4vw,76px)}
+  .sketch-say>p{margin-top:12px;font-size:18px;line-height:1.4}
+  /* The sketch comes right under the choices, so that a change is seen at once. */
+  .sketch-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .sketch-say{display:contents}
+  .sketch-show{order:1;align-self:center;margin-top:22px}
+  .sketch-say>.acts{order:2}
+  .sk-lead{inset:auto 10px 86px}
+  @keyframes sk-lead{from{transform:translateY(60%);opacity:0}}
+  .sketch label{margin-top:20px}
+  .sketch input{height:54px;max-width:none;font-size:20px}
+  .offer li{grid-template-columns:1fr}
+}
 
 /* Pains */
 .pains dl{margin:52px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:52px 64px}

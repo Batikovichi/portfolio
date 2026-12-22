@@ -13,7 +13,7 @@ export function BizHeader({ site, page }: { site: SiteId; page: PageId }) {
   const links = [
     { href: services, label: t.nav.services, page: "services" },
     { href: sitePath(site, "work"), label: t.nav.work, page: "work" },
-    { href: `${home}#demo`, label: t.nav.demo, page: "" },
+    { href: sitePath(site, "demo"), label: t.nav.demo, page: "demo" },
     { href: sitePath(site, "prices"), label: t.nav.prices, page: "prices" },
     { href: `${home}#faq`, label: t.nav.faq, page: "" },
     { href: "#contact", label: t.nav.contact, page: "" },
