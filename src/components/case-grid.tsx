@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CASES, caseImage, type BizCopy, type CaseCat } from "@/data/business";
+import type { BizCopy } from "@/data/business";
+import { CASES, caseImage, type CaseCat } from "@/data/demos";
 
-const CATS: CaseCat[] = ["furniture", "renovation", "leisure"];
+const CATS: CaseCat[] = ["interior", "furniture", "outside"];
 
 /** Demo sites with a category filter. Every picture links to the live site. */
 export function CaseGrid({ t, items }: { t: BizCopy["cases"]; items: BizCopy["caseItems"] }) {
@@ -30,13 +31,11 @@ export function CaseGrid({ t, items }: { t: BizCopy["cases"]; items: BizCopy["ca
                 <img src={caseImage(c.id)} alt="" loading="lazy" width={1280} height={800} />
               </div>
               <h3>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                <a href={c.url} data-demo={c.id} target="_blank" rel="noopener noreferrer">
                   {item.niche}
                 </a>
               </h3>
-              <p>
-                {item.text} {item.features.join(". ")}.
-              </p>
+              <p>{item.text}</p>
             </article>
           );
         })}

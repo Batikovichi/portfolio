@@ -5,25 +5,22 @@ import { Check, Minus } from "lucide-react";
 import "@/app/tile.css";
 import { BizHeader } from "@/components/biz-header";
 import { CaseGrid } from "@/components/case-grid";
-import { CaseRibbon } from "@/components/case-ribbon";
 import { DemoTabs } from "@/components/demo-tabs";
+import { DemoViewer } from "@/components/demo-viewer";
 import { DragonMosaic } from "@/components/dragon-mosaic";
 import { ForceLight } from "@/components/force-light";
+import { HouseFilm } from "@/components/house-film";
 import { ProjectVisual } from "@/components/project-visual";
-import { TileWall } from "@/components/tile-wall";
+import { SiteSketch } from "@/components/site-sketch";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { CASES, DEMOS_BY_MARKET, getCopy, type BizCopy, type CaseId } from "@/data/business";
+import { DEMOS_BY_MARKET, getCopy, type BizCopy } from "@/data/business";
+import { CASES, FILM, REST, caseImage } from "@/data/demos";
+import { HOME_COPY } from "@/data/home";
 import { PRICES, SITES, contact, eur, sitePath, waLink, type PageId, type SiteId, type SubPage } from "@/data/sites";
 
 // Condensed grotesque, like the lettering on a tradesman's van. Both cover Cyrillic and Romanian ș, ț.
 const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["700", "800"], variable: "--font-van", display: "swap" });
 const text = Sofia_Sans({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-text", display: "swap" });
-
-/** The three demo sites the wall turns into. Russian visitors see Russian sites, everyone else Romanian ones. */
-const WALL: Record<"ru" | "other", readonly [CaseId, CaseId, CaseId]> = {
-  ru: ["md003-villa", "belov-mebel", "anatolii"],
-  other: ["sobar", "agentconstruct", "mihai-mobila"],
-};
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -40,7 +37,8 @@ function ctx(site: SiteId) {
 /** Title, description and the same page in the other five versions (hreflang). */
 export function bizMetadata(site: SiteId, page: PageId): Metadata {
   const t = getCopy(site);
-  const m = t.meta[page];
+  const demo = HOME_COPY[SITES[site].lang].demo;
+  const m = page === "demo" ? { title: demo.metaTitle, description: demo.metaText } : t.meta[page];
   const languages = Object.fromEntries((Object.keys(SITES) as SiteId[]).map((id) => [SITES[id].hreflang, sitePath(id, page)]));
   return {
     title: m.title,
@@ -51,6 +49,7 @@ export function bizMetadata(site: SiteId, page: PageId): Metadata {
 }
 
 function Shell({ site, page, children }: { site: SiteId; page: PageId; children: React.ReactNode }) {
+  const t = getCopy(site);
   return (
     <div className={`biz-site ${display.variable} ${text.variable}`} lang={SITES[site].lang}>
       <ForceLight />
@@ -59,6 +58,12 @@ function Shell({ site, page, children }: { site: SiteId; page: PageId; children:
         {children}
         <Contact site={site} />
       </main>
+      {(page === "demo" || page === "work") && (
+        <DemoViewer
+          labels={{ want: t.viewer.want, next: t.viewer.next, close: t.viewer.close, tab: t.viewer.tab }}
+          demos={CASES.map((c) => ({ id: c.id, url: c.url, name: t.caseItems[c.id].niche, image: caseImage(c.id), wa: waLink(t.viewer.wa(t.caseItems[c.id].niche)) }))}
+        />
+      )}
     </div>
   );
 }
@@ -215,62 +220,120 @@ function Contact({ site }: { site: SiteId }) {
 
 /* ------------------------------------------------------------------ pages */
 
-export function HomePage({ site }: { site: SiteId }) {
-  const { t, lang, p, price, wa } = ctx(site);
-  const wall = WALL[lang === "ru" ? "ru" : "other"].map((id) => ({ id, name: t.caseItems[id].niche, url: CASES.find((c) => c.id === id)!.url }));
+function DemoPage({ site }: { site: SiteId }) {
+  const { t, p, price, wa } = ctx(site);
+  const captions: Record<string, { title: string; text: string }> = { "refresh-house": { title: t.hero.title, text: "" }, ...t.film.captions };
   return (
-    <Shell site={site} page="home">
-      <TileWall
-        chapters={t.story.chapters}
-        cases={wall}
-        openLabel={t.cases.open}
-        toasts={t.story.toasts}
+    <Shell site={site} page="demo">
+      <HouseFilm
+        prices={sitePath(site, "prices")}
+        labels={{ open: t.film.open, skip: t.film.skip, scenes: t.film.scenes }}
+        scenes={FILM.map((c) => ({ id: c.id, url: c.url, image: caseImage(c.id), ...captions[c.id] }))}
         hero={
           <>
-            <h1>{t.hero.title}</h1>
-            <p>{t.hero.text}</p>
+            <div>
+              <h1>{t.hero.title}</h1>
+              <p>{t.hero.text}</p>
+            </div>
             <div className="acts">
               <WaButton href={wa} big>
                 {t.hero.cta}
               </WaButton>
-              <Link className="quiet" href={sitePath(site, "work")}>
-                {t.hero.cta2}
-              </Link>
+              <a className="quiet" href={sitePath(site, "prices")}>
+                {t.hero.priceLabel} {price(p.site)}
+              </a>
             </div>
-            <p className="hero-price">
-              <b>
-                {t.hero.priceLabel} {price(p.site)}.
-              </b>{" "}
-              {t.hero.freeNote}
-            </p>
           </>
         }
         final={
           <>
-            <h2>{t.story.finalTitle}</h2>
-            <p>{t.story.finalText}</p>
+            <h2>{t.film.finalTitle}</h2>
+            <p>{t.film.finalText}</p>
             <div className="acts">
               <WaButton href={wa} big>
-                {t.story.cta}
+                {t.film.cta}
               </WaButton>
-              <Link className="quiet" href={sitePath(site, "prices")}>
-                {t.story.cta2}
-              </Link>
+              <a className="quiet" href={sitePath(site, "prices")}>
+                {t.film.cta2}
+              </a>
             </div>
           </>
         }
       />
 
-      <section id="cases" className="band">
-        <div className="wrap">
-          <h2>{t.cases.title}</h2>
-          <p className="lead">{t.cases.aside}</p>
-        </div>
-        <CaseRibbon t={t} />
+      <section id="cases" className="band wrap">
+        <h2>{t.cases.title}</h2>
+        <p className="lead">{t.cases.aside}</p>
+        <ul className="more">
+          {REST.map((c) => (
+            <li key={c.id}>
+              <a href={c.url} data-demo={c.id} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={caseImage(c.id)} alt="" loading="lazy" width={1280} height={800} />
+                <b>{t.caseItems[c.id].niche}</b>
+                <span>{t.caseItems[c.id].text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Link className="quiet" href={sitePath(site, "work")}>
+          {t.cases.more}
+        </Link>
+      </section>
+    </Shell>
+  );
+}
+
+export function HomePage({ site }: { site: SiteId }) {
+  const { t, p, price, lang } = ctx(site);
+  const demo = HOME_COPY[lang].demo;
+  const services = sitePath(site, "services");
+  return (
+    <Shell site={site} page="home">
+      <SiteSketch
+        lang={lang}
+        price={
+          <a className="quiet" href="#prices">
+            {t.hero.priceLabel} {price(p.site)}
+          </a>
+        }
+      />
+
+      <section className="band wrap offer">
+        <h2>{t.services.title}</h2>
+        <ul>
+          {t.services.items.map((s) => (
+            <li key={s.id}>
+              <Link href={`${services}#${s.id}`}>{s.title}</Link>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Pains t={t} site={site} />
       <Demos site={site} />
+
+      <section id="cases" className="band wrap">
+        <h2>{demo.title}</h2>
+        <p className="lead">{demo.text}</p>
+        <ul className="more">
+          {CASES.slice(0, 4).map((c) => (
+            <li key={c.id}>
+              <Link href={sitePath(site, "demo")}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={caseImage(c.id)} alt="" loading="lazy" width={1280} height={800} />
+                <b>{t.caseItems[c.id].niche}</b>
+                <span>{t.caseItems[c.id].text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link className="quiet" href={sitePath(site, "demo")}>
+          {demo.link}
+        </Link>
+      </section>
+
       <Steps t={t} />
 
       <section id="prices" className="band wrap">
@@ -410,6 +473,7 @@ function PricesPage({ site }: { site: SiteId }) {
 
 export function SubPageView({ site, page }: { site: SiteId; page: SubPage }) {
   if (page === "services") return <ServicesPage site={site} />;
+  if (page === "demo") return <DemoPage site={site} />;
   if (page === "work") return <WorkPage site={site} />;
   return <PricesPage site={site} />;
 }
