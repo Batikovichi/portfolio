@@ -117,7 +117,7 @@ export function SiteSketch({ lang, price }: { lang: PageLang; price: React.React
     <section ref={root} className="sketch">
       <div className="wrap sketch-grid">
         <div className="sketch-say">
-          <h1>{t.title}</h1>
+          <h2>{t.title}</h2>
           <p>{t.text}</p>
           <label htmlFor="sketch-name">{t.nameLabel}</label>
           <input

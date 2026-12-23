@@ -32,6 +32,11 @@ export class Breakers implements Scene {
     return [r.x + r.w / 2, r.y + r.h * 0.42];
   }
 
+  /** Drops what the visitor switched by hand, so that a button can move everything. */
+  forget() {
+    this.own.fill(null);
+  }
+
   busy() {
     return this.moving;
   }

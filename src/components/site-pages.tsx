@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { BotVideo } from "@/components/bot-video";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import Link from "next/link";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, Play } from "lucide-react";
 import "@/app/tile.css";
 import { BizHeader } from "@/components/biz-header";
 import { CaseGrid } from "@/components/case-grid";
@@ -11,6 +12,7 @@ import { DragonMosaic } from "@/components/dragon-mosaic";
 import { ForceLight } from "@/components/force-light";
 import { HouseFilm } from "@/components/house-film";
 import { ProjectVisual } from "@/components/project-visual";
+import { HouseHome } from "@/components/house-home";
 import { SiteSketch } from "@/components/site-sketch";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { DEMOS_BY_MARKET, getCopy, type BizCopy } from "@/data/business";
@@ -58,7 +60,7 @@ function Shell({ site, page, children }: { site: SiteId; page: PageId; children:
         {children}
         <Contact site={site} />
       </main>
-      {(page === "demo" || page === "work") && (
+      {page !== "services" && page !== "prices" && (
         <DemoViewer
           labels={{ want: t.viewer.want, next: t.viewer.next, close: t.viewer.close, tab: t.viewer.tab }}
           demos={CASES.map((c) => ({ id: c.id, url: c.url, name: t.caseItems[c.id].niche, image: caseImage(c.id), wa: waLink(t.viewer.wa(t.caseItems[c.id].niche)) }))}
@@ -136,6 +138,8 @@ function Steps({ t }: { t: BizCopy }) {
 /** Prices as an estimate sheet: the one document every tradesman already knows how to read. */
 function Estimate({ site }: { site: SiteId }) {
   const { t, plans, price, monthly } = ctx(site);
+  // Where each answer can be seen: the works, the live calculator, the clip about the bot.
+  const see = [sitePath(site, "work"), `${sitePath(site)}#demo`, `${sitePath(site, "demo")}#bot`];
   return (
     <div className="estimate">
       <ul>
@@ -155,6 +159,16 @@ function Estimate({ site }: { site: SiteId }) {
               {i === 2 && monthly && plans[i] !== null && <small>{monthly}</small>}
             </div>
             <WaButton href={waLink(`${t.wa} ${plan.name}${plans[i] === null ? "" : `, ${price(plans[i])}`}.`)}>{t.pricing.cta}</WaButton>
+            <details className="est-why">
+              <summary>{t.pricing.why[i].q}</summary>
+              <div>
+                <p>{t.pricing.why[i].a}</p>
+                <Link href={see[i]}>
+                  {i === 2 && <Play size={18} fill="currentColor" aria-hidden="true" />}
+                  {t.pricing.why[i].see}
+                </Link>
+              </div>
+            </details>
           </li>
         ))}
       </ul>
@@ -221,7 +235,8 @@ function Contact({ site }: { site: SiteId }) {
 /* ------------------------------------------------------------------ pages */
 
 function DemoPage({ site }: { site: SiteId }) {
-  const { t, p, price, wa } = ctx(site);
+  const { t, lang, wa } = ctx(site);
+  const bot = HOME_COPY[lang].bot;
   const captions: Record<string, { title: string; text: string }> = { "refresh-house": { title: t.hero.title, text: "" }, ...t.film.captions };
   return (
     <Shell site={site} page="demo">
@@ -239,8 +254,8 @@ function DemoPage({ site }: { site: SiteId }) {
               <WaButton href={wa} big>
                 {t.hero.cta}
               </WaButton>
-              <a className="quiet" href={sitePath(site, "prices")}>
-                {t.hero.priceLabel} {price(p.site)}
+              <a className="quiet" href="#bot">
+                {bot.link}
               </a>
             </div>
           </>
@@ -260,6 +275,20 @@ function DemoPage({ site }: { site: SiteId }) {
           </>
         }
       />
+
+      <section id="bot" className="bot-band">
+        <div className="wrap bot-grid">
+          <h2>{bot.title}</h2>
+          <BotVideo src={`/bot/bot-${lang}.mp4`} poster={`/bot/bot-${lang}.webp`} label={bot.play} />
+          <div className="bot-say">
+            <p>{bot.text}</p>
+            <WaButton href={waLink(bot.wa)} big>
+              {bot.cta}
+            </WaButton>
+            <small>{bot.note}</small>
+          </div>
+        </div>
+      </section>
 
       <section id="cases" className="band wrap">
         <h2>{t.cases.title}</h2>
@@ -285,11 +314,17 @@ function DemoPage({ site }: { site: SiteId }) {
 }
 
 export function HomePage({ site }: { site: SiteId }) {
-  const { t, p, price, lang } = ctx(site);
+  const { t, p, price, lang, wa } = ctx(site);
   const demo = HOME_COPY[lang].demo;
   const services = sitePath(site, "services");
   return (
     <Shell site={site} page="home">
+      <HouseHome lang={lang} prices={sitePath(site, "prices")} sites={Object.fromEntries(FILM.map((c) => [c.id, { url: c.url, name: t.caseItems[c.id].niche }]))}>
+        <WaButton href={wa} big>
+          {t.hero.cta}
+        </WaButton>
+      </HouseHome>
+
       <SiteSketch
         lang={lang}
         price={

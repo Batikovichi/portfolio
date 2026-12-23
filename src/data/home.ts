@@ -19,6 +19,8 @@ export interface HomeCopy {
   wa: (name: string, trade: string) => string;
   trades: Record<TradeId, Trade>;
   demo: { title: string; text: string; link: string; metaTitle: string; metaText: string };
+  /** The clip about the bot. Its people and prices are an example, so no wording here may suggest a real client. */
+  bot: { title: string; text: string; note: string; play: string; cta: string; wa: string; link: string };
 }
 
 export const HOME_COPY: Record<PageLang, HomeCopy> = {
@@ -42,6 +44,7 @@ export const HOME_COPY: Record<PageLang, HomeCopy> = {
       electric: { name: "Электрика", headline: "Свет там, где он нужен", services: ["Проводка", "Щиты", "Розетки и свет"], lead: "Здравствуйте! Нужно заменить проводку в квартире, две комнаты." },
     },
     demo: { title: "Демо-сайты, которые можно потрогать", text: "Помойте крышу, откройте шкаф, включите щит. Семнадцать сайтов для разных мастеров собраны на отдельной странице.", link: "Открыть все демо", metaTitle: "Демо: сайты, которые можно потрогать", metaText: "Семнадцать демо-сайтов для мастеров: крыши, ремонт, мебель, плитка, электрика, колодцы. Откройте и попробуйте." },
+    bot: { title: "Бот отвечает, пока вы работаете", text: "Клиент спросил цену вечером. Бот сразу считает её по вашему прайсу, уточняет детали и присылает вам готовую заявку. Сложный вопрос передаёт вам.", note: "Начинаем с сайта или Telegram, другие каналы подключаем отдельно. Имена и цены в ролике для примера.", play: "Смотреть со звуком", cta: "Хочу такого бота", wa: "Здравствуйте, Адриан! Хочу такого бота, как в ролике.", link: "Зачем нужен бот" },
   },
   ro: {
     title: "Scrieți numele și vedeți site-ul vostru",
@@ -63,6 +66,7 @@ export const HOME_COPY: Record<PageLang, HomeCopy> = {
       electric: { name: "Electrică", headline: "Lumină acolo unde trebuie", services: ["Cablaj", "Tablouri", "Prize și lumini"], lead: "Bună ziua! Vreau să schimb cablajul în apartament, două camere." },
     },
     demo: { title: "Site-uri demo pe care le puteți încerca", text: "Spălați acoperișul, deschideți dulapul, porniți tabloul. Șaptesprezece site-uri pentru meserii diferite, pe o pagină separată.", link: "Deschideți toate demo-urile", metaTitle: "Demo: site-uri pe care le puteți încerca", metaText: "Șaptesprezece site-uri demo pentru meșteri: acoperișuri, renovări, mobilă, faianță, electrică, fântâni." },
+    bot: { title: "Botul răspunde cât timp lucrați", text: "Clientul întreabă seara cât costă. Botul calculează imediat după prețurile voastre, întreabă detaliile și vă trimite cererea gata. Întrebările grele vi le lasă vouă.", note: "Începem cu site-ul sau Telegram, celelalte canale se conectează separat. Numele și prețurile din video sunt un exemplu.", play: "Vedeți cu sunet", cta: "Vreau un bot așa", wa: "Bună ziua, Adrian! Am văzut video-ul și vreau un bot așa pentru afacerea mea.", link: "La ce ajută un bot" },
   },
   en: {
     title: "Type your name and see your website",
@@ -84,6 +88,7 @@ export const HOME_COPY: Record<PageLang, HomeCopy> = {
       electric: { name: "Electrical", headline: "Light exactly where you need it", services: ["Wiring", "Fuse boxes", "Sockets and lights"], lead: "Hello! I need a two-room flat rewired." },
     },
     demo: { title: "Demo sites you can play with", text: "Wash a roof, open a wardrobe, switch on a fuse box. Seventeen sites for different trades, on a page of their own.", link: "Open all demos", metaTitle: "Demos: websites you can play with", metaText: "Seventeen demo websites for tradespeople: roofs, renovation, furniture, tiling, electrical work and wells." },
+    bot: { title: "The bot replies while you work", text: "A customer asks for a price in the evening. The bot works it out from your price list right away, asks for the details and sends you a finished enquiry. Tricky questions go to you.", note: "We start with your website or Telegram, other channels are connected separately. Names and prices in the video are an example.", play: "Watch with sound", cta: "I want a bot like this", wa: "Hello Adrian! I watched the video and want a bot like this for my business.", link: "What a bot does" },
   },
   es: {
     title: "Escribe tu nombre y mira tu web",
@@ -105,5 +110,6 @@ export const HOME_COPY: Record<PageLang, HomeCopy> = {
       electric: { name: "Electricidad", headline: "Luz justo donde la necesitas", services: ["Cableado", "Cuadros", "Enchufes y luces"], lead: "¡Hola! Necesito renovar el cableado de un piso de dos habitaciones." },
     },
     demo: { title: "Webs demo que puedes probar", text: "Lava un tejado, abre un armario, enciende un cuadro eléctrico. Diecisiete webs para distintos oficios, en una página aparte.", link: "Abrir todas las demos", metaTitle: "Demos: webs que puedes probar", metaText: "Diecisiete webs demo para profesionales: tejados, reformas, muebles, azulejos, electricidad y pozos." },
+    bot: { title: "El bot responde mientras trabajas", text: "Un cliente pregunta el precio por la noche. El bot lo calcula al momento con tu tarifa, pide los detalles y te envía la solicitud lista. Lo difícil te lo pasa a ti.", note: "Empezamos por tu web o Telegram, los demás canales se conectan aparte. Los nombres y precios del vídeo son un ejemplo.", play: "Ver con sonido", cta: "Quiero un bot así", wa: "¡Hola, Adrian! He visto el vídeo y quiero un bot así para mi negocio.", link: "Para qué sirve un bot" },
   },
 };

@@ -38,6 +38,7 @@ export class Roof implements Scene {
   private aim: Pt | null = null;
   private drops: Drop[] = [];
   private rand = rng(5);
+  private hue = COAT;
 
   async load(wide: boolean) {
     const k = wide ? "d" : "m";
@@ -65,14 +66,7 @@ export class Roof implements Scene {
     const hh = h * this.q;
     this.dirt = sheet(w, hh)[1];
     this.coat = sheet(w, hh)[1];
-    const [colour, k] = sheet(w, hh);
-    this.place(k, this.shadeImg);
-    k.globalCompositeOperation = "multiply";
-    k.fillStyle = COAT;
-    k.fillRect(0, 0, w, hh);
-    k.globalCompositeOperation = "destination-in";
-    this.place(k, this.shadeImg);
-    this.colour = colour;
+    this.mix(w, hh);
     this.tmp = sheet(360, 360)[1];
     this.soft = this.stamp(0.62);
     this.spray = this.stamp(0.3);
@@ -95,6 +89,29 @@ export class Roof implements Scene {
   private place(k: CanvasRenderingContext2D, img: HTMLImageElement) {
     const f = this.s * this.q;
     k.drawImage(img, this.x0 * this.q, 0, img.naturalWidth * f, img.naturalHeight * f);
+  }
+
+  /** The roof in the chosen colour, ready to be sprayed on. */
+  private mix(w: number, h: number) {
+    const [colour, k] = sheet(w, h);
+    this.place(k, this.shadeImg);
+    k.globalCompositeOperation = "multiply";
+    k.fillStyle = this.hue;
+    k.fillRect(0, 0, w, h);
+    k.globalCompositeOperation = "destination-in";
+    this.place(k, this.shadeImg);
+    this.colour = colour;
+  }
+
+  /** Another coat may go over the first one. */
+  again() {
+    this.painted = 0;
+  }
+
+  tint(hex: string) {
+    this.hue = hex;
+    this.again();
+    if (this.coat) this.mix(this.coat.canvas.width, this.coat.canvas.height);
   }
 
   private stamp(solid: number) {
@@ -208,7 +225,7 @@ export class Roof implements Scene {
       const mx = (from[0] + x) / 2;
       const my = (from[1] + y) / 2 - Math.min(90 * s, len * 0.14);
       const wide = r * 0.72;
-      const col = painting ? "44,154,108" : "255,255,255";
+      const col = painting ? [1, 3, 5].map((i) => parseInt(this.hue.slice(i, i + 2), 16)).join() : "255,255,255";
       const layers = [[1, 0.34], [0.62, 0.34], [0.26, 0.6]];
       for (const [w, alpha] of layers) {
         const g = c.createLinearGradient(from[0], from[1], x, y);
@@ -228,7 +245,7 @@ export class Roof implements Scene {
         this.drops.push({ x: x + Math.cos(b) * r * 0.5, y: y + Math.sin(b) * r * 0.35, vx: Math.cos(b) * v, vy: Math.sin(b) * v - 110 * s, t: 1, s: (1.6 + this.rand() * 3.4) * s });
       }
     } else this.aim = null;
-    c.fillStyle = painting ? COAT : "#fff";
+    c.fillStyle = painting ? this.hue : "#fff";
     this.drops = this.drops.filter((d) => (d.t -= e.dt * 1.9) > 0);
     for (const d of this.drops) {
       d.x += d.vx * e.dt;
