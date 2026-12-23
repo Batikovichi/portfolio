@@ -25,6 +25,8 @@ type Plan = { name: string; text: string; features: string[]; featured?: boolean
 type Cell = boolean | string;
 type Head = { kicker: string; title: string; text: string };
 
+type Why = { q: string; a: string; see: string };
+
 export interface BizCopy extends DemoCopy {
   meta: Record<"home" | "services" | "work" | "prices", { title: string; description: string }>;
   nav: { services: string; work: string; demo: string; prices: string; faq: string; contact: string; cta: string; allServices: string; menu: string };
@@ -51,6 +53,8 @@ export interface BizCopy extends DemoCopy {
     monthly: string;
     onRequest: string;
     plans: [Plan, Plan, Plan];
+    /** The question under each price: what it is for, and where to see it. */
+    why: [Why, Why, Why];
     cta: string;
     terms: string[];
     more: string;
@@ -192,6 +196,11 @@ function ru(p: MarketPrices): BizCopy {
         { name: "Сайт + ИИ-бот", text: "Отвечает клиентам, пока вы работаете.", features: ["Всё, что в «Сайте»", "Бот отвечает по вашим ценам и условиям", "Передаёт заявку вам"] },
       ],
       cta: "Обсудить в WhatsApp",
+      why: [
+        { q: "Зачем мне сайт?", a: "Клиент ищет мастера и хочет сразу увидеть работы, цены и куда писать. На сайте всё это в одном месте. Вы отправляете одну ссылку вместо десятка фото и сообщений.", see: "Посмотреть примеры" },
+        { q: "Зачем мне калькулятор?", a: "Клиенты первым делом спрашивают «Сколько стоит?». Калькулятор отвечает сам: человек вводит размеры и видит примерную цену по вашему прайсу. Вам приходит заявка, где размеры и сумма уже указаны.", see: "Попробовать калькулятор" },
+        { q: "Зачем мне бот?", a: "Когда вы на объекте, отвечать в чате некогда, и клиент пишет другому мастеру. Бот отвечает сразу, называет ваши цены и условия, а заявку передаёт вам.", see: "Посмотреть видео" },
+      ],
       terms: ["Оплата 50/50: до старта и после запуска", "Набросок до оплаты — бесплатно"],
       more: "Подробнее о ценах",
       compareTitle: "Что входит",
@@ -359,6 +368,11 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
         { name: md ? "Site + bot AI" : "Landing + bot AI", text: "Răspunde clienților cât timp lucrați.", features: [`Tot ce e în „${site}”`, "Botul răspunde după prețurile și condițiile voastre", "Vă trimite cererea"] },
       ],
       cta: "Discutăm pe WhatsApp",
+      why: [
+        { q: "De ce am nevoie de un site?", a: "Clientul caută un meșter și vrea să vadă imediat lucrările, prețurile și unde să scrie. Pe site le găsește pe toate la un loc. Trimiteți un singur link în loc de zeci de poze și mesaje.", see: "Vedeți exemple" },
+        { q: "De ce am nevoie de calculator?", a: "Prima întrebare a clienților este „Cât costă?”. Calculatorul răspunde singur: omul introduce dimensiunile și vede un preț orientativ după prețurile voastre. Primiți cererea cu dimensiunile și suma deja trecute.", see: "Încercați calculatorul" },
+        { q: "De ce am nevoie de bot?", a: "Când sunteți la lucru, nu aveți timp să răspundeți în chat, iar clientul îi scrie altui meșter. Botul răspunde imediat, spune prețurile și condițiile voastre și vă trimite cererea.", see: "Vedeți video" },
+      ],
       terms: ["Plata 50/50: înainte de start și după lansare", "Schița înainte de plată — gratuit"],
       more: "Detalii despre prețuri",
       compareTitle: "Ce include",
@@ -523,6 +537,11 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
         { name: "Landing + AI bot", text: "Answers customers while you work.", features: ["Everything in “Landing page”", "The bot answers from your prices and terms", "Sends each enquiry to you"] },
       ],
       cta: "Discuss on WhatsApp",
+      why: [
+        { q: "Why do I need a website?", a: "A customer looking for a tradesperson wants to see your work, your prices and how to reach you. A website has it all in one place. You send one link instead of dozens of photos and messages.", see: "See examples" },
+        { q: "Why do I need a calculator?", a: "The first thing customers ask is “How much is it?”. The calculator answers for you: they enter measurements and see an estimate from your price list. The enquiry reaches you with the measurements and the total filled in.", see: "Try the calculator" },
+        { q: "Why do I need a bot?", a: "When you are on a job there is no time to answer chats, and the customer writes to someone else. The bot replies at once, gives your prices and terms, and passes the enquiry to you.", see: "Watch the video" },
+      ],
       terms: ["50/50 payment: before start and after launch", "Free mock-up before you pay"],
       more: "Pricing details",
       compareTitle: "What's included",
@@ -691,6 +710,11 @@ function es(p: MarketPrices): BizCopy {
         { name: "Landing + bot de IA", text: "Responde a los clientes mientras trabajas.", features: ["Todo lo de «Landing page»", "El bot responde con tus precios y condiciones", "Te pasa cada solicitud"] },
       ],
       cta: "Hablamos por WhatsApp",
+      why: [
+        { q: "¿Para qué quiero una web?", a: "Quien busca un profesional quiere ver enseguida tus trabajos, tus precios y dónde escribirte. En la web está todo junto. Envías un solo enlace en lugar de decenas de fotos y mensajes.", see: "Ver ejemplos" },
+        { q: "¿Para qué quiero una calculadora?", a: "Lo primero que preguntan los clientes es «¿Cuánto cuesta?». La calculadora responde sola: el cliente pone las medidas y ve un precio orientativo según tu tarifa. Te llega la solicitud con las medidas y el importe ya puestos.", see: "Probar la calculadora" },
+        { q: "¿Para qué quiero un bot?", a: "Cuando estás en una obra no hay tiempo para contestar mensajes, y el cliente escribe a otro. El bot responde al momento, da tus precios y condiciones y te pasa la solicitud.", see: "Ver el vídeo" },
+      ],
       terms: ["Pago 50/50: antes de empezar y tras publicar", "Maqueta gratis antes de pagar"],
       more: "Ver precios",
       compareTitle: "Qué incluye",

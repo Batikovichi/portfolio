@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BotVideo } from "@/components/bot-video";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import Link from "next/link";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, Play } from "lucide-react";
 import "@/app/tile.css";
 import { BizHeader } from "@/components/biz-header";
 import { CaseGrid } from "@/components/case-grid";
@@ -138,6 +138,8 @@ function Steps({ t }: { t: BizCopy }) {
 /** Prices as an estimate sheet: the one document every tradesman already knows how to read. */
 function Estimate({ site }: { site: SiteId }) {
   const { t, plans, price, monthly } = ctx(site);
+  // Where each answer can be seen: the works, the live calculator, the clip about the bot.
+  const see = [sitePath(site, "work"), `${sitePath(site)}#demo`, `${sitePath(site, "demo")}#bot`];
   return (
     <div className="estimate">
       <ul>
@@ -157,6 +159,16 @@ function Estimate({ site }: { site: SiteId }) {
               {i === 2 && monthly && plans[i] !== null && <small>{monthly}</small>}
             </div>
             <WaButton href={waLink(`${t.wa} ${plan.name}${plans[i] === null ? "" : `, ${price(plans[i])}`}.`)}>{t.pricing.cta}</WaButton>
+            <details className="est-why">
+              <summary>{t.pricing.why[i].q}</summary>
+              <div>
+                <p>{t.pricing.why[i].a}</p>
+                <Link href={see[i]}>
+                  {i === 2 && <Play size={18} fill="currentColor" aria-hidden="true" />}
+                  {t.pricing.why[i].see}
+                </Link>
+              </div>
+            </details>
           </li>
         ))}
       </ul>
