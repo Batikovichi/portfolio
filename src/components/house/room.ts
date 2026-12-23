@@ -1,4 +1,4 @@
-import { clamp, cover, image, inOut, lerp, out, seg, sheet, trace, working, type Env, type Fit, type Pt, type Scene } from "./kit";
+import { clamp, cover, image, inOut, lerp, out, rng, seg, sheet, trace, working, type Env, type Fit, type Pt, type Scene } from "./kit";
 import { PAINT } from "./roof";
 
 /* Photo units: 720 × 960, the pictures are 1.5 times larger. */
@@ -25,23 +25,143 @@ export class Room implements Scene {
   private roller: Pt = [0, 380];
   private last: number | null = null;
   private ready = false;
+  private coat!: HTMLCanvasElement;
+  private slab!: HTMLCanvasElement;
+  private kind: "wood" | "concrete" = "wood";
+  private under: "wood" | "concrete" | null = null;
+  private laid = 0;
+  private wall = 0;
+  private wallGoal = 0;
+  private wantHue = "";
+  paved = false;
+  /** Whether the visitor's hand holds the roller. */
+  brush = true;
+  rolled = false;
+
+  /** `free`: floor and walls are chosen with buttons instead of following the scroll. */
+  constructor(private free = false) {}
+
+  pave(kind: "wood" | "concrete") {
+    if (this.laid >= 1) this.under = this.kind;
+    this.kind = kind;
+    this.laid = 0;
+    this.paved = true;
+  }
+
+  roll(to: number) {
+    this.wall = 0;
+    this.wallGoal = to;
+    this.rolled = true;
+  }
+
+  tint(hex: string) {
+    this.wallGoal = this.wall = 0;
+    if (!this.coat) return void (this.wantHue = hex);
+    this.mix(hex);
+  }
+
+  private mix(hex: string) {
+    const [cv, k] = sheet(1080, 1440);
+    k.drawImage(this.coat, 0, 0);
+    k.globalCompositeOperation = "multiply";
+    k.fillStyle = hex;
+    k.fillRect(0, 0, 1080, 1440);
+    k.globalCompositeOperation = "destination-in";
+    k.drawImage(this.coat, 0, 0);
+    this.green = cv;
+    this.hue = hex;
+  }
+  private hue = "#1f6b50";
+
+  /** Fresh concrete in the outline of the wooden floor. */
+  private cast() {
+    const [cv, k] = sheet(720, 960);
+    k.drawImage(this.wood, 0, 0, 720, 960);
+    k.globalCompositeOperation = "source-in";
+    const g = k.createLinearGradient(0, 690, 0, 960);
+    g.addColorStop(0, "#b9bcb8");
+    g.addColorStop(1, "#8e928f");
+    k.fillStyle = g;
+    k.fillRect(0, 0, 720, 960);
+    k.globalCompositeOperation = "source-atop";
+    const R = rng(12);
+    for (let i = 0; i < 90; i++) {
+      const y = 690 + R() * 270;
+      const z = 0.3 + (y - 690) / 200;
+      k.fillStyle = R() > 0.5 ? "rgba(255,255,255,.07)" : "rgba(40,48,46,.06)";
+      k.beginPath();
+      k.ellipse(R() * 720, y, (30 + R() * 90) * z, (6 + R() * 16) * z, 0, 0, 7);
+      k.fill();
+    }
+    for (let i = 0; i < 1500; i++) {
+      const y = 690 + R() * 270;
+      k.fillStyle = R() > 0.5 ? "rgba(255,255,255,.2)" : "rgba(30,36,34,.2)";
+      k.fillRect(R() * 720, y, 0.8 + R(), 0.6 + R() * 0.6);
+    }
+    // The window mirrored in the wet surface.
+    const w = k.createLinearGradient(360, 0, 590, 0);
+    w.addColorStop(0, "rgba(235,246,250,0)");
+    w.addColorStop(0.35, "rgba(235,246,250,.5)");
+    w.addColorStop(0.65, "rgba(235,246,250,.5)");
+    w.addColorStop(1, "rgba(235,246,250,0)");
+    k.fillStyle = w;
+    k.beginPath();
+    trace(k, [[372, 690], [582, 690], [640, 900], [330, 900]]);
+    k.fill();
+    this.slab = cv;
+  }
+
+  /** Concrete spreads from the far wall; the edge is thick, wet and uneven. */
+  private pour(c: CanvasRenderingContext2D, t: number, now: number) {
+    if (t >= 1) return void c.drawImage(this.slab, 0, 0);
+    const V = -0.06 + 1.3 * t;
+    const edge: Pt[] = [];
+    for (let i = 0; i <= 40; i++) {
+      const u = -0.06 + (1.14 * i) / 40;
+      edge.push(floor(u, V + 0.045 * Math.sin(u * 9 + t * 5) + 0.02 * Math.sin(u * 23 - t * 9) + 0.004 * Math.sin(now / 160 + u * 30)));
+    }
+    c.save();
+    c.beginPath();
+    trace(c, [[-40, 600], [760, 600], [760, edge[40][1]], ...edge.slice().reverse(), [-40, edge[0][1]]]);
+    c.save();
+    c.clip();
+    c.drawImage(this.slab, 0, 0);
+    c.restore();
+    c.lineJoin = "round";
+    const rim = (k: string, w: number, dy: number) => {
+      c.strokeStyle = k;
+      c.lineWidth = w;
+      c.beginPath();
+      edge.forEach((q, i) => (i ? c.lineTo(q[0], q[1] + dy) : c.moveTo(q[0], q[1] + dy)));
+      c.stroke();
+    };
+    c.beginPath();
+    c.rect(0, 690, 720, 270);
+    c.clip();
+    rim("rgba(20,28,24,.35)", 9, 5);
+    rim("#7d827f", 7, 1);
+    rim("rgba(245,250,248,.75)", 2.2, -2.5);
+    c.restore();
+  }
+
+  private cover(c: CanvasRenderingContext2D, kind: "wood" | "concrete") {
+    c.drawImage(kind === "wood" ? this.wood : this.slab, 0, 0, 720, 960);
+  }
+
+  busy() {
+    return this.free;
+  }
 
   async load() {
     const [base, a, b, wood] = await Promise.all(["room", "room-a", "room-b", "room-floor"].map((n) => image(`/house/${n}.webp`)));
     this.base = base;
     this.wood = wood;
-    const [cv, k] = sheet(1080, 1440);
-    k.drawImage(a, 0, 0);
-    k.drawImage(b, 0, 0);
-    k.globalCompositeOperation = "multiply";
-    k.fillStyle = "#1f6b50";
-    k.fillRect(0, 0, 1080, 1440);
-    k.globalCompositeOperation = "destination-in";
     const [both, m] = sheet(1080, 1440);
     m.drawImage(a, 0, 0);
     m.drawImage(b, 0, 0);
-    k.drawImage(both, 0, 0);
-    this.green = cv;
+    this.coat = both;
+    this.mix(this.wantHue || this.hue);
+    if (this.free) this.cast();
     this.mine = sheet(720, 960)[1];
     for (let k0 = 0; k0 < 17; k0++) {
       const u0 = k0 ? 0.05 + 0.0625 * (k0 - 1) : -0.02;
@@ -88,7 +208,13 @@ export class Room implements Scene {
 
     // Floor: boards slide in one after another.
     const n = this.boards.length;
-    const laid = seg(p, 0.34, 0.92) * (n + 3);
+    if (this.free) {
+      if (this.paved) this.laid = Math.min(1, this.laid + e.dt / 4.5);
+      this.wall = Math.min(this.wallGoal, this.wall + e.dt / 3.6);
+      if (this.under) this.cover(c, this.under);
+      if (this.kind === "concrete" && this.paved) this.pour(c, this.laid, e.now);
+    }
+    const laid = (this.free ? (this.kind === "wood" ? this.laid : 0) : seg(p, 0.34, 0.92)) * (n + 3);
     const done = new Path2D();
     for (let i = 0; i < n; i++) if (laid >= i + 3) done.addPath(this.boards[i].path);
     if (laid >= 3) {
@@ -116,7 +242,7 @@ export class Room implements Scene {
     }
 
     // Walls: three passes of the roller, there and back.
-    const roll = inOut(seg(p, 0.02, 0.6)) * PASSES;
+    const roll = (this.free ? this.wall : inOut(seg(p, 0.02, 0.6))) * PASSES;
     const wet = new Path2D();
     let x = 0;
     let band = 0;
@@ -128,7 +254,17 @@ export class Room implements Scene {
       band = k;
       this.strip(wet, back ? 720 : 0, x, k / PASSES - 0.012, (k + 1) / PASSES + 0.012);
     }
+    if (this.free && roll > 0 && this.wall >= this.wallGoal) {
+      // A finished coat joins what was painted by hand, so the next colour can go over it.
+      const m = this.mine;
+      m.save();
+      m.clip(wet, "nonzero");
+      m.drawImage(this.green, 0, 0, 720, 960);
+      m.restore();
+      this.wall = this.wallGoal = 0;
+    }
     if (roll > 0) {
+      if (this.free) c.drawImage(this.mine.canvas, 0, 0, 720, 960);
       c.save();
       c.clip(wet, "nonzero");
       c.drawImage(this.green, 0, 0, 720, 960);
@@ -139,7 +275,7 @@ export class Room implements Scene {
     const hx = (e.hand.x - f.x) / f.s;
     const hy = (e.hand.y - f.y) / f.s;
     const wall = hx > 0 && hx < 720 && hy > topY(hx) && hy < botY(hx);
-    if (on && working(e) && wall) {
+    if (on && this.brush && working(e) && wall && !(this.free && roll > 0)) {
       const h = (botY(hx) - topY(hx)) * 0.15;
       const fy = (clamp(hy, topY(hx) + h, botY(hx) - h) - topY(hx)) / (botY(hx) - topY(hx));
       const from = this.last ?? hx;
@@ -156,8 +292,8 @@ export class Room implements Scene {
       this.tool(c, this.roller, h * 2);
     } else {
       this.last = null;
-      if (p < 0.01) this.mine.clearRect(0, 0, 720, 960);
-      c.drawImage(this.mine.canvas, 0, 0, 720, 960);
+      if (p < 0.01 && !this.free) this.mine.clearRect(0, 0, 720, 960);
+      if (!this.free || !roll) c.drawImage(this.mine.canvas, 0, 0, 720, 960);
       if (roll > 0 && roll < PASSES) {
         const h = (botY(x) - topY(x)) / PASSES;
         this.tool(c, [x, topY(x) + h * (band + 0.5)], h);
@@ -196,10 +332,18 @@ export class Room implements Scene {
     g.addColorStop(0, "#0f3f2e");
     g.addColorStop(0.35, "#37a07a");
     g.addColorStop(1, "#123f2f");
-    c.fillStyle = g;
+    c.fillStyle = this.free ? this.hue : g;
     c.beginPath();
     c.roundRect(-w / 2, -h / 2, w, h, 5);
     c.fill();
+    if (this.free) {
+      const s = c.createLinearGradient(-w / 2, 0, w / 2, 0);
+      s.addColorStop(0, "rgba(0,0,0,.4)");
+      s.addColorStop(0.35, "rgba(255,255,255,.28)");
+      s.addColorStop(1, "rgba(0,0,0,.38)");
+      c.fillStyle = s;
+      c.fill();
+    }
     c.restore();
   }
 }

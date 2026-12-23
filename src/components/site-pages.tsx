@@ -12,6 +12,7 @@ import { DragonMosaic } from "@/components/dragon-mosaic";
 import { ForceLight } from "@/components/force-light";
 import { HouseFilm } from "@/components/house-film";
 import { ProjectVisual } from "@/components/project-visual";
+import { HouseHome } from "@/components/house-home";
 import { SiteSketch } from "@/components/site-sketch";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { DEMOS_BY_MARKET, getCopy, type BizCopy } from "@/data/business";
@@ -59,7 +60,7 @@ function Shell({ site, page, children }: { site: SiteId; page: PageId; children:
         {children}
         <Contact site={site} />
       </main>
-      {(page === "demo" || page === "work") && (
+      {page !== "services" && page !== "prices" && (
         <DemoViewer
           labels={{ want: t.viewer.want, next: t.viewer.next, close: t.viewer.close, tab: t.viewer.tab }}
           demos={CASES.map((c) => ({ id: c.id, url: c.url, name: t.caseItems[c.id].niche, image: caseImage(c.id), wa: waLink(t.viewer.wa(t.caseItems[c.id].niche)) }))}
@@ -301,11 +302,17 @@ function DemoPage({ site }: { site: SiteId }) {
 }
 
 export function HomePage({ site }: { site: SiteId }) {
-  const { t, p, price, lang } = ctx(site);
+  const { t, p, price, lang, wa } = ctx(site);
   const demo = HOME_COPY[lang].demo;
   const services = sitePath(site, "services");
   return (
     <Shell site={site} page="home">
+      <HouseHome lang={lang} prices={sitePath(site, "prices")} sites={Object.fromEntries(FILM.map((c) => [c.id, { url: c.url, name: t.caseItems[c.id].niche }]))}>
+        <WaButton href={wa} big>
+          {t.hero.cta}
+        </WaButton>
+      </HouseHome>
+
       <SiteSketch
         lang={lang}
         price={

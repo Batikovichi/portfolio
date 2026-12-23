@@ -25,6 +25,9 @@ export class Well implements Scene {
   private clods: Clod[] = [];
   private moving = false;
 
+  /** `alone`: the scene has the picture to itself, without captions around it. */
+  constructor(private alone = false) {}
+
   async load() {}
 
   size(e: Env) {
@@ -34,6 +37,14 @@ export class Well implements Scene {
     const low = e.wide ? H : win.h;
     const w = clamp(win.w * 0.18, 74, 160);
     const hw = Math.min(win.w * 0.4, (gy - top) * 1.25);
+    if (this.alone && low < 480) {
+      // A low picture on a phone: more sky for the tripod, a narrower shaft.
+      const y = low * 0.5;
+      const h = Math.min(win.w * 0.3, y * 0.66);
+      this.g = { gy: y, low, x: win.x + win.w * 0.5, w: clamp(low * 0.19, 40, 90), rh: (low - y - 14) / N, hw: h * 1.25, hh: h, hx: win.x + win.w * 0.96 - h * 1.25, tri: y * 0.88 };
+      this.bg = this.soil(W, H, y, low, Math.min(e.dpr, 1.5));
+      return;
+    }
     this.g = {
       gy,
       low,

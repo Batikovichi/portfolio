@@ -63,6 +63,11 @@ export class Wardrobe implements Scene {
     return this.ready;
   }
 
+  /** Drops what the visitor switched by hand, so that a button can move everything. */
+  forget() {
+    this.own.fill(null);
+  }
+
   busy() {
     return this.moving;
   }
