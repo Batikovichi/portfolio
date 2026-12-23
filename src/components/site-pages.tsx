@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BotVideo } from "@/components/bot-video";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
@@ -221,7 +222,8 @@ function Contact({ site }: { site: SiteId }) {
 /* ------------------------------------------------------------------ pages */
 
 function DemoPage({ site }: { site: SiteId }) {
-  const { t, p, price, wa } = ctx(site);
+  const { t, lang, wa } = ctx(site);
+  const bot = HOME_COPY[lang].bot;
   const captions: Record<string, { title: string; text: string }> = { "refresh-house": { title: t.hero.title, text: "" }, ...t.film.captions };
   return (
     <Shell site={site} page="demo">
@@ -239,8 +241,8 @@ function DemoPage({ site }: { site: SiteId }) {
               <WaButton href={wa} big>
                 {t.hero.cta}
               </WaButton>
-              <a className="quiet" href={sitePath(site, "prices")}>
-                {t.hero.priceLabel} {price(p.site)}
+              <a className="quiet" href="#bot">
+                {bot.link}
               </a>
             </div>
           </>
@@ -260,6 +262,20 @@ function DemoPage({ site }: { site: SiteId }) {
           </>
         }
       />
+
+      <section id="bot" className="bot-band">
+        <div className="wrap bot-grid">
+          <h2>{bot.title}</h2>
+          <BotVideo src={`/bot/bot-${lang}.mp4`} poster={`/bot/bot-${lang}.webp`} label={bot.play} />
+          <div className="bot-say">
+            <p>{bot.text}</p>
+            <WaButton href={waLink(bot.wa)} big>
+              {bot.cta}
+            </WaButton>
+            <small>{bot.note}</small>
+          </div>
+        </div>
+      </section>
 
       <section id="cases" className="band wrap">
         <h2>{t.cases.title}</h2>
