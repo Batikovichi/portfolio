@@ -36,6 +36,8 @@ export class Room implements Scene {
   paved = false;
   /** Whether the visitor's hand holds the roller. */
   brush = true;
+  /** Where the camera looks: 1 is the floor. */
+  private look = 1;
   rolled = false;
 
   /** `free`: floor and walls are chosen with buttons instead of following the scroll. */
@@ -182,6 +184,7 @@ export class Room implements Scene {
   }
 
   fit(e: Env): Fit {
+    if (this.free) return cover(e.win, 720, 960, 0.45, this.look);
     return cover(e.win, 720, 960, 0.45, e.wide ? 0.72 : 0.62);
   }
 
@@ -197,6 +200,7 @@ export class Room implements Scene {
     c.fillStyle = this.panel;
     c.fillRect(0, 0, e.W, e.H);
     if (!this.ready) return;
+    this.look = lerp(this.look, this.brush ? 0.5 : 1, 1 - Math.exp(-e.dt * 5));
     const f = this.fit(e);
     c.save();
     c.beginPath();
