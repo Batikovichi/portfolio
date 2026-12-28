@@ -508,7 +508,7 @@ html:has(.film){scroll-behavior:auto}
 .matrix tr:last-child>*{border:0}
 .matrix tbody th{text-align:left;font-weight:600}
 .matrix thead th{font-family:var(--font-van);font-size:25px;line-height:1;vertical-align:bottom}
-.matrix svg{color:var(--glaze);vertical-align:middle}
+.matrix svg{color:var(--glaze);display:block;margin-inline:auto}
 .matrix .no svg{color:var(--grout)}
 
 @media (min-width:861px) and (max-width:1120px){.more{grid-template-columns:repeat(2,1fr)}}
@@ -547,6 +547,11 @@ html:has(.film){scroll-behavior:auto}
   .estimate>ul>li{grid-template-columns:1fr;gap:16px;padding:26px 0}
   .estimate .wa,.est-what,.est-why{order:0}
   .est-why div{padding:18px}
+  .matrix{padding:4px 12px}
+  .matrix table{min-width:0;font-size:15px;line-height:1.3}
+  .matrix thead td{width:36%}
+  .matrix :is(td,th){padding:14px 3px}
+  .matrix thead th{font-size:17px}
   .est-why p{font-size:17px}
   .est-why :is(summary,a){width:100%;justify-content:space-between}
   .est-why a{justify-content:center}

@@ -30,7 +30,7 @@ function ctx(site: SiteId) {
   const { market, lang } = SITES[site];
   const t = getCopy(site);
   const p = PRICES[market];
-  const plans = [p.site, p.calc, p.bot] as const;
+  const plans = [p.site, p.full, p.bot] as const;
   const price = (n: number | null) => (n === null ? t.pricing.onRequest : eur(n, lang));
   const monthly = p.monthly === null ? null : `+ ${eur(p.monthly, lang)}${t.pricing.monthly}`;
   return { t, lang, market, p, plans, price, monthly, wa: waLink(t.wa) };
@@ -156,7 +156,12 @@ function Estimate({ site }: { site: SiteId }) {
             </ul>
             <div className="est-price">
               <b>{price(plans[i])}</b>
-              {i === 2 && monthly && plans[i] !== null && <small>{monthly}</small>}
+              {i > 0 && monthly && plans[i] !== null && (
+                <small>
+                  {monthly}
+                  {i === 1 && ` ${t.pricing.monthlyNote}`}
+                </small>
+              )}
             </div>
             <WaButton href={waLink(`${t.wa} ${plan.name}${plans[i] === null ? "" : `, ${price(plans[i])}`}.`)}>{t.pricing.cta}</WaButton>
             <details className="est-why">

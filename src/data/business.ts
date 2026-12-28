@@ -51,6 +51,8 @@ export interface BizCopy extends DemoCopy {
     title: string;
     aside: string;
     monthly: string;
+    /** Follows the monthly price of a site with functions: it is paid only with a bot. */
+    monthlyNote: string;
     onRequest: string;
     plans: [Plan, Plan, Plan];
     /** The question under each price: what it is for, and where to see it. */
@@ -105,7 +107,7 @@ function ru(p: MarketPrices): BizCopy {
       home: { title: "Сайты, калькуляторы цены и ИИ-боты для бизнеса", description: "Адриан, фрилансер из Кишинёва: сайты с калькулятором цены, ИИ-боты и онлайн-запись. Заявки сразу в WhatsApp. Набросок бесплатно." },
       services: { title: "Услуги: сайты, калькуляторы, ИИ-боты", description: "Что я делаю для мастеров и малого бизнеса в Молдове: сайт, калькулятор цены, ИИ-бот, онлайн-запись и сбор заявок." },
       work: { title: "Работы: демо-сайты для бизнеса", description: "Семнадцать демо-сайтов для мастеров из Молдовы и Румынии: крыши, ремонт, мебель, плитка, электрика, колодцы." },
-      prices: { title: "Цены на сайт, калькулятор и ИИ-бота", description: `Сайт — ${e(p.site)}, с калькулятором — ${e(p.calc)}, с ИИ-ботом — ${e(p.bot)}. Оплата 50/50.` },
+      prices: { title: "Цены на сайт, калькулятор и ИИ-бота", description: `Сайт — ${e(p.site)}, с калькулятором, чатом и другими функциями — ${e(p.full)}, бот без сайта — ${e(p.bot)}. Оплата 50/50.` },
     },
     nav: { services: "Услуги", work: "Работы", demo: "Демо", prices: "Цены", faq: "Вопросы", contact: "Контакты", cta: "Написать", allServices: "Все услуги", menu: "Меню" },
     wa: "Здравствуйте, Адриан! Хочу сайт для своего бизнеса.",
@@ -189,11 +191,12 @@ function ru(p: MarketPrices): BizCopy {
       title: "Сколько стоит",
       aside: "Цены для Молдовы, в евро. Всё, что входит, обсуждаем до начала работы.",
       monthly: "/мес",
+      monthlyNote: "с ботом",
       onRequest: "По запросу",
       plans: [
         { name: "Сайт", text: "Сайт для мастера или компании.", features: ["Услуги, цены и фото работ", "Удобно с телефона", "Кнопка заявки в WhatsApp"] },
-        { name: "Сайт + калькулятор", text: "Клиент сам считает цену.", features: ["Всё, что в «Сайте»", "Калькулятор по вашему прайсу", "Заявка приходит с расчётом и размерами"], featured: true },
-        { name: "Сайт + ИИ-бот", text: "Отвечает клиентам, пока вы работаете.", features: ["Всё, что в «Сайте»", "Бот отвечает по вашим ценам и условиям", "Передаёт заявку вам"] },
+        { name: "Сайт с функциями", text: "Калькулятор, чат-бот и другое, что нужно вашему делу.", features: ["Всё, что в «Сайте»", "Калькулятор по вашему прайсу", "ИИ-бот отвечает по вашим ценам и условиям", "Заявка приходит сразу с деталями"], featured: true },
+        { name: "Бот без сайта", text: "Отвечает клиентам, пока вы работаете.", features: ["Отвечает по вашим ценам и условиям", "Уточняет размеры, сроки и телефон", "Передаёт заявку вам"] },
       ],
       cta: "Обсудить в WhatsApp",
       why: [
@@ -205,18 +208,18 @@ function ru(p: MarketPrices): BizCopy {
       more: "Подробнее о ценах",
       compareTitle: "Что входит",
       compare: [
-        { label: "Сайт с вашими работами и ценами", cells: [true, true, true] },
-        { label: "Удобно с телефона", cells: [true, true, true] },
-        { label: "Кнопка WhatsApp", cells: [true, true, true] },
+        { label: "Сайт с вашими работами и ценами", cells: [true, true, false] },
+        { label: "Удобно с телефона", cells: [true, true, false] },
+        { label: "Кнопка WhatsApp", cells: [true, true, false] },
         { label: "Калькулятор цены", cells: [false, true, false] },
-        { label: "ИИ-бот, отвечает 24/7", cells: [false, false, true] },
+        { label: "ИИ-бот, отвечает 24/7", cells: [false, true, true] },
       ],
     },
     faq: {
       kicker: "FAQ",
       title: "Вопросы перед заказом",
       items: [
-        { q: "Сколько стоит сайт?", a: `Сайт — ${e(p.site)}, сайт с калькулятором цены — ${e(p.calc)}, сайт с ИИ-ботом — ${e(p.bot)} и ${e(p.monthly)} в месяц.` },
+        { q: "Сколько стоит сайт?", a: `Сайт — ${e(p.site)}, сайт с функциями (калькулятор, ИИ-бот и другое) — ${e(p.full)}, бот без сайта — ${e(p.bot)}. За бота добавляется ${e(p.monthly)} в месяц.` },
         { q: "Как проходит оплата?", a: "50/50: половина перед стартом, вторая половина после того, как вы проверили сайт и он запущен." },
         { q: "Что, если набросок не понравится?", a: "Ничего страшного: набросок бесплатный, вы ничего не должны." },
         { q: "На каких языках будет сайт?", a: "Пишу на русском, румынском и английском. Скажите, какие языки нужны вашим клиентам." },
@@ -275,7 +278,7 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       },
       services: { title: "Servicii: site-uri, calculatoare, boți AI", description: "Ce fac pentru meșteri și afaceri mici: site, calculator de preț, bot AI, programări online și cereri într-un singur loc." },
       work: { title: "Lucrări: site-uri demo pentru afaceri", description: "Șaptesprezece site-uri demo pentru meșteri din Moldova și România: acoperișuri, renovări, mobilă, faianță, electrică, fântâni." },
-      prices: { title: "Prețuri: site, calculator și bot AI", description: `${site} — ${e(p.site)}, cu calculator — ${e(p.calc)}, cu bot AI — ${e(p.bot)}. Plata 50/50.` },
+      prices: { title: "Prețuri: site, calculator și bot AI", description: `${site} — ${e(p.site)}, cu calculator, chat și alte funcții — ${e(p.full)}, bot fără site — ${e(p.bot)}. Plata 50/50.` },
     },
     nav: { services: "Servicii", work: "Lucrări", demo: "Demo", prices: "Prețuri", faq: "Întrebări", contact: "Contact", cta: "Scrieți-mi", allServices: "Toate serviciile", menu: "Meniu" },
     wa: "Bună ziua, Adrian! Vreau un site pentru afacerea mea.",
@@ -360,12 +363,13 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       kicker: "Prețuri",
       title: "Cât costă",
       aside: md ? "Prețuri pentru Moldova, în euro. Ce intră în preț discutăm înainte de start." : "Prețuri pentru România, în euro. Ce intră în preț discutăm înainte de start.",
-      monthly: md ? "/lună" : "/lună · suport",
+      monthly: "/lună",
+      monthlyNote: md ? "cu bot" : "suport pentru bot",
       onRequest: "La cerere",
       plans: [
         { name: site, text: md ? "Site pentru meșter sau firmă." : "O pagină care vinde serviciile voastre.", features: ["Servicii, prețuri și poze cu lucrări", "Comod pe telefon", "Buton de cerere în WhatsApp"] },
-        { name: md ? "Site + calculator" : "Landing + calculator", text: "Clientul își calculează singur prețul.", features: [`Tot ce e în „${site}”`, "Calculator după prețurile voastre", "Cererea vine cu calcul și dimensiuni"], featured: true },
-        { name: md ? "Site + bot AI" : "Landing + bot AI", text: "Răspunde clienților cât timp lucrați.", features: [`Tot ce e în „${site}”`, "Botul răspunde după prețurile și condițiile voastre", "Vă trimite cererea"] },
+        { name: `${site} cu funcții`, text: "Calculator, chatbot și ce mai are nevoie afacerea voastră.", features: [`Tot ce e în „${site}”`, "Calculator după prețurile voastre", "Botul AI răspunde după prețurile și condițiile voastre", "Cererea vine direct cu detalii"], featured: true },
+        { name: "Bot fără site", text: "Răspunde clienților cât timp lucrați.", features: ["Răspunde după prețurile și condițiile voastre", "Clarifică dimensiuni, termene și telefon", "Vă trimite cererea"] },
       ],
       cta: "Discutăm pe WhatsApp",
       why: [
@@ -377,18 +381,18 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       more: "Detalii despre prețuri",
       compareTitle: "Ce include",
       compare: [
-        { label: "Site cu lucrările și prețurile voastre", cells: [true, true, true] },
-        { label: "Comod pe telefon", cells: [true, true, true] },
-        { label: "Buton WhatsApp", cells: [true, true, true] },
+        { label: "Site cu lucrările și prețurile voastre", cells: [true, true, false] },
+        { label: "Comod pe telefon", cells: [true, true, false] },
+        { label: "Buton WhatsApp", cells: [true, true, false] },
         { label: "Calculator de preț", cells: [false, true, false] },
-        { label: "Bot AI, răspunde 24/7", cells: [false, false, true] },
+        { label: "Bot AI, răspunde 24/7", cells: [false, true, true] },
       ],
     },
     faq: {
       kicker: "FAQ",
       title: "Întrebări înainte de comandă",
       items: [
-        { q: "Cât costă un site?", a: md ? `Site — ${e(p.site)}, site cu calculator de preț — ${e(p.calc)}, site cu bot AI — ${e(p.bot)} și ${e(p.monthly)} pe lună.` : `Landing page — ${e(p.site)}, cu calculator de preț — ${e(p.calc)}, cu bot AI — ${e(p.bot)} plus ${e(p.monthly)} pe lună pentru suport.` },
+        { q: "Cât costă un site?", a: `${site} — ${e(p.site)}, ${site.toLowerCase()} cu funcții (calculator, bot AI și altele) — ${e(p.full)}, bot fără site — ${e(p.bot)}. Pentru bot se adaugă ${e(p.monthly)} pe lună.` },
         { q: "Cum se face plata?", a: "50/50: jumătate înainte de start, a doua jumătate după ce ați verificat site-ul și e lansat." },
         { q: "Ce se întâmplă dacă schița nu vă place?", a: "Nimic: schița e gratuită, nu datorați nimic." },
         md
@@ -440,13 +444,13 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
   const e = (n: number | null) => eur(n, "en");
   const country = market === "ro" ? "Romania" : "Spain";
   const listing = market === "ro" ? "OLX" : "Milanuncios";
-  const known = p.calc !== null && p.bot !== null;
+  const known = p.full !== null;
   return {
     meta: {
       home: { title: `Websites, price calculators and AI bots for businesses in ${country}`, description: "Adrian: websites with price calculators, AI chat bots and online booking. Enquiries go straight to WhatsApp. Free mock-up first." },
       services: { title: "Services: websites, calculators, AI bots", description: "What I build for tradespeople and small businesses: landing pages, price calculators, AI bots, online booking and one inbox for enquiries." },
       work: { title: "Work: demo websites for small businesses", description: "Seventeen demo sites for tradespeople in Moldova and Romania: roofs, renovation, furniture, tiling, electrics, wells." },
-      prices: { title: "Pricing: landing page, calculator, AI bot", description: `Landing page ${e(p.site)}. 50/50 payment, free mock-up first.` },
+      prices: { title: "Pricing: landing page, calculator, AI bot", description: `Landing page ${e(p.site)}, with a calculator, chat and other features ${e(p.full)}, a bot without a site ${e(p.bot)}. 50/50 payment, free mock-up first.` },
     },
     nav: { services: "Services", work: "Work", demo: "Demo", prices: "Pricing", faq: "FAQ", contact: "Contact", cta: "Message me", allServices: "All services", menu: "Menu" },
     wa: "Hi Adrian, I'd like a website for my business.",
@@ -529,12 +533,13 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       kicker: "Pricing",
       title: "What it costs",
       aside: `Prices for ${country}, in euro. We agree on everything included before work starts.`,
-      monthly: market === "ro" ? "/month · support" : "/month",
+      monthly: "/month",
+      monthlyNote: market === "ro" ? "bot support" : "with a bot",
       onRequest: "On request",
       plans: [
         { name: "Landing page", text: "A page that sells your services.", features: ["Services, prices and photos of your work", "Built for phones first", "WhatsApp enquiry button"] },
-        { name: "Landing + calculator", text: "Customers estimate the price themselves.", features: ["Everything in “Landing page”", "Calculator based on your price list", "Enquiries arrive with the estimate and measurements"], featured: true },
-        { name: "Landing + AI bot", text: "Answers customers while you work.", features: ["Everything in “Landing page”", "The bot answers from your prices and terms", "Sends each enquiry to you"] },
+        { name: "Landing page with features", text: "A calculator, a chat bot and whatever else your business needs.", features: ["Everything in “Landing page”", "Calculator based on your price list", "The AI bot answers from your prices and terms", "Enquiries arrive with the details"], featured: true },
+        { name: "Bot without a site", text: "Answers customers while you work.", features: ["Answers from your prices and terms", "Asks for size, timing and phone number", "Sends each enquiry to you"] },
       ],
       cta: "Discuss on WhatsApp",
       why: [
@@ -546,11 +551,11 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       more: "Pricing details",
       compareTitle: "What's included",
       compare: [
-        { label: "Site with your work and prices", cells: [true, true, true] },
-        { label: "Built for phones", cells: [true, true, true] },
-        { label: "WhatsApp button", cells: [true, true, true] },
+        { label: "Site with your work and prices", cells: [true, true, false] },
+        { label: "Built for phones", cells: [true, true, false] },
+        { label: "WhatsApp button", cells: [true, true, false] },
         { label: "Price calculator", cells: [false, true, false] },
-        { label: "AI bot, answers 24/7", cells: [false, false, true] },
+        { label: "AI bot, answers 24/7", cells: [false, true, true] },
       ],
     },
     faq: {
@@ -560,7 +565,7 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
         {
           q: "How much does it cost?",
           a: known
-            ? `A landing page is ${e(p.site)}, with a price calculator ${e(p.calc)}, with an AI bot ${e(p.bot)} plus ${e(p.monthly)} a month for support.`
+            ? `A landing page is ${e(p.site)}, with features (calculator, AI bot and more) ${e(p.full)}, a bot without a site ${e(p.bot)}. A bot adds ${e(p.monthly)} a month.`
             : `A landing page is ${e(p.site)}. I confirm the price with a calculator or an AI bot before we start.`,
         },
         { q: "How does payment work?", a: "50/50: half before I start, half after you have checked the site and it is live." },
@@ -613,13 +618,13 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
 
 function es(p: MarketPrices): BizCopy {
   const e = (n: number | null) => eur(n, "es");
-  const known = p.calc !== null && p.bot !== null;
+  const known = p.full !== null;
   return {
     meta: {
       home: { title: "Webs, calculadoras de precio y bots de IA para negocios en España", description: "Adrian: webs con calculadora de precio, bots de IA y reservas online. Las solicitudes llegan directas a WhatsApp. Maqueta gratis." },
       services: { title: "Servicios: webs, calculadoras, bots de IA", description: "Lo que hago para profesionales y pequeños negocios: landing page, calculadora de precio, bot de IA, reservas online y todas las solicitudes en un sitio." },
       work: { title: "Trabajos: webs demo para negocios", description: "Diecisiete webs demo para profesionales de Moldavia y Rumanía: tejados, reformas, muebles, azulejos, electricidad, pozos." },
-      prices: { title: "Precios: landing page, calculadora y bot de IA", description: `Landing page: ${e(p.site)}. Pago 50/50, maqueta gratis.` },
+      prices: { title: "Precios: landing page, calculadora y bot de IA", description: `Landing page: ${e(p.site)}; con calculadora, chat y otras funciones: ${e(p.full)}; bot sin web: ${e(p.bot)}. Pago 50/50, maqueta gratis.` },
     },
     nav: { services: "Servicios", work: "Trabajos", demo: "Demo", prices: "Precios", faq: "Preguntas", contact: "Contacto", cta: "Escríbeme", allServices: "Todos los servicios", menu: "Menú" },
     wa: "Hola Adrian, me interesa una web para mi negocio.",
@@ -703,11 +708,12 @@ function es(p: MarketPrices): BizCopy {
       title: "Cuánto cuesta",
       aside: "Precios para España, en euros. Acordamos todo lo que incluye antes de empezar.",
       monthly: "/mes",
+      monthlyNote: "con bot",
       onRequest: "A consultar",
       plans: [
         { name: "Landing page", text: "Una página que vende tus servicios.", features: ["Servicios, precios y fotos de tus trabajos", "Pensada para móvil", "Botón de solicitud por WhatsApp"] },
-        { name: "Landing + calculadora", text: "El cliente calcula el precio solo.", features: ["Todo lo de «Landing page»", "Calculadora con tu tarifa", "La solicitud llega con cálculo y medidas"], featured: true },
-        { name: "Landing + bot de IA", text: "Responde a los clientes mientras trabajas.", features: ["Todo lo de «Landing page»", "El bot responde con tus precios y condiciones", "Te pasa cada solicitud"] },
+        { name: "Landing page con funciones", text: "Calculadora, chatbot y lo que necesite tu negocio.", features: ["Todo lo de «Landing page»", "Calculadora con tu tarifa", "El bot de IA responde con tus precios y condiciones", "La solicitud llega con los detalles"], featured: true },
+        { name: "Bot sin web", text: "Responde a los clientes mientras trabajas.", features: ["Responde con tus precios y condiciones", "Pregunta medidas, plazos y teléfono", "Te pasa cada solicitud"] },
       ],
       cta: "Hablamos por WhatsApp",
       why: [
@@ -719,11 +725,11 @@ function es(p: MarketPrices): BizCopy {
       more: "Ver precios",
       compareTitle: "Qué incluye",
       compare: [
-        { label: "Web con tus trabajos y precios", cells: [true, true, true] },
-        { label: "Pensada para móvil", cells: [true, true, true] },
-        { label: "Botón de WhatsApp", cells: [true, true, true] },
+        { label: "Web con tus trabajos y precios", cells: [true, true, false] },
+        { label: "Pensada para móvil", cells: [true, true, false] },
+        { label: "Botón de WhatsApp", cells: [true, true, false] },
         { label: "Calculadora de precio", cells: [false, true, false] },
-        { label: "Bot de IA, responde 24/7", cells: [false, false, true] },
+        { label: "Bot de IA, responde 24/7", cells: [false, true, true] },
       ],
     },
     faq: {
@@ -733,7 +739,7 @@ function es(p: MarketPrices): BizCopy {
         {
           q: "¿Cuánto cuesta?",
           a: known
-            ? `Una landing page cuesta ${e(p.site)}, con calculadora ${e(p.calc)} y con bot de IA ${e(p.bot)} más ${e(p.monthly)} al mes.`
+            ? `Una landing page cuesta ${e(p.site)}, con funciones (calculadora, bot de IA y más), ${e(p.full)}, y un bot sin web, ${e(p.bot)}. El bot añade ${e(p.monthly)} al mes.`
             : `Una landing page cuesta ${e(p.site)}. El precio con calculadora o con bot de IA te lo confirmo antes de empezar.`,
         },
         { q: "¿Cómo se paga?", a: "50/50: la mitad antes de empezar y la otra mitad cuando has revisado la web y está publicada." },
