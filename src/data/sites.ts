@@ -43,13 +43,13 @@ export function siteFromPath(path: string): { site: SiteId; page: PageId } | nul
   return null;
 }
 
-// Prices in euro. Moldova and Romania are confirmed by Adrian; Spain is set to the local
-// freelance market at his request. null renders as "on request".
-export type MarketPrices = { site: number | null; calc: number | null; bot: number | null; monthly: number | null };
+// Prices in euro, two plans: a plain site, and a site with functions (calculator, chat bot and so on).
+// `monthly` applies only when the site has a bot. null renders as "on request".
+export type MarketPrices = { site: number | null; full: number | null; monthly: number | null };
 export const PRICES: Record<Market, MarketPrices> = {
-  md: { site: 200, calc: 300, bot: 400, monthly: 10 },
-  ro: { site: 350, calc: 500, bot: 650, monthly: 20 },
-  es: { site: 590, calc: 890, bot: 1490, monthly: 20 },
+  md: { site: 200, full: 230, monthly: 10 },
+  ro: { site: 350, full: 400, monthly: 20 },
+  es: { site: 590, full: 690, monthly: 20 },
 };
 
 /** "200 €", "€350", "2.500 €". Formatted by hand so server and browser always print the same string. */
