@@ -362,8 +362,8 @@ function ro(market: "md" | "ro", p: MarketPrices): BizCopy {
       kicker: "Prețuri",
       title: "Cât costă",
       aside: md ? "Prețuri pentru Moldova, în euro. Ce intră în preț discutăm înainte de start." : "Prețuri pentru România, în euro. Ce intră în preț discutăm înainte de start.",
-      monthly: md ? "/lună" : "/lună · suport",
-      monthlyNote: "cu bot",
+      monthly: "/lună",
+      monthlyNote: md ? "cu bot" : "suport pentru bot",
       onRequest: "La cerere",
       plans: [
         { name: site, text: md ? "Site pentru meșter sau firmă." : "O pagină care vinde serviciile voastre.", features: ["Servicii, prețuri și poze cu lucrări", "Comod pe telefon", "Buton de cerere în WhatsApp"] },
@@ -531,8 +531,8 @@ function en(market: "ro" | "es", p: MarketPrices): BizCopy {
       kicker: "Pricing",
       title: "What it costs",
       aside: `Prices for ${country}, in euro. We agree on everything included before work starts.`,
-      monthly: market === "ro" ? "/month · support" : "/month",
-      monthlyNote: "with a bot",
+      monthly: "/month",
+      monthlyNote: market === "ro" ? "bot support" : "with a bot",
       onRequest: "On request",
       plans: [
         { name: "Landing page", text: "A page that sells your services.", features: ["Services, prices and photos of your work", "Built for phones first", "WhatsApp enquiry button"] },

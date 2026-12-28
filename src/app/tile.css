@@ -508,7 +508,7 @@ html:has(.film){scroll-behavior:auto}
 .matrix tr:last-child>*{border:0}
 .matrix tbody th{text-align:left;font-weight:600}
 .matrix thead th{font-family:var(--font-van);font-size:25px;line-height:1;vertical-align:bottom}
-.matrix svg{color:var(--glaze);vertical-align:middle}
+.matrix svg{color:var(--glaze);display:block;margin-inline:auto}
 .matrix .no svg{color:var(--grout)}
 
 @media (min-width:861px) and (max-width:1120px){.more{grid-template-columns:repeat(2,1fr)}}
