@@ -43,13 +43,14 @@ export function siteFromPath(path: string): { site: SiteId; page: PageId } | nul
   return null;
 }
 
-// Prices in euro, two plans: a plain site, and a site with functions (calculator, chat bot and so on).
-// `monthly` applies only when the site has a bot. null renders as "on request".
-export type MarketPrices = { site: number | null; full: number | null; monthly: number | null };
+// Prices in euro, three plans: a plain site, a site with functions (calculator, chat and so on),
+// and the bot alone, without a site.
+// `monthly` applies only when there is a bot. null renders as "on request".
+export type MarketPrices = { site: number | null; full: number | null; bot: number | null; monthly: number | null };
 export const PRICES: Record<Market, MarketPrices> = {
-  md: { site: 200, full: 230, monthly: 10 },
-  ro: { site: 350, full: 400, monthly: 20 },
-  es: { site: 590, full: 690, monthly: 20 },
+  md: { site: 200, full: 230, bot: 150, monthly: 10 },
+  ro: { site: 350, full: 400, bot: 260, monthly: 20 },
+  es: { site: 590, full: 690, bot: 440, monthly: 20 },
 };
 
 /** "200 €", "€350", "2.500 €". Formatted by hand so server and browser always print the same string. */

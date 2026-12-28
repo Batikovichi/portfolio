@@ -30,7 +30,7 @@ function ctx(site: SiteId) {
   const { market, lang } = SITES[site];
   const t = getCopy(site);
   const p = PRICES[market];
-  const plans = [p.site, p.full] as const;
+  const plans = [p.site, p.full, p.bot] as const;
   const price = (n: number | null) => (n === null ? t.pricing.onRequest : eur(n, lang));
   const monthly = p.monthly === null ? null : `+ ${eur(p.monthly, lang)}${t.pricing.monthly}`;
   return { t, lang, market, p, plans, price, monthly, wa: waLink(t.wa) };
@@ -138,13 +138,8 @@ function Steps({ t }: { t: BizCopy }) {
 /** Prices as an estimate sheet: the one document every tradesman already knows how to read. */
 function Estimate({ site }: { site: SiteId }) {
   const { t, plans, price, monthly } = ctx(site);
-  // Each question sits under its plan and links to where the answer can be seen:
-  // the works, the live calculator, the clip about the bot.
-  const why = [
-    { plan: 0, href: sitePath(site, "work"), video: false },
-    { plan: 1, href: `${sitePath(site)}#demo`, video: false },
-    { plan: 1, href: `${sitePath(site, "demo")}#bot`, video: true },
-  ].map((w, i) => ({ ...w, ...t.pricing.why[i] }));
+  // Where each answer can be seen: the works, the live calculator, the clip about the bot.
+  const see = [sitePath(site, "work"), `${sitePath(site)}#demo`, `${sitePath(site, "demo")}#bot`];
   return (
     <div className="estimate">
       <ul>
@@ -161,29 +156,24 @@ function Estimate({ site }: { site: SiteId }) {
             </ul>
             <div className="est-price">
               <b>{price(plans[i])}</b>
-              {i === 1 && monthly && plans[i] !== null && (
+              {i > 0 && monthly && plans[i] !== null && (
                 <small>
-                  {monthly} {t.pricing.monthlyNote}
+                  {monthly}
+                  {i === 1 && ` ${t.pricing.monthlyNote}`}
                 </small>
               )}
             </div>
             <WaButton href={waLink(`${t.wa} ${plan.name}${plans[i] === null ? "" : `, ${price(plans[i])}`}.`)}>{t.pricing.cta}</WaButton>
-            <div className="est-whys">
-              {why
-                .filter((w) => w.plan === i)
-                .map((w) => (
-                  <details key={w.q} className="est-why">
-                    <summary>{w.q}</summary>
-                    <div>
-                      <p>{w.a}</p>
-                      <Link href={w.href}>
-                        {w.video && <Play size={18} fill="currentColor" aria-hidden="true" />}
-                        {w.see}
-                      </Link>
-                    </div>
-                  </details>
-                ))}
-            </div>
+            <details className="est-why">
+              <summary>{t.pricing.why[i].q}</summary>
+              <div>
+                <p>{t.pricing.why[i].a}</p>
+                <Link href={see[i]}>
+                  {i === 2 && <Play size={18} fill="currentColor" aria-hidden="true" />}
+                  {t.pricing.why[i].see}
+                </Link>
+              </div>
+            </details>
           </li>
         ))}
       </ul>
@@ -414,7 +404,7 @@ function ServicesPage({ site }: { site: SiteId }) {
                 {amount !== undefined && (
                   <p className="job-price">
                     <b>{price(amount)}</b>
-                    {s.id === "bot" && monthly && amount !== null && <small> {monthly}</small>}
+                    {s.plan === 2 && monthly && amount !== null && <small> {monthly}</small>}
                   </p>
                 )}
               </div>

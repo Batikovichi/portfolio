@@ -447,7 +447,7 @@ html:has(.film){scroll-behavior:auto}
 .est-price b{display:block;font-family:var(--font-van);font-weight:800;font-size:clamp(46px,4.4vw,66px);line-height:.95;white-space:nowrap}
 .est-price small{font-size:16px;font-weight:600;color:var(--muted)}
 .est-terms{padding-top:22px;font-weight:600}
-.est-whys{grid-column:1/-1;order:5;display:grid;gap:10px}
+.est-why{grid-column:1/-1;order:5}
 .est-why summary{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 18px;border-radius:var(--r);background:var(--tape);font-weight:700;font-size:18px;line-height:1.2;cursor:pointer;list-style:none}
 .est-why summary::-webkit-details-marker{display:none}
 .est-why summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;transition:rotate .2s}
@@ -502,7 +502,7 @@ html:has(.film){scroll-behavior:auto}
 .work h3 a::after{content:"";position:absolute;inset:0}
 .work p{margin-top:8px;color:var(--muted);max-width:34em}
 .matrix{overflow-x:auto;margin-top:40px;background:var(--white);border-radius:var(--r);padding:8px 28px}
-.matrix table{width:100%;min-width:300px;border-collapse:collapse;table-layout:fixed}
+.matrix table{width:100%;min-width:600px;border-collapse:collapse;table-layout:fixed}
 .matrix thead td{width:40%}
 .matrix :is(td,th){padding:16px 10px;text-align:center;border-bottom:2px dotted var(--grout)}
 .matrix tr:last-child>*{border:0}
@@ -545,11 +545,13 @@ html:has(.film){scroll-behavior:auto}
   .biz-site .header-actions .lang-switch>*{font-size:15px;padding:8px 7px}
   .biz-site .mobile-nav-extra .wa{font-size:19px;gap:9px}
   .estimate>ul>li{grid-template-columns:1fr;gap:16px;padding:26px 0}
-  .estimate .wa,.est-what,.est-whys{order:0}
+  .estimate .wa,.est-what,.est-why{order:0}
   .est-why div{padding:18px}
-  .matrix{padding:4px 14px}
-  .matrix :is(td,th){padding:14px 6px}
-  .matrix thead th{font-size:21px}
+  .matrix{padding:4px 12px}
+  .matrix table{min-width:0;font-size:15px;line-height:1.3}
+  .matrix thead td{width:36%}
+  .matrix :is(td,th){padding:14px 3px}
+  .matrix thead th{font-size:17px}
   .est-why p{font-size:17px}
   .est-why :is(summary,a){width:100%;justify-content:space-between}
   .est-why a{justify-content:center}
